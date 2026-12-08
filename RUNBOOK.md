@@ -9,7 +9,7 @@ Each scheduled run follows this exactly. Ori is not watching and must not be ask
 - Read `BIBLE.md`, `data/learnings.md` and `data/log.json`.
 
 ## 1. Find the channel in Metricool
-`getBrandSettings`, then pick the brand whose `networksData` contains YouTube (label "Blorp Toons"). Use its `id` as `blogId` and its timezone. If no brand has YouTube, the connection is broken: go to **Failure**.
+`getBrandSettings`, then pick the brand whose `networksData` contains `youtubeData` (owner blorptoons@gmail.com, brand id 8690408 at setup). Use its `id` as `blogId` and its timezone. If no brand has YouTube, the connection is broken: go to **Failure**.
 
 ## 2. Pull the numbers
 Use `getAnalyticsDataByMetrics` for network `youtube` (call `getAnalyticsAvailableMetrics` first if unsure about field ids):
@@ -26,7 +26,7 @@ Save the raw responses to `data/metrics/YYYY-MM-DD.json`. Match videos to `data/
 - Look at today's date for upcoming seasonal moments (holidays, school breaks, back-to-school) and use them.
 
 ## 4. How many videos this week
-`getScheduledPosts` for the brand covering the current calendar month, plus next month if this week crosses into it. Count YouTube posts per month (published and scheduled). Plan N = up to 5 for the next 7 days such that **no calendar month exceeds 19**. At most one per day.
+`getScheduledPosts` for the brand covering the current calendar month, plus next month if this week crosses into it. Count YouTube posts per month (published and scheduled). Plan N = 5 minus the YouTube posts already scheduled in the next 7 days (never negative), and also such that **no calendar month exceeds 19**. At most one per day, and never on a day that already has a post. If N is 0, skip writing episodes this run: just do the analysis and learnings.
 
 ## 5. Write the episodes
 - Next ids continue from the highest `epNN` in `episodes/`.

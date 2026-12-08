@@ -1,0 +1,10 @@
+{
+  "pulledAt": "2026-12-08T22:42:00+02:00",
+  "brandId": 8690408,
+  "range": {"from": "2026-11-08T00:00:00+02:00", "to": "2026-12-08T23:59:59+02:00"},
+  "note": "Channel connected to Metricool on 2026-12-08; no videos published yet, so all connectors are empty.",
+  "videosPublishedInRange": {"metrics": ["YTVP02", "YTVP05", "YTVP06", "YTVP07", "YTVP08", "YTVP09", "YTVP12", "YTVP17"], "response": {"rows": []}},
+  "evolution": {"metrics": ["YTEV01", "YTEV02", "YTEV05", "YTEV06"], "response": {"rows": [["0.0", "0.0", "0.0", "0.0", "20261208"]]}},
+  "trafficSource": {"metrics": ["YTTS01", "YTTS02"], "response": {"rows": []}},
+  "scheduledPostsDecJan": {"response": {"data": []}}
+}

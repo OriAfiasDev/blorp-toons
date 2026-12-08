@@ -42,8 +42,9 @@ Save the raw responses to `data/metrics/YYYY-MM-DD.json`. Match videos to `data/
 5. If ep01 was affected by engine changes, re-render one ep01 still to confirm nothing broke.
 
 ## 7. Publish files, then schedule
+Log entries that are still `rendered` (never scheduled) from earlier runs are scheduled first and count toward N.
 1. Add the new entries to `data/log.json` (id, title, format, topic, cast, duration, description, tags, status `rendered`). Then `git add -A && git commit -m "week YYYY-MM-DD: epNN–epMM" && git -c push.negotiate=true push origin main`.
-2. Get the commit SHA. Media URL (primary): `https://cdn.jsdelivr.net/gh/OriAfiasDev/blorp-toons@<SHA>/videos/epNN.mp4`. Fallback: `https://raw.githubusercontent.com/OriAfiasDev/blorp-toons/<SHA>/videos/epNN.mp4`.
+2. Get the commit SHA. Media URL (primary): `https://cdn.jsdelivr.net/gh/OriAfiasDev/blorp-toons@<SHA>/videos/epNN.mp4` (serves video/mp4). Fallback: `https://raw.githubusercontent.com/OriAfiasDev/blorp-toons/<SHA>/videos/epNN.mp4` (serves octet-stream). Record which one Metricool accepted in `data/STATUS.md` so later runs start with it.
 3. `createScheduledPost` for each video:
    - `blogId`, `date` (ISO with offset), and `info`:
      `{"autoPublish": true, "draft": false, "providers": [{"network": "youtube"}], "text": "<1–2 line kid-safe description, no links>", "media": ["<url>"], "publicationDate": {"dateTime": "YYYY-MM-DDTHH:mm:ss", "timezone": "<brand timezone>"}, "youtubeData": {"title": "<title> #shorts", "type": "short", "privacy": "public", "tags": [...], "category": "COMEDY", "madeForKids": true, "isAiGeneratedContent": false}, "firstCommentText": "", "descendants": [], "shortener": false, "smartLinkData": {"ids": []}, "hasNotReadNotes": false, "mediaAltText": []}`

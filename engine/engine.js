@@ -409,6 +409,10 @@ function bgRoom(ctx, o = {}) {
     const wx = o.window, wy = 520; rr(ctx, wx - 190, wy - 170, 380, 340, 18); inkFill(ctx, o.night ? '#1f2b6b' : '#8fe3ff', 12);
     if (o.night) { ell(ctx, wx + 90, wy - 70, 48, 48); ctx.fillStyle = '#fff6c9'; ctx.fill(); for (let i = 0; i < 7; i++) { ell(ctx, wx - 160 + hash(i) * 300, wy - 140 + hash(i + 9) * 260, 5, 5); ctx.fillStyle = '#fff'; ctx.fill(); } }
     else { ell(ctx, wx - 70, wy + 40, 90, 40); ctx.fillStyle = '#fff'; ctx.fill(); ell(ctx, wx + 20, wy + 25, 70, 45); ctx.fill(); }
+    if (o.snow) { // optional: falling snow + a pile that grows with o.snowPile (0..1)
+      ctx.save(); rr(ctx, wx - 184, wy - 164, 368, 328, 14); ctx.clip(); snowfall(ctx, T, wx - 190, wy - 170, 380, 340, 26, 5);
+      ell(ctx, wx, wy + 175, 230, 30 + (o.snowPile || 0) * 150); inkFill(ctx, '#ffffff', 8); ctx.restore();
+    }
     ctx.beginPath(); ctx.moveTo(wx, wy - 170); ctx.lineTo(wx, wy + 170); ctx.moveTo(wx - 190, wy); ctx.lineTo(wx + 190, wy); inkLine(ctx, 12);
     rr(ctx, wx - 220, wy + 165, 440, 30, 10); inkFill(ctx, '#f4efe2', 9);
   }
@@ -446,6 +450,57 @@ function vase(ctx, x, y, rot = 0, broken = false) {
 function bgStripes(ctx, c1, c2, t, ang = -.5) {
   ctx.fillStyle = c1; ctx.fillRect(0, 0, W, H); ctx.save(); ctx.translate(W / 2, H / 2); ctx.rotate(ang); ctx.fillStyle = c2;
   const off = (t * 120) % 240; for (let x = -2200 + off; x < 2200; x += 240) ctx.fillRect(x, -2200, 120, 4400); ctx.restore();
+}
+// ---------- seasonal / kitchen additions (2026-12-08) ----------
+function snowfall(ctx, t, x, y, w, h, n = 30, seed = 1, col = '#ffffff') {
+  ctx.save(); ctx.fillStyle = col;
+  for (let i = 0; i < n; i++) {
+    const sp = 70 + hash(i * 7 + seed) * 90, r = 4 + hash(i * 11 + seed) * 6;
+    const fy = y + ((hash(i * 3 + seed) * h + t * sp) % h), fx = x + hash(i + seed) * w + Math.sin(t * 1.4 + i) * 14;
+    ell(ctx, fx, fy, r, r); ctx.fill();
+  }
+  ctx.restore();
+}
+// wall calendar: red header with small text, big text on the page (sc for flip pops)
+function calendar(ctx, x, y, s, head, big, o = {}) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(o.rot || 0); ctx.scale(s, s);
+  rr(ctx, -110, -130, 220, 260, 16); inkFill(ctx, o.page || '#ffffff', 9);
+  ctx.save(); rr(ctx, -110, -130, 220, 260, 16); ctx.clip(); ctx.fillStyle = o.headCol || '#ff3d5a'; ctx.fillRect(-120, -140, 240, 82); ctx.restore();
+  rr(ctx, -110, -130, 220, 260, 16); inkLine(ctx, 9);
+  for (const rx of [-55, 55]) { rr(ctx, rx - 9, -150, 18, 44, 9); inkFill(ctx, '#c9c4e0', 6); }
+  txt(ctx, head, 0, -90, o.headSize || 42, { stroke: 8 });
+  const k = o.sc === undefined ? 1 : o.sc;
+  txt(ctx, big, 0, 30, o.bigSize || 110, { col: o.bigCol || INK, stroke: 0, sc: k });
+  ctx.restore();
+}
+// plastic cup with straw; y = bottom
+function cup(ctx, x, y, s = 1, rot = 0, fill = '#b04cff', level = .75) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s, s);
+  ctx.beginPath(); ctx.moveTo(10, -150); ctx.lineTo(60, -250); inkLine(ctx, 22, INK); inkLine(ctx, 12, '#ff4f6d');
+  const body = () => { ctx.beginPath(); ctx.moveTo(-58, -160); ctx.lineTo(58, -160); ctx.lineTo(42, 0); ctx.lineTo(-42, 0); ctx.closePath(); };
+  body(); ctx.fillStyle = 'rgba(230,245,255,.9)'; ctx.fill();
+  ctx.save(); body(); ctx.clip(); ctx.fillStyle = fill; ctx.fillRect(-70, -160 * level, 140, 170); ctx.restore();
+  body(); inkLine(ctx, 9);
+  ctx.beginPath(); ctx.moveTo(-36, -130); ctx.lineTo(-28, -30); inkLine(ctx, 8, 'rgba(255,255,255,.7)');
+  ctx.restore();
+}
+function bgKitchen(ctx, o = {}) {
+  const cy = o.counterY || 1150, ce = o.counterEnd ?? W + 20, fy = o.floorY || 1720;
+  ctx.fillStyle = o.wall || '#9be3c3'; ctx.fillRect(0, 0, W, fy);
+  ctx.strokeStyle = 'rgba(255,255,255,.35)'; ctx.lineWidth = 5;
+  for (let y = 760; y < cy; y += 90) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+  for (let x = 0; x < W; x += 90) { ctx.beginPath(); ctx.moveTo(x, 760); ctx.lineTo(x, cy); ctx.stroke(); }
+  for (const [x0, x1] of (o.cabinets || [[-20, 330], [750, 1100]])) { rr(ctx, x0, 380, x1 - x0, 330, 14); inkFill(ctx, o.cab || '#ff9f68', 10); ell(ctx, (x0 + x1) / 2, 650, 14, 14); inkFill(ctx, '#ffd23f', 6); }
+  if (o.window !== undefined) {
+    const wx = o.window, wy = 560; rr(ctx, wx - 170, wy - 160, 340, 300, 16); inkFill(ctx, '#bfe9ff', 11);
+    ctx.save(); rr(ctx, wx - 165, wy - 155, 330, 290, 12); ctx.clip(); snowfall(ctx, T, wx - 170, wy - 160, 340, 300, 22, 8); ell(ctx, wx, wy + 150, 200, 40); inkFill(ctx, '#ffffff', 7); ctx.restore();
+    ctx.beginPath(); ctx.moveTo(wx, wy - 160); ctx.lineTo(wx, wy + 140); ctx.moveTo(wx - 170, wy - 10); ctx.lineTo(wx + 170, wy - 10); inkLine(ctx, 11);
+  }
+  ctx.fillStyle = o.floor || '#f6d6a8'; ctx.fillRect(0, fy, W, H - fy);
+  ctx.fillStyle = o.floor2 || '#ebbf86'; for (let x = 0; x < W; x += 120) for (let y = fy; y < H; y += 120) if (((x + y - fy) / 120) % 2 === 0) ctx.fillRect(x, y, 120, 120);
+  rr(ctx, -20, cy + 40, ce + 20, fy - cy - 40, 0); inkFill(ctx, o.cab || '#ff9f68', 10);
+  for (let x = 30; x < ce - 120; x += 240) { rr(ctx, x, cy + 85, 200, fy - cy - 130, 12); inkLine(ctx, 7, 'rgba(27,21,48,.35)'); ell(ctx, x + 170, cy + 140, 11, 11); inkFill(ctx, '#ffd23f', 5); }
+  rr(ctx, -20, cy, ce + 20 + 30, 50, 12); inkFill(ctx, o.top || '#f4efe2', 10);
 }
 function nightTint(ctx, a = .5) { ctx.save(); ctx.globalCompositeOperation = 'multiply'; ctx.fillStyle = `rgba(40,40,120,${a})`; ctx.fillRect(0, 0, W, H); ctx.restore(); }
 function lightCone(ctx, x, y, r, a = .5, col = '170,240,255') { const g = ctx.createRadialGradient(x, y, 10, x, y, r); g.addColorStop(0, `rgba(${col},${a})`); g.addColorStop(1, `rgba(${col},0)`); ctx.save(); ctx.globalCompositeOperation = 'screen'; ctx.fillStyle = g; ctx.fillRect(x - r, y - r, r * 2, r * 2); ctx.restore(); }

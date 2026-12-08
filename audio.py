@@ -240,6 +240,14 @@ def S_flush(p=1):
 def S_honk(p=1):
     n = int(.35 * SR); return lp(saw(np.full(n, 330 * p)) + saw(np.full(n, 415 * p)), 2500) * env_adsr(n, .01, .05, .9, .05) * .3
 def S_fart_free_horn(p=1): return S_honk(p)
+def S_rewind(dur=1.0, p=1):  # warbly VHS tape rewind (added 2026-12-08)
+    n = int(dur * SR); x = np.linspace(0, 1, n)
+    f = (900 + 600 * np.sin(2 * np.pi * 9 * x * dur)) * p * (1 + .6 * x)
+    tone = sq(f, .3) * .12 + saw(f * 1.5) * .06
+    hiss = bp(noise(n), 2500, 9000) * .35
+    chirp = np.sin(sweep_phase(np.interp((x * dur * 7) % 1, [0, 1], [2400 * p, 600 * p]))) * .15
+    env = np.minimum(1, x / .05) * np.minimum(1, (1 - x) / .08)
+    return norm((tone + hiss + chirp) * env, .6)
 
 SFX = {k[2:]: v for k, v in globals().items() if k.startswith('S_')}
 

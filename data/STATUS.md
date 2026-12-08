@@ -13,3 +13,5 @@
 - Media URL: the jsDelivr primary (`https://cdn.jsdelivr.net/gh/OriAfiasDev/blorp-toons@<SHA>/videos/epNN.mp4`) was accepted on the first try every time, and Metricool re-hosts the file on static.metricool.com. Start with it next time; the raw.githubusercontent fallback was never needed.
 - No analytics yet: the channel was connected today. Next run will have the first 1–6 days of data.
 - Warnings: none.
+
+**2026-12-08 23:02 (manual re-run, same evening): nothing to do.** Metricool already shows the 5 posts above (earliest Dec 9 23:00), so N = 5 − 5 = 0. Analytics still 0 (subscribers, views). No rendered-but-unscheduled videos. Nothing was duplicated.

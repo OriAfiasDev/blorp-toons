@@ -15,3 +15,5 @@
 - Warnings: none.
 
 **2026-12-08 23:02 (manual re-run, same evening): nothing to do.** Metricool already shows the 5 posts above (earliest Dec 9 23:00), so N = 5 − 5 = 0. Analytics still 0 (subscribers, views). No rendered-but-unscheduled videos. Nothing was duplicated.
+
+**2026-12-09 12:45 (first scheduled weekly run, Wed): OK, nothing to schedule.** Metricool is connected (brand 8690408, YouTube present). All 5 posts above are still PENDING; the first goes live tonight at 23:00. N = 5 − 5 = 0 for Dec 9–16, so no episodes were written. December: 5 of 19. Analytics: 1 subscriber, 0 views, no published videos yet. Note: the weekly run fires **Wednesdays 12:40**, so Tue Dec 15 has no post (one-day gap). Next run, Dec 16, should fill Wed Dec 16 → Tue Dec 22. Warnings: none.

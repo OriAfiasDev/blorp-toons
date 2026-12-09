@@ -1,5 +1,22 @@
 # Learnings (newest first)
 
+## 2026-12-09: Week 2 run (first scheduled run, Wednesday 12:40)
+**What happened (numbers):** nothing has been published yet. All 5 posts from the setup run are PENDING in Metricool, and the first (ep01) goes live tonight at 23:00 Asia/Jerusalem. Evolution shows 1 subscriber, logged on Dec 8 before any upload; Dec 9 had 0 gained, 0 lost and 0 views. Videos and traffic source are empty. Raw pull: `data/metrics/2026-12-09.json`. There are no snapshots to add to `log.json` yet.
+
+**Decisions this run**
+- N = 5 − 5 = 0, because all 5 scheduled posts (Dec 9, 10, 12, 13, 14) fall inside the next 7 days. December stands at 5 of 19. No rendered-but-unscheduled videos exist, so per the runbook no episodes were written this run.
+- Why not write ahead anyway: episodes written now would have zero data behind them, and the runbook would force them into next week's N. Next Wednesday's run will have ep01–ep05 at roughly 1.5–6.5 days old, so its episodes can be data-informed. Waiting a week costs nothing, since the calendar is full until Mon Dec 14.
+- Hypotheses 1–6 stay open; nothing to confirm or reject yet.
+
+**Cadence note (for every future run):** the scheduled run fires **Wednesdays 12:40 Asia/Jerusalem**, not Tuesdays as the week 1 notes assumed. The runbook's 7-day window therefore runs Wed→Tue. The setup run's slots end Mon Dec 14, so **Tue Dec 15 will be the one empty day**. That's acceptable and not worth breaking the runbook rule for. From now on, plan each week's 5 slots inside Wed 23:00 → the following Tue, so the next run never inherits a gap. Suggested pattern: Wed, Thu, Sat, Sun, Tue, leaving Fri and Mon free. That spreads evenly and leaves room to shift.
+
+**Cap outlook for December:** 5 used. The Dec 16 run (Dec 16–22) brings it to 10, and the Dec 23 run (Dec 23–29) to 15. The Dec 30 run's window crosses into January, so it can add at most 2 in December (Dec 30 and 31, one per day), giving at most 17 of 19. That run must count both months.
+
+**Plan for the Dec 16 run**
+- Analyze ep01 (about 6.5 days old), ep02 (5.5), ep03 (3.8), ep04 (2.8) and ep05 (1.5). Only about 4 videos will be 3+ days old, under the 8 that the exploit rule needs, so **keep exploring**.
+- Cover the two untried formats, **F5 ranking** and **F6 "When you…" chain**, plus whichever earlier format looks strongest by early retention.
+- Seasonal: most US/EU winter breaks start around Dec 18–21, so "last day of school before break" (Dec 16–18) and "first morning of break" / snow day (Dec 19–22) are timely. Keep holiday content generic (gifts, snow, break), not tied to one religion, since the audience is worldwide. A New Year countdown gag belongs in the Dec 23 run (to post Dec 29–31) or the Dec 30 run.
+
 ## 2026-12-08: Week 1 (first live week)
 **What happened (numbers):** the YouTube channel was connected to Metricool today. 0 videos published, 0 subscribers, 0 views, no traffic-source data (raw pull: `data/metrics/2026-12-08.json`). Nothing was scheduled yet, so December stood at 0 of 19.
 

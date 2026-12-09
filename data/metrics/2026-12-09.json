@@ -1,0 +1,21 @@
+{
+  "pulledAt": "2026-12-09T12:45:00+02:00",
+  "brandId": 8690408,
+  "range": {"from": "2026-11-09T00:00:00+02:00", "to": "2026-12-09T23:59:59+02:00"},
+  "note": "First scheduled weekly run. No video has been published yet (ep01 goes live 2026-12-09 23:00 Asia/Jerusalem), so the video and traffic connectors are empty. Evolution shows 1 subscriber on 2026-12-08, before any upload.",
+  "videosPublishedInRange": {"metrics": ["YTVP02", "YTVP05", "YTVP06", "YTVP07", "YTVP08", "YTVP09", "YTVP12", "YTVP17"], "response": {"rows": []}},
+  "evolution": {"metrics": ["YTEV01", "YTEV02", "YTEV05", "YTEV06"], "response": {"rows": [["1.0", null, null, null, "20261208"], [null, "0.0", "0.0", "0.0", "20261209"]]}},
+  "trafficSource": {"metrics": ["YTTS01", "YTTS02"], "response": {"rows": []}},
+  "scheduledPostsDecJan": {
+    "range": {"from": "2026-12-01T00:00:00+02:00", "to": "2027-01-31T23:59:59+02:00"},
+    "youtubePosts": [
+      {"id": 459908982, "date": "2026-12-09T23:00:00", "title": "When the WiFi dies at the FINAL BOSS 😭 #shorts", "status": "PENDING"},
+      {"id": 459909176, "date": "2026-12-10T23:00:00", "title": "Types of kids during a TEST 📝 #shorts", "status": "PENDING"},
+      {"id": 459909215, "date": "2026-12-12T17:00:00", "title": "Sneaking to play games at 2AM 🎮🌙 #shorts", "status": "PENDING"},
+      {"id": 459930245, "date": "2026-12-13T17:00:00", "title": "Winter break: Expectation vs Reality ❄️😭 #shorts", "status": "PENDING"},
+      {"id": 459930339, "date": "2026-12-14T23:00:00", "title": "Never tell a cat NO 😾 #shorts", "status": "PENDING"}
+    ],
+    "countDecember": 5,
+    "countJanuary": 0
+  }
+}

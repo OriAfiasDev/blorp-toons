@@ -1,4 +1,8 @@
-# Proposed routine (for the channel coordinator to set; this repo does not create routines)
+# Routine
+
+**Zernio status: NOT CONFIGURED.** Publish through Metricool only, within the monthly cap. This line changes to CONFIGURED in the same commit that sets `zernio.enabled: true` in `data/config.json`; the two must always agree.
+
+Set by the channel coordinator on 2026-12-12 as "Blorp Toons growth run" (Sun + Wed 12:40). The old Wednesday routine should be turned off; until it is, the lock in RUNBOOK step 0 stops the two from both running on Wednesday.
 
 **Name:** Blorp Toons growth run
 **Schedule:** `CRON_TZ=Asia/Jerusalem 40 12 * * 0,3` (Sunday and Wednesday 12:40). Replaces "Blorp Toons weekly run" (Wednesdays only).

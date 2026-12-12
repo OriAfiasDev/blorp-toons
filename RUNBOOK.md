@@ -4,6 +4,7 @@ The routine runs twice a week (Sunday and Wednesday, 12:40 Israel time). Each ru
 
 ## 0. Environment
 - Repo at `/home/claude/blorp-toons`. If it is missing: call `add_repo` (owner `OriAfiasDev`, repo `blorp-toons`, access `push`), then clone it the way the tool instructs, then `git pull`.
+- **One run per day.** Two routines may fire at the same minute while the old weekly one is still on. Right after `git pull`, if `data/RUN_LOCK` already holds today's date (Asia/Jerusalem), another run owns today: stop with one line and change nothing. Otherwise write today's date and the time to `data/RUN_LOCK`, commit and push it at once. If that push is rejected, `git pull`, read the lock again, and stop if it now holds today's date.
 - `cd /home/claude/blorp-toons && npm ci --silent`
 - Check `python3 -c "import numpy, scipy, matplotlib, playwright"`. If anything is missing, install it with `pip install --break-system-packages <pkg>`. `render.py` uses system Chrome when it is present, otherwise Playwright's Chromium.
 - Read `BIBLE.md`, `data/PLAYBOOK.md` (decision rules), `data/config.json`, `data/SCOREBOARD.md`, the top of `data/learnings.md`, and `data/log.json`.

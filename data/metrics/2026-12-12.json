@@ -1,0 +1,211 @@
+{
+ "pulledAt": "2026-12-12T09:55:00+02:00",
+ "brandId": 8690408,
+ "range": {
+  "from": "2026-11-12T00:00:00+02:00",
+  "to": "2026-12-12T23:59:59+02:00"
+ },
+ "note": "Pulled by the growth-system setup session. ep01 and ep02 are live; YouTube Analytics has not filled per-video numbers yet (2-3 day lag). 'All videos' connector returned no rows. scheduledPosts trimmed to ids, titles, dates and status.",
+ "videosAll": {
+  "metrics": [
+   "YTVV02",
+   "YTVV04",
+   "YTVV17",
+   "YTVV06",
+   "YTVV07",
+   "YTVV08",
+   "YTVV09",
+   "YTVV10",
+   "YTVV11",
+   "YTVV12"
+  ],
+  "response": {
+   "rows": []
+  }
+ },
+ "videosPublishedInRange": {
+  "metrics": [
+   "YTVP02",
+   "YTVP04",
+   "YTVP17",
+   "YTVP06",
+   "YTVP07",
+   "YTVP08",
+   "YTVP09",
+   "YTVP12"
+  ],
+  "response": {
+   "rows": [
+    [
+     "20261210210447",
+     "BU52mUm68KA",
+     "Types of kids during a TEST 📝 #shorts",
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     "20261209210505",
+     "ILtM0pnSXrY",
+     "When the WiFi dies at the FINAL BOSS 😭 #shorts #gaming",
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   ]
+  }
+ },
+ "evolution": {
+  "metrics": [
+   "YTEV01",
+   "YTEV02",
+   "YTEV05",
+   "YTEV06",
+   "YTEV13",
+   "YTEV19"
+  ],
+  "response": {
+   "rows": [
+    [
+     "1.0",
+     null,
+     null,
+     null,
+     null,
+     null,
+     "20261210"
+    ],
+    [
+     "4.0",
+     null,
+     null,
+     null,
+     "0.0",
+     "0.0",
+     "20261212"
+    ],
+    [
+     "1.0",
+     "0.0",
+     "1.0",
+     "0.0",
+     null,
+     null,
+     "20261208"
+    ],
+    [
+     "1.0",
+     "6.0",
+     "0.0",
+     "0.0",
+     null,
+     null,
+     "20261209"
+    ]
+   ]
+  }
+ },
+ "trafficSource": {
+  "metrics": [
+   "YTTS01",
+   "YTTS02"
+  ],
+  "response": {
+   "rows": []
+  }
+ },
+ "scheduledPosts": {
+  "response": {
+   "data": [
+    {
+     "id": 459908982,
+     "publicationDate": {
+      "dateTime": "2026-12-09T23:00:00",
+      "timezone": "Asia/Jerusalem"
+     },
+     "youtubeData": {
+      "title": "When the WiFi dies at the FINAL BOSS 😭 #shorts"
+     },
+     "providers": [
+      {
+       "network": "youtube",
+       "id": "ILtM0pnSXrY",
+       "status": "PUBLISHED",
+       "publicUrl": "https://www.youtube.com/shorts/ILtM0pnSXrY"
+      }
+     ]
+    },
+    {
+     "id": 459909176,
+     "publicationDate": {
+      "dateTime": "2026-12-10T23:00:00",
+      "timezone": "Asia/Jerusalem"
+     },
+     "youtubeData": {
+      "title": "Types of kids during a TEST 📝 #shorts"
+     },
+     "providers": [
+      {
+       "network": "youtube",
+       "id": "BU52mUm68KA",
+       "status": "PUBLISHED",
+       "publicUrl": "https://www.youtube.com/shorts/BU52mUm68KA"
+      }
+     ]
+    },
+    {
+     "id": 459909215,
+     "publicationDate": {
+      "dateTime": "2026-12-12T17:00:00",
+      "timezone": "Asia/Jerusalem"
+     },
+     "youtubeData": {
+      "title": "Sneaking to play games at 2AM 🎮🌙 #shorts"
+     },
+     "providers": [
+      {
+       "network": "youtube",
+       "status": "PENDING"
+      }
+     ]
+    },
+    {
+     "id": 459930245,
+     "publicationDate": {
+      "dateTime": "2026-12-13T17:00:00",
+      "timezone": "Asia/Jerusalem"
+     },
+     "youtubeData": {
+      "title": "Winter break: Expectation vs Reality ❄️😭 #shorts"
+     },
+     "providers": [
+      {
+       "network": "youtube",
+       "status": "PENDING"
+      }
+     ]
+    },
+    {
+     "id": 459930339,
+     "publicationDate": {
+      "dateTime": "2026-12-14T23:00:00",
+      "timezone": "Asia/Jerusalem"
+     },
+     "youtubeData": {
+      "title": "Never tell a cat NO 😾 #shorts"
+     },
+     "providers": [
+      {
+       "network": "youtube",
+       "status": "PENDING"
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

@@ -1,12 +1,12 @@
-# Weekly run: step by step
+# Scheduled run: step by step
 
-Each scheduled run follows this exactly. Ori is not watching and must not be asked anything. Decide, log the reason, continue.
+The routine runs twice a week (Sunday and Wednesday, 12:40 Israel time). Each run follows this exactly. Ori is not watching and must not be asked anything. Decide, log the reason, continue.
 
 ## 0. Environment
 - Repo at `/home/claude/blorp-toons`. If it is missing: call `add_repo` (owner `OriAfiasDev`, repo `blorp-toons`, access `push`), then clone it the way the tool instructs, then `git pull`.
 - `cd /home/claude/blorp-toons && npm ci --silent`
 - Check `python3 -c "import numpy, scipy, matplotlib, playwright"`. If anything is missing, install it with `pip install --break-system-packages <pkg>`. `render.py` uses system Chrome when it is present, otherwise Playwright's Chromium.
-- Read `BIBLE.md`, `data/learnings.md` and `data/log.json`.
+- Read `BIBLE.md`, `data/PLAYBOOK.md` (decision rules), `data/config.json`, `data/SCOREBOARD.md`, the top of `data/learnings.md`, and `data/log.json`.
 
 ## 1. Find the channel in Metricool
 `getBrandSettings`, then pick the brand whose `networksData` contains `youtubeData` (owner blorptoons@gmail.com, brand id 8690408 at setup). Use its `id` as `blogId` and its timezone. If no brand has YouTube, the connection is broken: go to **Failure**.
@@ -16,22 +16,32 @@ Use `getAnalyticsDataByMetrics` for network `youtube` (call `getAnalyticsAvailab
 - connector **videos published in range**: title, date, url, views, watchMinutes, averageViewDuration, likes, shares. Range: the last 30 days (the Free plan keeps 30 days).
 - connector **evolution**: subscribers, gained, lost, videoViews.
 - connector **traffic source**.
-Save the raw responses to `data/metrics/YYYY-MM-DD.json`. Match videos to `data/log.json` entries by title, then append a snapshot to each entry: `{date, ageDays, views, avgViewDuration, retention = avgViewDuration/duration, likes, shares}` and store the YouTube url.
+- connector **all videos** (YTVV02, 04, 17, 06, 07, 08, 09, 12): same fields for every video, not only those published in range. Ask for it too; keep whichever returns rows.
+- `getScheduledPosts` for the current and next calendar month (it carries each published post's YouTube id).
+Save the verbatim responses to `data/metrics/YYYY-MM-DD.json` in the format at the top of `tools/analytics.py` (keys `videosAll`, `videosPublishedInRange`, `evolution`, `trafficSource`, `scheduledPosts`, plus `zernioPosts` from `python3 tools/publish_zernio.py posts` when Zernio is on). Then:
+```
+python3 tools/analytics.py ingest data/metrics/YYYY-MM-DD.json
+python3 tools/analytics.py report
+```
+This fills YouTube ids, publish times and live titles in `data/log.json`, appends snapshots to `data/history.json` and `data/channel_history.json` (Metricool forgets after 30 days; the repo does not), and rewrites `data/SCOREBOARD.md`. Rows of nulls mean YouTube has not reported yet (2–3 day lag), not zero views.
 
 ## 3. Analyze and decide
-- Compare videos at similar age (views by day 3 and day 7). Retention and shares per view are the strongest quality signals for Shorts.
-- Aggregate by format, topic, focus character, length, hook style and weekday/time slot.
-- Write a dated section at the top of `data/learnings.md`: what happened (with numbers), 2–4 hypotheses, and this week's plan.
-- Exploit vs explore: while fewer than 8 videos are at least 3 days old, explore (cover untried formats and topics). After that, about 60 % of the week doubles down on the best format/topic and about 40 % tests something new.
+- Read `data/SCOREBOARD.md` and apply the decision rules in `data/PLAYBOOK.md` section 5 (72 h minimum, index, WINNER → series, kill rule, explore until 8 videos have 72 h of data, then 60 / 40).
+- Update the hypothesis register in `PLAYBOOK.md` (status: open / supported / rejected, with the numbers). Add new hypotheses when the data suggests one.
+- Write a dated section at the top of `data/learnings.md`: what happened (with numbers from the scoreboard), what it means, and this run's plan: which sub-niches double down, which are new tests, and which earlier premise gets remade (PLAYBOOK section 6).
 - Look at today's date for upcoming seasonal moments (holidays, school breaks, back-to-school) and use them.
 
-## 4. How many videos this week
-`getScheduledPosts` for the brand covering the current calendar month, plus next month if this week crosses into it. Count YouTube posts per month (published and scheduled). Plan N = 5 minus the YouTube posts already scheduled in the next 7 days (never negative), and also such that **no calendar month exceeds 19**. At most one per day, and never on a day that already has a post. If N is 0, skip writing episodes this run: just do the analysis and learnings.
+## 4. How many videos this run
+The window is the days until the next run plus one buffer day (Sunday run: Mon→Thu; Wednesday run: Thu→Mon).
+- **Zernio on** (`data/config.json` → `zernio.enabled: true`): fill every day in the window that has no post yet with one Short (`cadence.postsPerDayUncapped`). Only go to two a day when `PLAYBOOK.md` section 8 allows it.
+- **Zernio off:** Metricool only. Count YouTube posts per calendar month (published and scheduled, from `getScheduledPosts`). Fill days in the window with no post, keeping about 4–5 a week and **no calendar month above 19**.
+- Never more than `cadence.maxPostsPerDay`, never in the past, never on a day that already has its slot used. If N is 0, skip writing episodes: do the analysis and learnings only.
 
 ## 5. Write the episodes
 - Next ids continue from the highest `epNN` in `episodes/`.
 - For each: one-line premise, then a hook (frame 1 plus a caption of 7 words or fewer), 4–7 beats with timestamps, a twist at about 70 %, a punchline, and a loop-back ending.
 - Follow the BIBLE variety rules: at least 3 formats in the week, never the same format back to back, distinct settings and jokes.
+- Tag every episode in `data/log.json` with `format`, `topic`, `subNiche`, `focus`, `hookType`, `titlePattern`, and `remakeOf` / `series` where they apply. The scoreboard groups by these fields; an untagged video teaches nothing.
 - Implement `episodes/epNN.js`, using ep01–ep03 as the pattern. Keep the main characters large and visible, and keep bubbles and marks away from the caption area (y < 380) and the frame edges.
 
 ## 6. Quality gate (every episode, no exceptions)
@@ -42,6 +52,7 @@ Save the raw responses to `data/metrics/YYYY-MM-DD.json`. Match videos to `data/
 5. If ep01 was affected by engine changes, re-render one ep01 still to confirm nothing broke.
 
 ## 7. Publish files, then schedule
+Choose the publisher from `data/config.json`. **Zernio on:** every video goes through Zernio (steps 1, 2, then 3b). **Zernio off:** Metricool (steps 1, 2, 3). Never schedule the same video in both.
 Log entries that are still `rendered` (never scheduled) from earlier runs are scheduled first and count toward N.
 1. Add the new entries to `data/log.json` (id, title, format, topic, cast, duration, description, tags, status `rendered`). Then `git add -A && git commit -m "week YYYY-MM-DD: epNN–epMM" && git -c push.negotiate=true push origin main`.
 2. Get the commit SHA. Media URL (primary): `https://cdn.jsdelivr.net/gh/OriAfiasDev/blorp-toons@<SHA>/videos/epNN.mp4` (serves video/mp4). Fallback: `https://raw.githubusercontent.com/OriAfiasDev/blorp-toons/<SHA>/videos/epNN.mp4` (serves octet-stream). Record which one Metricool accepted in `data/STATUS.md` so later runs start with it.
@@ -50,6 +61,9 @@ Log entries that are still `rendered` (never scheduled) from earlier runs are sc
      `{"autoPublish": true, "draft": false, "providers": [{"network": "youtube"}], "text": "<1–2 line kid-safe description, no links>", "media": ["<url>"], "publicationDate": {"dateTime": "YYYY-MM-DDTHH:mm:ss", "timezone": "<brand timezone>"}, "youtubeData": {"title": "<title> #shorts", "type": "short", "privacy": "public", "tags": [...], "category": "COMEDY", "madeForKids": true, "isAiGeneratedContent": false}, "firstCommentText": "", "descendants": [], "shortener": false, "smartLinkData": {"ids": []}, "hasNotReadNotes": false, "mediaAltText": []}`
    - Time slots until the data says otherwise: weekdays 23:00 Asia/Jerusalem (about 16:00 US Eastern, after school), weekends 17:00 Asia/Jerusalem (about 10:00 US Eastern). After 3 or more weeks, also consult `getBestTimeToPostByNetwork` and learnings. Never in the past; one per day.
    - If the media URL is rejected, retry once with the fallback URL. If that also fails, go to **Failure**.
+3b. **Zernio:** render a thumbnail first (`python3 render.py epNN --stills <t>` at the funniest reaction, then `ffmpeg -y -loglevel error -i out/epNN_still_<t>.png -q:v 3 thumbs/epNN.jpg`), commit and push it with the video, then
+   `python3 tools/publish_zernio.py post epNN --sha <SHA> --at YYYY-MM-DDTHH:MM:SS --thumb thumbs/epNN.jpg`
+   (local time in `config.timezone`; the script sets made for kids, public, not synthetic, category Comedy, and writes the post id into the log). If Zernio answers with an error, retry once; if it still fails and the month has Metricool room, schedule that video in Metricool instead and log the reason; otherwise go to **Failure**.
 4. Store the returned post id or `plannerUrl` on each log entry, set status `scheduled` with the time, then commit and push again.
 
 ## 8. Finish
@@ -58,5 +72,6 @@ Update `data/STATUS.md` (date, what was scheduled, any warnings), then commit an
 ## Failure
 For anything that blocks publishing (Metricool disconnected or brand missing, push rejected, renderer broken beyond repair, cap reached unexpectedly):
 - Write the details to `data/STATUS.md` and commit and push if possible.
+- If Zernio fails twice in a row across runs, set `zernio.enabled` to false in `data/config.json`, fall back to Metricool within the cap, and say so in the notification.
 - Send **one** push notification to Ori, in Hebrew, short: what broke and the single action he needs to take (for example: "the Metricool connection expired; reconnect it in Claude's connector settings").
 - Do whatever still makes sense (for example, render and commit the episodes so the next run can schedule them).

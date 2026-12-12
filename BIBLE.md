@@ -1,6 +1,6 @@
 # Blorp Toons: Channel Bible
 
-The source of truth for what this channel is. Every weekly run reads this before writing anything.
+The source of truth for what this channel is. Every scheduled run reads this, then `data/PLAYBOOK.md` (growth decision rules), before writing anything.
 
 ## The experiment
 Ori is comparing an authentic, human-made YouTube channel with a channel that runs fully on its own. This is the automated one.
@@ -27,7 +27,7 @@ Ori is comparing an authentic, human-made YouTube channel with a channel that ru
 2. **Kid-safe:** slapstick only. No real violence, gore, horror or jump scares; no bullying that punches down; no romance; no dangerous stunts kids could copy; no food or body shaming; no real people; no links; no requests for personal information; no "comment below" (comments are off).
 3. **No copyrighted audio.** All music and sound comes from `audio.py`.
 4. **Variety beats volume.** YouTube's spam policy targets mass-produced, near-identical content. Within one week: at least 3 different formats, never the same format twice in a row, and every video gets a distinct joke, setting and twist. Never re-upload or lightly remix an old video.
-5. **Posting cap:** the Metricool Free plan allows **20 scheduled posts per calendar month**. Keep the month at 19 or fewer, which works out to about 4–5 per week.
+5. **Posting cap:** the Metricool Free plan allows **20 scheduled posts per calendar month**; keep Metricool at 19 or fewer. Zernio (free, no monthly cap) takes over publishing once `data/config.json` says `zernio.enabled: true`; then the cadence in `data/PLAYBOOK.md` section 8 applies (one a day, two only when the data allows).
 6. Do **not** mark uploads as realistic AI/synthetic content (`isAiGeneratedContent: false`): these are obviously stylized cartoons, which YouTube exempts from that disclosure.
 
 ## Formats (library; extend it when data or ideas justify)

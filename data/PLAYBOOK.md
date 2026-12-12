@@ -1,0 +1,75 @@
+# Growth playbook
+
+How this channel decides what to make next. `BIBLE.md` says what the channel is; this file says how to grow it.
+Every run reads it, follows the decision rules, and updates the hypothesis register at the bottom.
+Written 2026-12-12 (growth-system setup). Change rules only with a dated reason in `data/learnings.md`.
+
+## 1. Where we stand (2026-12-12)
+- Live: ep01 (Dec 9) and ep02 (Dec 10). Scheduled: ep03 Dec 12, ep04 Dec 13, ep05 Dec 14.
+- Channel: 4 subscribers, 6 views logged on Dec 9. Per-video numbers are still empty: YouTube Analytics reaches Metricool 2–3 days late, so a video is only judged from 72 h on.
+- Honest read: there is no signal yet. The first useful comparison is around Dec 17 (ep01–ep05 all past 72 h).
+
+## 2. What the platform rewards (sources at the end)
+- **The first 1–3 seconds decide everything.** Shorts analytics split "viewed" from "swiped away"; a weak opening loses the viewer before any joke lands.
+- **Retention and loops.** Every replay counts as a view. Average view duration ÷ length ("retention" here) above 100 % means people rewatch. This is our best quality signal.
+- **Volume over time.** vidIQ's study of Shorts channels found steady growth tended to start after about 200 Shorts. One video a day gets there in ~7 months; 5 a week takes ~10. That is the real case for publishing past the Metricool cap.
+- **Titles and thumbnails still matter** where Shorts show up outside the swipe feed (search, channel page, Shorts shelf). The feed shows the video, not the thumbnail.
+- **Made for Kids quality principles** (Google's own guide): standalone stories, relatable everyday moments, readable without sound, clear audio, not too many cuts per second for young viewers. It names as low quality: hurtful pranks, *disrespecting parents*, dangerous stunts, sensational or misleading content. Keep Mom as an obstacle, never as someone mocked; keep sneaking-around jokes harmless and ending with a fair comeuppance.
+
+## 3. What Made for Kids takes away (and what that means)
+Disabled on MFK videos: comments, notifications (the bell does nothing), save to playlist / Watch Later, miniplayer, cards and end screens, personalized ads, posts.
+- Subscribers are not notified, so **every view comes from recommendation**: the Shorts feed, YouTube Kids, search, the channel page. The feed decides; optimize the first second and retention.
+- No comments means no comment-bait and no feedback text. Our signals are views, retention, likes, shares and subscribers gained.
+- Recognition has to come from the video itself: the same cast, a recurring title pattern, a visual signature in frame 1 (Pip's red headset, the Blorpish bubbles).
+- Keep `madeForKids: true`. The cartoon cast and kid situations make this child-directed under COPPA; the owner carries the legal risk. Do not try to escape the limits by switching it off.
+
+## 4. What we can and cannot measure
+- **Can (Metricool, free, 30-day window):** per video views, watch minutes, average view duration, likes, shares; channel subscribers, gained/lost, daily views, traffic sources.
+- **Cannot:** swipe-away rate, impressions, per-video subscribers gained, the retention curve. Proxies: retention, views at 24 h / 72 h / 7 d, shares per 100 views.
+- Metricool forgets after 30 days, so `tools/analytics.py ingest` keeps every snapshot in `data/history.json` and `data/channel_history.json`. `tools/analytics.py report` writes `data/SCOREBOARD.md`.
+- Phase 2 (only if Ori sets up a Google Cloud project): the YouTube Analytics API adds per-video subscribers gained and audience retention. Not needed to start.
+
+## 5. Decision rules (every run)
+1. **Judge only at 72 h or later.** Earlier numbers are noise.
+2. **Index** = a video's views at 72 h ÷ the channel median at 72 h (`SCOREBOARD.md`). WINNER: index ≥ 2 and retention at or above median. promising: ≥ 1.3. flop: ≤ 0.5.
+3. **Explore until 8 videos have 72 h of data**: every run covers at least one untried format or sub-niche.
+4. **Then 60 / 40**: about 60 % of new episodes double down on the best sub-niche + format + hook type; about 40 % test something new.
+5. **A WINNER triggers a series.** Within the next run make: (a) a direct follow-up in the same sub-niche, format and hook type with a new joke and setting ("Part 2" in the title only if the first one is recognisable); (b) a variant that changes exactly one variable (setting, focus character, or title pattern). Give the series a fixed title pattern and log it in the register.
+6. **Kill rule.** A sub-niche with 3 flops in a row is parked for 4 weeks.
+7. **One variable at a time** when testing titles, length or hooks, so the result means something.
+8. **Length.** Start 12–22 s. If loop-ending videos beat the rest on retention, shift toward 12–15 s micro loops.
+9. **Slots.** Keep weekday 23:00 / weekend 17:00 (Israel time, US after-school) until 3+ weeks of data; then compare by `slot` in the scoreboard and check `getBestTimeToPostByNetwork`.
+
+## 6. Re-optimizing videos that are already live
+- With the current tools, published titles and descriptions **cannot be changed** (Metricool does not edit published YouTube videos). The Bible also forbids re-uploads.
+- So re-optimization means **remaking the premise as a new episode**: same situation, new joke and setting, the stronger hook and title pattern the data points to. Log it with `remakeOf: "epNN"`.
+- If Ori later sets up YouTube API access, add a weekly step: for any flop at 7 days, change only the title to the best-performing title pattern, log it in `titleHistory` with the date, and compare the next 7 days.
+
+## 7. Titles and thumbnails
+- Titles: 25–45 characters before `#shorts`, a situation kids recognise in the first 3 words, one CAPS word, 1–2 emoji. Patterns to test: "When X at Y", "Types of kids during X", "X: Expectation vs Reality", "Never X", "POV: X", "Ranking X", "Me vs my brother when X". The title must match frame 1; a mismatch raises swipe-aways.
+- Thumbnails only work through Zernio (Metricool cannot set them). Render a still at the funniest reaction (big face, ≤ 3 words), save `thumbs/epNN.jpg`, pass `--thumb`. Record `thumbnailFrame` in the log.
+- Frame 1 is the real "thumbnail" in the feed: a visible conflict, the hook caption, and a big face, already moving.
+
+## 8. Volume plan
+- While Metricool is the only publisher: about 4–5 a week, never more than 19 in a calendar month.
+- Once Zernio works (`data/config.json` → `zernio.enabled`): one Short a day. After 3 weeks, go to 2 a day only if median retention has not dropped and every video still passes the quality gate. Variety rules from the Bible still apply; YouTube's spam policy punishes near-identical uploads more than it rewards volume.
+
+## 9. Hypothesis register
+| # | hypothesis | test | status |
+|---|---|---|---|
+| H1 | Gaming topics beat school and home for 8–15 | compare index by topic | open |
+| H2 | "Types of kids" lists hold retention (viewers wait for "their" type) | ep02 vs F1 skits | open |
+| H3 | Mochi-chaos endings get more shares | shares/100 by focus | open |
+| H4 | 12–20 s beats 22 s+ | index by lengthBucket | open |
+| H5 | Seamless loops push retention past 100 % | ep05 vs the rest | open |
+| H6 | Seasonal topics beat evergreen in December | ep04 vs evergreen | open |
+| H7 | A named recurring series lifts views per video over one-offs | once a WINNER exists | open |
+| H8 | Sibling rivalry (Pip vs Bo) is a stronger sub-niche than solo Pip | index by subNiche | open |
+| H9 | A custom thumbnail raises views from search and the channel page | Zernio uploads with vs without | open (needs Zernio) |
+
+Sub-niches tried so far: gaming-rage (ep01), school-types (ep02), night-sneak (ep03), seasonal-winter-break (ep04), cat-chaos (ep05). Untried candidates: sibling-war (Bo), ranking (F5), "when you…" chain (F6), snow day, New Year countdown, last-day-of-school, level-up power fantasy, tiny-pet-big-trouble, homework excuses.
+
+## Sources
+- Google, "Best practices for Made for Kids YouTube Shorts": https://services.google.com/fh/files/helpcenter/best_practices_for_made_for_kids_youtube_shorts.pdf
+- YouTube Help, features restricted on made for kids content: https://support.google.com/youtube/answer/9632097
+- vidIQ, "How does the YouTube Shorts algorithm work in 2026": https://vidiq.com/blog/post/youtube-shorts-algorithm/

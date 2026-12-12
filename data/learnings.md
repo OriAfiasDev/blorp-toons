@@ -1,5 +1,18 @@
 # Learnings (newest first)
 
+## 2026-12-12: Growth system set up (manual session, Saturday)
+**What happened (numbers):** ep01 went live Dec 9 21:05 UTC (`ILtM0pnSXrY`) and ep02 Dec 10 21:04 UTC (`BU52mUm68KA`). Metricool already lists both with their YouTube ids, but per-video views, watch time and likes are still null (YouTube Analytics lag). Channel: 4 subscribers on Dec 12, 6 views logged Dec 9. ep01's live title gained a `#gaming` tag after upload (Metricool or YouTube added it; we did not). ep03–ep05 are pending for Dec 12, 13 and 14. Raw pull: `data/metrics/2026-12-12.json`.
+
+**What changed in the system**
+- `tools/analytics.py` keeps every snapshot in `data/history.json` / `data/channel_history.json` (Metricool forgets after 30 days) and writes `data/SCOREBOARD.md` with views at 24 h / 72 h / 7 d, retention, likes and shares per 100 views, an age-matched index and a verdict per video, plus averages by format, sub-niche, hook type, title pattern, length and slot.
+- `data/PLAYBOOK.md` holds the decision rules (72 h minimum, WINNER → series, kill rule, 60 / 40 after 8 judged videos), what Made for Kids removes, the title and thumbnail rules, and the hypothesis register (H1–H9). Every log entry now carries `subNiche`, `hookType`, `titlePattern`, `publisher` so the scoreboard can group them.
+- `tools/publish_zernio.py` + `data/config.json` prepare a second publisher with no monthly cap. Disabled until Ori connects it (Zernio account, YouTube channel, API key stored as an environment secret, zernio.com allowed). Direct YouTube API upload was rejected for now: uploads from an unaudited Google Cloud project are locked private.
+- RUNBOOK now expects two runs a week (Sunday and Wednesday 12:40) so the calendar never has gaps and analysis happens twice as often.
+
+**Risk noted:** Google's Made for Kids quality guide lists "disrespecting parents" and hurtful pranks as low quality. Keep Mom as an obstacle with a fair comeuppance for Pip, never as the butt of the joke.
+
+**Plan for the next run:** ingest, check whether ep01/ep02 have numbers yet (they will be ~4 and ~3 days old), keep exploring: F5 ranking, F6 "when you…" chain, a sibling-war (Pip vs Bo) episode, and the last-day-of-school / snow-day seasonal moment.
+
 ## 2026-12-09: Week 2 run (first scheduled run, Wednesday 12:40)
 **What happened (numbers):** nothing has been published yet. All 5 posts from the setup run are PENDING in Metricool, and the first (ep01) goes live tonight at 23:00 Asia/Jerusalem. Evolution shows 1 subscriber, logged on Dec 8 before any upload; Dec 9 had 0 gained, 0 lost and 0 views. Videos and traffic source are empty. Raw pull: `data/metrics/2026-12-09.json`. There are no snapshots to add to `log.json` yet.
 

@@ -9,6 +9,7 @@ if [ -z "$eps" ]; then for f in episodes/ep[0-9]*.js; do e=$(basename "$f" .js);
 for ep in $eps; do
   echo "== $ep"
   python3 render.py "$ep" --stills 0
+  rm -f out/${ep}_still_*.png
   dur=$(python3 -c "import json;print(json.load(open('out/$ep.json'))['duration'])")
   times=$(python3 -c "d=$dur;print(','.join(str(round(d*(i+.5)/8,2)) for i in range(8)))")
   thumb=$(grep -oP 'thumbT:\s*\K[0-9.]+' "episodes/$ep.js" || python3 -c "print(round($dur*0.6,2))")
@@ -20,5 +21,5 @@ for ep in $eps; do
   python3 render.py "$ep" --stills "$thumb"
   ffmpeg -y -loglevel error -i "out/${ep}_still_${thumb}.png" -q:v 3 "thumbs/$ep.jpg"
   cp "out/${ep}_sheet.png" "qa/${ep}_sheet.png"; cp "out/${ep}_vsheet.png" "qa/${ep}_vsheet.png"
-  for p in out/${ep}_audio*.png out/${ep}_wave*.png; do [ -f "$p" ] && cp "$p" qa/; done
+  for p in out/${ep}_audio*.png out/${ep}_wave*.png; do if [ -f "$p" ]; then cp "$p" qa/; fi; done
 done

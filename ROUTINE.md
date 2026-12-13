@@ -1,6 +1,6 @@
 # Routine
 
-**Zernio status: NOT CONFIGURED.** Publish through Metricool only, within the monthly cap. This line changes to CONFIGURED in the same commit that sets `zernio.enabled: true` in `data/config.json`; the two must always agree.
+**Zernio status: CONFIGURED.** Publish through Zernio (no monthly cap); Metricool is the fallback within its cap. This line changes to CONFIGURED in the same commit that sets `zernio.enabled: true` in `data/config.json`; the two must always agree.
 
 Set by the channel coordinator on 2026-12-12 as "Blorp Toons growth run"; changed to daily on 2026-12-13 at Ori's request (two Shorts a day once Zernio works). The old Wednesday routine should be turned off; until it is, the lock in RUNBOOK step 0 stops two runs on the same day.
 

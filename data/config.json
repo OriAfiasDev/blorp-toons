@@ -7,7 +7,7 @@
   "role": "analytics + publishing within the cap"
  },
  "zernio": {
-  "enabled": false,
+  "enabled": true,
   "_doc": "Second publisher with no monthly cap, reached through the Zernio connector (MCP). Account and profile ids were read with list_accounts on 2026-12-13 (channel UC9ih4ruw0mYBtFmjv4vLOPg). enabled stays false until a run publishes a test post and can push its record; see ROUTINE.md.",
   "apiBase": "https://zernio.com/api/v1",
   "youtubeAccountId": "6b1f03cb1f66a183c534111a",

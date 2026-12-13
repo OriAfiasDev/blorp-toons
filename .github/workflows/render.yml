@@ -1,0 +1,53 @@
+name: render
+# Renders new episodes on GitHub's runner (the Claude run's container has no browser).
+# Trigger: a push that changes episode sources. Commits videos/, thumbs/ and qa/ back to the same branch.
+# Pushes made with GITHUB_TOKEN never start another workflow run, so this cannot loop.
+on:
+  push:
+    branches: [claude/project-thread-aqk6pf, main]
+    paths: ['episodes/**', 'engine/**', 'audio.py', 'render.py', 'make.sh', 'tools/ci_render.sh', '.github/workflows/render.yml']
+  workflow_dispatch:
+    inputs:
+      episodes: { description: 'Episode ids to (re)render, space separated; empty = all unrendered', required: false }
+permissions:
+  contents: write
+concurrency:
+  group: render-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  render:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Anything to render?
+        id: need
+        run: |
+          todo="${{ github.event.inputs.episodes }}"
+          if [ -z "$todo" ]; then for f in episodes/ep[0-9]*.js; do e=$(basename "$f" .js); [ -f "videos/$e.mp4" ] || todo="$todo $e"; done; fi
+          echo "todo=$todo" >> "$GITHUB_OUTPUT"; echo "to render: [$todo]"
+      - uses: actions/setup-python@v5
+        if: steps.need.outputs.todo != ''
+        with: { python-version: '3.12', cache: pip }
+      - uses: actions/setup-node@v4
+        if: steps.need.outputs.todo != ''
+        with: { node-version: '20', cache: npm }
+      - name: Install
+        if: steps.need.outputs.todo != ''
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-noto-color-emoji > /dev/null
+          pip install -q numpy scipy matplotlib pillow playwright
+          python -m playwright install --with-deps chromium > /dev/null
+          npm ci --silent
+      - name: Render
+        if: steps.need.outputs.todo != ''
+        run: tools/ci_render.sh ${{ steps.need.outputs.todo }}
+      - name: Commit back
+        if: steps.need.outputs.todo != ''
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add videos thumbs qa
+          git commit -m "render:${{ steps.need.outputs.todo }} [skip ci]" || exit 0
+          for i in 1 2 3; do git pull --rebase -q origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}" && exit 0; sleep 5; done; exit 1

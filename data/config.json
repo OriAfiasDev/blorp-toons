@@ -1,7 +1,11 @@
 {
  "_doc": "Read by every run. Change only with a reason logged in data/learnings.md.",
  "timezone": "Asia/Jerusalem",
- "metricool": {"brandId": "8690408", "monthlyCap": 19, "role": "analytics + publishing within the cap"},
+ "metricool": {
+  "brandId": "8690408",
+  "monthlyCap": 19,
+  "role": "analytics + publishing within the cap"
+ },
  "zernio": {
   "enabled": false,
   "_doc": "Second publisher with no monthly cap. Set enabled=true only after tools/publish_zernio.py check succeeds from the run's environment. Then Zernio publishes every video and Metricool is analytics only.",
@@ -9,10 +13,24 @@
   "youtubeAccountId": null
  },
  "cadence": {
-  "postsPerDayWhenCapped": "about 4-5 per week, never above metricool.monthlyCap per calendar month",
-  "postsPerDayUncapped": 1,
+  "postsPerDayWhenCapped": "one on about every other day, never above metricool.monthlyCap per calendar month",
+  "postsPerDayUncapped": 2,
   "maxPostsPerDay": 2,
-  "slots": {"weekday": ["23:00"], "weekend": ["17:00"], "secondSlotWhenTwoPerDay": "16:00"}
+  "slots": {
+   "weekday": [
+    "23:00"
+   ],
+   "weekend": [
+    "17:00"
+   ],
+   "secondSlotWhenTwoPerDay": "16:00"
+  },
+  "runSchedule": "daily 12:40 Asia/Jerusalem, produces the next day"
  },
- "analytics": {"winnerIndex": 2.0, "flopIndex": 0.5, "minVideosForIndex": 3, "exploitAfterVideosAt72h": 8}
+ "analytics": {
+  "winnerIndex": 2.0,
+  "flopIndex": 0.5,
+  "minVideosForIndex": 3,
+  "exploitAfterVideosAt72h": 8
+ }
 }

@@ -1,6 +1,6 @@
 # Scheduled run: step by step
 
-The routine runs twice a week (Sunday and Wednesday, 12:40 Israel time). Each run follows this exactly. Ori is not watching and must not be asked anything. Decide, log the reason, continue.
+The routine runs every day at 12:40 Israel time and produces the videos for the next day (Ori, Dec 13). Each run follows this exactly. Ori is not watching and must not be asked anything. Decide, log the reason, continue.
 
 ## 0. Environment
 - Repo at `/home/claude/blorp-toons`. If it is missing: call `add_repo` (owner `OriAfiasDev`, repo `blorp-toons`, access `push`), then clone it the way the tool instructs, then `git pull`.
@@ -33,10 +33,10 @@ This fills YouTube ids, publish times and live titles in `data/log.json`, append
 - Look at today's date for upcoming seasonal moments (holidays, school breaks, back-to-school) and use them.
 
 ## 4. How many videos this run
-The window is the days until the next run plus one buffer day (Sunday run: Mon→Thu; Wednesday run: Thu→Mon).
-- **Zernio on** (`data/config.json` → `zernio.enabled: true`): fill every day in the window that has no post yet with one Short (`cadence.postsPerDayUncapped`). Only go to two a day when `PLAYBOOK.md` section 8 allows it.
-- **Zernio off:** Metricool only. Count YouTube posts per calendar month (published and scheduled, from `getScheduledPosts`). Fill days in the window with no post, keeping about 4–5 a week and **no calendar month above 19**.
-- Never more than `cadence.maxPostsPerDay`, never in the past, never on a day that already has its slot used. If N is 0, skip writing episodes: do the analysis and learnings only.
+Each run fills **tomorrow** (Asia/Jerusalem) only. Count what is already scheduled or published for tomorrow from `getScheduledPosts` and, when Zernio is on, `python3 tools/publish_zernio.py posts`.
+- **Zernio on** (`data/config.json` → `zernio.enabled: true`): tomorrow gets `cadence.postsPerDayUncapped` (2) Shorts, at the day's slot and `cadence.slots.secondSlotWhenTwoPerDay`. N = 2 minus what tomorrow already has. If tomorrow already has two, skip writing episodes.
+- **Zernio off:** Metricool only. Count YouTube posts in tomorrow's calendar month (published and scheduled). Room = 19 minus that count. Days left = days from tomorrow to the end of that month. Schedule one for tomorrow only if room > 0 and room ≥ days left ÷ 2 rounded up, or if the previous day had no post; otherwise N is 0. This spreads the cap over the month instead of spending it in ten days. Never above 19 in a calendar month.
+- Never more than `cadence.maxPostsPerDay`, never in the past, never on a day that already has its slots used. If N is 0, skip writing episodes: do the analysis and learnings only.
 
 ## 5. Write the episodes
 - Next ids continue from the highest `epNN` in `episodes/`.

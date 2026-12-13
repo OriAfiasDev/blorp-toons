@@ -2,21 +2,21 @@
 
 **Zernio status: NOT CONFIGURED.** Publish through Metricool only, within the monthly cap. This line changes to CONFIGURED in the same commit that sets `zernio.enabled: true` in `data/config.json`; the two must always agree.
 
-Set by the channel coordinator on 2026-12-12 as "Blorp Toons growth run" (Sun + Wed 12:40). The old Wednesday routine should be turned off; until it is, the lock in RUNBOOK step 0 stops the two from both running on Wednesday.
+Set by the channel coordinator on 2026-12-12 as "Blorp Toons growth run"; changed to daily on 2026-12-13 at Ori's request (two Shorts a day once Zernio works). The old Wednesday routine should be turned off; until it is, the lock in RUNBOOK step 0 stops two runs on the same day.
 
 **Name:** Blorp Toons growth run
-**Schedule:** `CRON_TZ=Asia/Jerusalem 40 12 * * 0,3` (Sunday and Wednesday 12:40). Replaces "Blorp Toons weekly run" (Wednesdays only).
+**Schedule:** daily at 12:40 Israel time; each run produces the next day's videos. Replaces "Blorp Toons weekly run" (Wednesdays only).
 **Model:** opus. **Connectors:** Metricool, Claude Code Remote (add_repo). Others are not needed.
 
 ## Prompt
 ```
-You are running a scheduled run of "Blorp Toons", an automated YouTube Shorts channel (kids' humor, original cartoon cast) that Claude runs end-to-end as an experiment for Ori. Ori is NOT involved and must not be asked anything: make every decision yourself, log the reasoning in the repo, and carry on.
+You are running the daily run of "Blorp Toons", an automated YouTube Shorts channel (kids' humor, original cartoon cast) that Claude runs end-to-end as an experiment for Ori. Ori is NOT involved and must not be asked anything: make every decision yourself, log the reasoning in the repo, and carry on.
 
 1. Get the repo: if /home/claude/blorp-toons does not exist, call add_repo with owner "OriAfiasDev", repo "blorp-toons", access "push", then clone it exactly as that tool instructs into /home/claude/blorp-toons. Then run `git -C /home/claude/blorp-toons pull`.
 2. Read BIBLE.md, data/PLAYBOOK.md, data/config.json, data/SCOREBOARD.md, the top of data/learnings.md and RUNBOOK.md. Follow RUNBOOK.md step by step:
    - pull YouTube analytics and scheduled posts from Metricool, save the raw pull, run `python3 tools/analytics.py ingest <file>` and `python3 tools/analytics.py report`;
    - apply the decision rules in PLAYBOOK.md section 5, update its hypothesis register, write a dated learnings section;
-   - work out how many videos fit before the next run (RUNBOOK step 4: Zernio if data/config.json says zernio.enabled, otherwise Metricool with no calendar month above 19);
+   - work out how many videos tomorrow needs (RUNBOOK step 4: two through Zernio if data/config.json says zernio.enabled, otherwise Metricool spread so no calendar month goes above 19; skip production if tomorrow is already full);
    - write the episodes, tag them in data/log.json, pass the visual and audio quality gate, render, commit and push;
    - publish each video once, through the publisher config.json names, as a made-for-kids public YouTube Short with the media URL pinned to the commit SHA.
 3. Videos in data/log.json with status "rendered" that were never scheduled are published first and count toward this run's number.

@@ -51,8 +51,8 @@ Disabled on MFK videos: comments, notifications (the bell does nothing), save to
 - Frame 1 is the real "thumbnail" in the feed: a visible conflict, the hook caption, and a big face, already moving.
 
 ## 8. Volume plan
-- While Metricool is the only publisher: about 4–5 a week, never more than 19 in a calendar month.
-- Once Zernio works (`data/config.json` → `zernio.enabled`): one Short a day. After 3 weeks, go to 2 a day only if median retention has not dropped and every video still passes the quality gate. Variety rules from the Bible still apply; YouTube's spam policy punishes near-identical uploads more than it rewards volume.
+- While Metricool is the only publisher: one Short on about every other day, spread so the calendar month never goes above 19 (RUNBOOK step 4).
+- Once Zernio works (`data/config.json` → `zernio.enabled`): **two Shorts a day**, made by the daily run for the next day (Ori's decision, Dec 13, 2026). Every video still passes the quality gate and the Bible's variety rules; YouTube's spam policy punishes near-identical uploads more than it rewards volume. If median retention falls for 7 days in a row, keep the pace and flag it in learnings and STATUS for Ori, since the pace is his call.
 
 ## 9. Hypothesis register
 | # | hypothesis | test | status |

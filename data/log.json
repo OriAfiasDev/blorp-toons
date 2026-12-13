@@ -222,13 +222,18 @@
   "focus": "pip",
   "hook": "\"Phone at 1%\" caption with blinking red battery",
   "loop": "none (dead phone, Mochi halo)",
-  "status": "written",
+  "status": "scheduled",
   "snapshots": [],
   "subNiche": "phone-battery",
   "hookType": "panic-stat-caption",
   "titlePattern": "When your <thing> <bad state>",
   "thumbnailFrame": 8.9,
   "remakeOf": null,
-  "series": null
+  "series": null,
+  "publisher": "zernio",
+  "scheduledFor": "2026-12-13T23:50:00",
+  "zernioPostId": "6b1f0e9c09608fdfe17c4c4e",
+  "mediaUrl": "https://cdn.jsdelivr.net/gh/OriAfiasDev/blorp-toons@22dfd9aa11f408282e5f8c3f4ebde558b08241ab/videos/ep06.mp4",
+  "thumbnail": "thumbs/ep06.jpg"
  }
 ]

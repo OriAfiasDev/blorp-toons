@@ -1,5 +1,10 @@
 # Learnings (newest first)
 
+## 2026-12-13 (live check, Zernio + GitHub rendering)
+- The run's container cannot download a browser (network policy), so rendering moved to GitHub Actions (`.github/workflows/render.yml`), approved by Ori. ep06 was the first CI render: about 3 minutes, QA sheets look clean, audio peak 0.82.
+- Zernio connector `create_post`: platform fields go in `platformOptions`, not `platformSpecificData`; `profileId` must be left out when `platforms` is given. `tools/publish_zernio.py` now prints that shape.
+- ep06 "When your phone hits 1%" (F1, new sub-niche phone-battery) is the first Zernio post, Sun Dec 13 23:50, a second Short that day (ep04 went out at 17:00).
+
 ## 2026-12-12: Growth system set up (manual session, Saturday)
 **What happened (numbers):** ep01 went live Dec 9 21:05 UTC (`ILtM0pnSXrY`) and ep02 Dec 10 21:04 UTC (`BU52mUm68KA`). Metricool already lists both with their YouTube ids, but per-video views, watch time and likes are still null (YouTube Analytics lag). Channel: 4 subscribers on Dec 12, 6 views logged Dec 9. ep01's live title gained a `#gaming` tag after upload (Metricool or YouTube added it; we did not). ep03–ep05 are pending for Dec 12, 13 and 14. Raw pull: `data/metrics/2026-12-12.json`.
 

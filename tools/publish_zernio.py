@@ -57,10 +57,11 @@ def payload(e, sha, at, thumb, account):
         'content': e.get('description', ''),
         'tags': e.get('tags', [])[:15],
         'mediaItems': [media],
-        'platforms': [{'platform': 'youtube', 'accountId': account, 'platformSpecificData': {
+        # The Zernio MCP create_post takes platform fields as platformOptions (REST docs call them
+        # platformSpecificData) and refuses profileId on a post with platforms (2026-12-13).
+        'platforms': [{'platform': 'youtube', 'accountId': account, 'platformOptions': {
             'title': title[:100], 'visibility': 'public', 'madeForKids': True,
             'containsSyntheticMedia': False, 'categoryId': '23'}}],
-        'profileId': CFG['zernio'].get('profileId'),
         'externalId': e['id'],
         'scheduledFor': at,
         'timezone': CFG['timezone'],

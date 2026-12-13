@@ -28,6 +28,8 @@ Co-Authored-By: Claude <noreply@anthropic.com>
 ## When Zernio is connected
 Ori connected the channel to Zernio on 2026-12-13. A network secret does not reach the runs (they run in the channel's built-in environment, which nobody can edit from Claude Duet), so the route is the **Zernio connector**: Ori adds it to his claude.ai account (custom connector `https://mcp.zernio.com/v2/mcp`, signs in to Zernio there). Connector calls go through Anthropic's servers, so no network setting or key is needed in the run. Never put a Zernio key in the repo, a prompt or a message.
 
+**Working branch.** The daily run lives in a runner thread that can push only to `claude/project-thread-aqk6pf`; that branch holds the live data and every push goes there (RUNBOOK step 0 has the exact start line, which merges `main` in first). The scheduled routine only posts a marker, and the channel hands it to the runner thread. A run on any other branch, or one that cannot push to that branch, counts as "cannot push" below.
+
 **Push first.** Zernio posts are recorded only in data/log.json. If a run cannot push (the RUN_LOCK push in RUNBOOK step 0 was refused for access, not for a conflict), it publishes **nothing** through Zernio that run: a post it cannot record would be posted again by the next run. Note it in one line in data/STATUS.md and use Metricool within the cap.
 
 **Every run, while the status line above says NOT CONFIGURED,** do this before RUNBOOK step 4:

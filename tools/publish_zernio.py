@@ -68,9 +68,9 @@ def payload(e, sha, at, thumb, account):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('cmd', choices=['check', 'post', 'posts'])
+    ap.add_argument('cmd', choices=['check', 'post', 'posts', 'record'])
     ap.add_argument('ep', nargs='?')
-    ap.add_argument('--sha'); ap.add_argument('--at'); ap.add_argument('--thumb'); ap.add_argument('--dry-run', action='store_true')
+    ap.add_argument('--sha'); ap.add_argument('--at'); ap.add_argument('--thumb'); ap.add_argument('--dry-run', action='store_true'); ap.add_argument('--post-id')
     a = ap.parse_args()
 
     if a.cmd == 'check':
@@ -87,11 +87,11 @@ def main():
         print(json.dumps(body, indent=1, ensure_ascii=False)[:20000])
         sys.exit(0 if code == 200 else 1)
 
-    # post
+    # post / record
     if not (a.ep and a.sha and a.at):
-        sys.exit('post needs: epNN --sha <commit> --at YYYY-MM-DDTHH:MM:SS')
+        sys.exit('post and record need: epNN --sha <commit> --at YYYY-MM-DDTHH:MM:SS')
     account = CFG['zernio'].get('youtubeAccountId')
-    if not account and not a.dry_run:
+    if not account and not a.dry_run and a.cmd == 'post':
         sys.exit('data/config.json zernio.youtubeAccountId is empty: run `check` first and store the id')
     p, log = log_entries()
     e = next((x for x in log if x['id'] == a.ep), None)
@@ -100,10 +100,17 @@ def main():
     if e.get('status') in ('scheduled', 'published'):
         sys.exit(f'{a.ep} is already {e["status"]}; refusing to post twice')
     body = payload(e, a.sha, a.at, a.thumb, account or '<accountId>')
-    if a.dry_run:
+    if a.cmd == 'record':
+        # The post was created through the Zernio connector (MCP); store it in the log.
+        if not a.post_id:
+            sys.exit('record needs --post-id <Zernio post id>')
+        resp = {'post': {'_id': a.post_id}}
+        code = 201
+    elif a.dry_run:
         print(json.dumps(body, indent=1, ensure_ascii=False))
         return
-    code, resp = call('POST', '/posts', body)
+    else:
+        code, resp = call('POST', '/posts', body)
     print(json.dumps({'http': code, 'response': resp}, indent=1, ensure_ascii=False)[:5000])
     if code not in (200, 201):
         sys.exit(1)

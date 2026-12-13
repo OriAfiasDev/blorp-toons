@@ -26,10 +26,14 @@ Co-Authored-By: Claude <noreply@anthropic.com>
 ```
 
 ## When Zernio is connected
-Ori connected the channel to Zernio on 2026-12-13. Two things are still his to do, in the cloud environment the routine runs in: allow the host `zernio.com`, and add the API key as a network secret for that host (header `Authorization`, value `Bearer <key>`), so the key never sits in the prompt, the repo or a message.
+Ori connected the channel to Zernio on 2026-12-13. A network secret does not reach the runs (they run in the channel's built-in environment, which nobody can edit from Claude Duet), so the route is the **Zernio connector**: Ori adds it to his claude.ai account (custom connector `https://mcp.zernio.com/v2/mcp`, signs in to Zernio there). Connector calls go through Anthropic's servers, so no network setting or key is needed in the run. Never put a Zernio key in the repo, a prompt or a message.
 
 **Every run, while the status line above says NOT CONFIGURED,** do this before RUNBOOK step 4:
-1. Run `python3 tools/publish_zernio.py check`.
-2. If it exits 0 and lists exactly one YouTube account, turn Zernio on in one commit: set `zernio.enabled: true` and `zernio.youtubeAccountId` to that account's id in `data/config.json`, change the status line above to `**Zernio status: CONFIGURED.**` (keep the rest of that paragraph accurate), and add a dated line to data/STATUS.md. Then publish this run's first video through Zernio, run `python3 tools/publish_zernio.py posts` to see it listed, and only then publish the rest through Zernio. If the first post fails, set `enabled` back to false and the status line back to NOT CONFIGURED in one commit, and publish through Metricool.
-3. If it lists more than one YouTube account, do not pick one: stay on Metricool and note the account names in data/STATUS.md.
-4. If it fails (blocked host, 401, no account), stay on Metricool, note the HTTP result in data/STATUS.md in one line, and do not tell Ori about it: the channel still publishes within the cap.
+1. Look for the Zernio connector's tools (ToolSearch for "zernio", e.g. `list_accounts`, `create_post`, `search_operations`, `call_operation`). If there are none, also try `python3 tools/publish_zernio.py check` (works only if a network secret ever reaches the run). If neither works, stay on Metricool, note it in one line in data/STATUS.md, and do not tell Ori: the channel still publishes within the cap.
+2. Call `list_accounts`. If it lists exactly one YouTube account, turn Zernio on in one commit: set `zernio.enabled: true` and `zernio.youtubeAccountId` to that account's id in `data/config.json`, change the status line above to `**Zernio status: CONFIGURED.**` (keep the rest of that paragraph accurate), and add a dated line to data/STATUS.md. With more than one YouTube account, do not pick: stay on Metricool and note the names in STATUS.
+3. Publish this run's first video through Zernio as a test, check that Zernio lists it, and only then publish the rest. If the first post fails, set `enabled` back to false and the status line back to NOT CONFIGURED in one commit, and publish through Metricool.
+
+**Publishing one video through the connector:**
+1. `python3 tools/publish_zernio.py post epNN --sha <commit> --at <YYYY-MM-DDTHH:MM:SS> [--thumb <url>] --dry-run` prints the exact createPost body (made for kids, public, title, media URL pinned to the commit, schedule time, time zone).
+2. Send that body unchanged with the connector: `search_operations` for the create-post operation, then `call_operation` with its `operation_id` and the body as `body`. If the connector rejects a field, fix only that field and log it in learnings. Never change madeForKids, visibility or containsSyntheticMedia.
+3. `python3 tools/publish_zernio.py record epNN --sha <commit> --at <same time> --post-id <id Zernio returned>` stores it in data/log.json. Commit and push.

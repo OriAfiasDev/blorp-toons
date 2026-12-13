@@ -195,5 +195,40 @@
   "titlePattern": "Never <do X>",
   "thumbnailFrame": null,
   "publisher": "metricool"
+ },
+ {
+  "id": "ep06",
+  "title": "When your phone hits 1% 😱🔋",
+  "format": "F1",
+  "topic": "home",
+  "cast": [
+   "pip",
+   "mochi"
+  ],
+  "duration": 13.0,
+  "description": "Pip plugged in at 1%... so why is it still 1%? 🐱🔌",
+  "tags": [
+   "phone battery",
+   "1 percent",
+   "low battery",
+   "gamer",
+   "cat",
+   "funny cat",
+   "funny animation",
+   "cartoon",
+   "relatable",
+   "funny shorts"
+  ],
+  "focus": "pip",
+  "hook": "\"Phone at 1%\" caption with blinking red battery",
+  "loop": "none (dead phone, Mochi halo)",
+  "status": "written",
+  "snapshots": [],
+  "subNiche": "phone-battery",
+  "hookType": "panic-stat-caption",
+  "titlePattern": "When your <thing> <bad state>",
+  "thumbnailFrame": 8.9,
+  "remakeOf": null,
+  "series": null
  }
 ]

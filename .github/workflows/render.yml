@@ -29,7 +29,7 @@ jobs:
           echo "todo=$todo" >> "$GITHUB_OUTPUT"; echo "to render: [$todo]"
       - uses: actions/setup-python@v5
         if: steps.need.outputs.todo != ''
-        with: { python-version: '3.12', cache: pip }
+        with: { python-version: '3.12' }
       - uses: actions/setup-node@v4
         if: steps.need.outputs.todo != ''
         with: { node-version: '20', cache: npm }

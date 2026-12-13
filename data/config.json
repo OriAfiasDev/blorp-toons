@@ -8,9 +8,10 @@
  },
  "zernio": {
   "enabled": false,
-  "_doc": "Second publisher with no monthly cap. Set enabled=true only after tools/publish_zernio.py check succeeds from the run's environment. Then Zernio publishes every video and Metricool is analytics only.",
+  "_doc": "Second publisher with no monthly cap, reached through the Zernio connector (MCP). Account and profile ids were read with list_accounts on 2026-12-13 (channel UC9ih4ruw0mYBtFmjv4vLOPg). enabled stays false until a run publishes a test post and can push its record; see ROUTINE.md.",
   "apiBase": "https://zernio.com/api/v1",
-  "youtubeAccountId": null
+  "youtubeAccountId": "6b1f03cb1f66a183c534111a",
+  "profileId": "6b1f03bc98315b863d7b6eab"
  },
  "cadence": {
   "postsPerDayWhenCapped": "one on about every other day, never above metricool.monthlyCap per calendar month",

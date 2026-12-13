@@ -59,8 +59,9 @@ def payload(e, sha, at, thumb, account):
         'mediaItems': [media],
         'platforms': [{'platform': 'youtube', 'accountId': account, 'platformSpecificData': {
             'title': title[:100], 'visibility': 'public', 'madeForKids': True,
-            'containsSyntheticMedia': False, 'categoryId': '23', 'notifySubscribers': True,
-            'defaultLanguage': 'en'}}],
+            'containsSyntheticMedia': False, 'categoryId': '23'}}],
+        'profileId': CFG['zernio'].get('profileId'),
+        'externalId': e['id'],
         'scheduledFor': at,
         'timezone': CFG['timezone'],
     }

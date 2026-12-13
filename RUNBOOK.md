@@ -45,6 +45,16 @@ Each run fills **tomorrow** (Asia/Jerusalem) only. Count what is already schedul
 - Tag every episode in `data/log.json` with `format`, `topic`, `subNiche`, `focus`, `hookType`, `titlePattern`, and `remakeOf` / `series` where they apply. The scoreboard groups by these fields; an untagged video teaches nothing.
 - Implement `episodes/epNN.js`, using ep01–ep03 as the pattern. Keep the main characters large and visible, and keep bubbles and marks away from the caption area (y < 380) and the frame edges.
 
+## 5b. Rendering happens on GitHub Actions (since 2026-12-13)
+The run's container has no browser and cannot download one (network policy). Ori approved moving rendering to GitHub (Dec 13).
+- Write `episodes/epNN.js` and its `data/log.json` entry (status `written`), then smoke-test without a browser: `node --check episodes/epNN.js && node tools/smoke.js epNN` (runs every frame against a stub canvas; catches runtime errors).
+- Commit and push to the working branch. `.github/workflows/render.yml` renders every episode that has no `videos/epNN.mp4` (`tools/ci_render.sh`) and commits back `videos/epNN.mp4`, `thumbs/epNN.jpg` (frame `thumbT` from the episode, else 60 %), and `qa/epNN_sheet.png`, `qa/epNN_vsheet.png`, `qa/epNN_audio.txt`. A render takes about 3–6 minutes.
+- Wait for it: poll `git fetch origin <branch>` every 30 s until `videos/epNN.mp4` exists on the remote branch, up to 15 minutes. Check the run with `gh api "repos/oriafiasdev/blorp-toons/actions/runs?per_page=3"`; on failure read the job log (`gh api repos/oriafiasdev/blorp-toons/actions/jobs/<id>/logs`), fix, push again.
+- If the render does not land in time, leave the episode `written`; the next run schedules it first. Report to Ori only if rendering fails on two runs in a row.
+- To force a re-render after fixing an episode, delete its `videos/epNN.mp4` in the same commit as the fix.
+- Then do the quality gate below by **reading the committed QA images** (`qa/epNN_sheet.png`, `qa/epNN_vsheet.png`, `qa/epNN_audio.txt`) instead of rendering locally. Do not try to install a browser in the run's container.
+- **Branch:** the run pushes to its working branch `claude/project-thread-aqk6pf` (this session may not push to `main`). The workflow runs on that branch and on `main`. Media URLs are pinned to a commit SHA, which works from any branch.
+
 ## 6. Quality gate (every episode, no exceptions)
 1. `python3 render.py epNN --stills <6–8 key moments>`, then `python3 tools/sheet.py stills epNN`, then **look at the sheet** (Read the png). Fix hidden or cropped characters, overlaps, unreadable text, empty frames, wrong expressions. Repeat until clean.
 2. `./make.sh epNN`

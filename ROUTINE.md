@@ -17,7 +17,7 @@ You are running the daily run of "Blorp Toons", an automated YouTube Shorts chan
    - pull YouTube analytics and scheduled posts from Metricool, save the raw pull, run `python3 tools/analytics.py ingest <file>` and `python3 tools/analytics.py report`;
    - apply the decision rules in PLAYBOOK.md section 5, update its hypothesis register, write a dated learnings section;
    - work out how many videos tomorrow needs (RUNBOOK step 4: two through Zernio if data/config.json says zernio.enabled, otherwise Metricool spread so no calendar month goes above 19; skip production if tomorrow is already full);
-   - write the episodes, tag them in data/log.json, pass the visual and audio quality gate, render, commit and push;
+   - write the episodes, tag them in data/log.json, commit and push; GitHub Actions renders them (RUNBOOK 5b); wait for the render commit, then pass the visual and audio quality gate on the committed QA sheets;
    - publish each video once, through the publisher config.json names, as a made-for-kids public YouTube Short with the media URL pinned to the commit SHA.
 3. Videos in data/log.json with status "rendered" that were never scheduled are published first and count toward this run's number.
 4. Commit messages end with:

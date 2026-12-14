@@ -399,11 +399,16 @@
   "thumbnailFrame": 17.7,
   "value": "help: Bo helps Pip do the homework; the honest effort ranks highest",
   "titleSuffix": false,
-  "status": "written",
+  "status": "scheduled",
   "snapshots": [],
   "remakeOf": null,
   "series": null,
-  "publisher": "zernio"
+  "publisher": "zernio",
+  "scheduledFor": "2026-12-15T16:00:00",
+  "zernioPostId": "6b1fcbb3b26a1ffbeff934fb",
+  "mediaUrl": "https://cdn.jsdelivr.net/gh/OriAfiasDev/blorp-toons@94c370d949c99199e22a53e6def664c7c6548a76/videos/ep07.mp4",
+  "playlist": "school",
+  "thumbnail": "thumbs/ep07.jpg"
  },
  {
   "id": "ep08",
@@ -460,10 +465,15 @@
   "thumbnailFrame": 15.8,
   "value": "share: Bo splits the last cookie and gives Pip the bigger half; they laugh together",
   "titleSuffix": true,
-  "status": "written",
+  "status": "scheduled",
   "snapshots": [],
   "remakeOf": null,
   "series": null,
-  "publisher": "zernio"
+  "publisher": "zernio",
+  "scheduledFor": "2026-12-15T23:00:00",
+  "zernioPostId": "6b1fcbb65525dcab27ef2f9e",
+  "mediaUrl": "https://cdn.jsdelivr.net/gh/OriAfiasDev/blorp-toons@94c370d949c99199e22a53e6def664c7c6548a76/videos/ep08.mp4",
+  "playlist": "siblings",
+  "thumbnail": "thumbs/ep08.jpg"
  }
 ]

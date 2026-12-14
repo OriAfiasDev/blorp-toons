@@ -32,3 +32,9 @@
 - 2026-12-13 23:20 (thread): routine runs can't push; daily work moves to a runner thread that pushes to claude/project-thread-aqk6pf. RUNBOOK step 0 and ROUTINE.md updated: that branch is the working branch, merge main in first.
 
 - 2026-12-14 (thread): discovery strategy in place (data/STRATEGY.md): weekly long-form show via tools/compile.py, 7 playlists and metadata refresh through Zernio (RUNBOOK 2c, 5c). First show expected Sat Dec 19 once 10 Shorts are live. Waiting on Ori: phone-verify the channel for custom thumbnails.
+
+**2026-12-14 13:00 (daily run, runner thread): OK.** Tue Dec 15 had nothing scheduled (N = 2). Wrote ep07 "Ranking homework EXCUSES" (F5 ranking, school) and ep08 "Having a BIG brother be like" (F6 chain, home), rendered on GitHub Actions, passed QA, and scheduled both through Zernio: ep07 Dec 15 16:00 (post 6b1fcbb3b26a1ffbeff934fb), ep08 Dec 15 23:00 (post 6b1fcbb65525dcab27ef2f9e). Media pinned to commit 94c370d. Metricool December: still 5 of 19 (ep05 pending tonight 23:00).
+- Refreshed descriptions and tags on ep01–ep04 and ep06 through Zernio's createYouTubeVideoEdit (works on Metricool uploads too). ep05 follows once live.
+- Playlists not created: Zernio's createAccountDestination refused every body shape tried. Next run: look the shape up once; not a blocker.
+- First CI render failed (creak SFX takes no dur); fixed, and a local audio check now runs before every push.
+- Analytics: still no per-video numbers in Metricool. Warnings: none.

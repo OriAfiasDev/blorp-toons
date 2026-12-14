@@ -12,10 +12,25 @@
   "lost": 0.0
  },
  "20261210": {
-  "subscribers": 1.0
+  "subscribers": 1.0,
+  "videoViews": 5.0,
+  "gained": 0.0,
+  "lost": 0.0
+ },
+ "20261211": {
+  "videoViews": 25.0,
+  "gained": 3.0,
+  "lost": 0.0
  },
  "20261212": {
   "subscribers": 4.0,
+  "publishedVideoViews": 0.0,
+  "publishedVideoShares": 0.0
+ },
+ "20261213": {
+  "subscribers": 4.0
+ },
+ "20261214": {
   "publishedVideoViews": 0.0,
   "publishedVideoShares": 0.0
  }

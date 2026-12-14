@@ -24,7 +24,7 @@
     { t: 0.05, name: 'zoom' }, ...hops.map((t, i) => ({ t: t + .02, name: 'boing', p: 1 + i * .1 })), { t: 3.1, name: 'tick' }, { t: 3.3, name: 'rimshot', g: .6 },
     { t: 4.5, name: 'whoosh' }, { t: 4.9, name: 'notif' }, { t: 5.3, name: 'clicks', dur: 1.2, g: .35 }, { t: 6.8, name: 'bloop_down' }, { t: 7.55, name: 'steam', g: .7 },
     { t: 8.9, name: 'whoosh' }, { t: 9.6, name: 'zoom' }, { t: 9.65, name: 'scratch' }, { t: 10.25, name: 'whoosh', p: 1.4 },
-    { t: 10.6, name: 'creak', dur: 1.0, g: .7 }, { t: 11.9, name: 'hit', p: 1.3 }, { t: 12.3, name: 'pop' }, { t: 12.85, name: 'sparkle', g: .6 },
+    { t: 10.6, name: 'creak', g: .7 }, { t: 11.2, name: 'creak', p: 1.2, g: .7 }, { t: 11.9, name: 'hit', p: 1.3 }, { t: 12.3, name: 'pop' }, { t: 12.85, name: 'sparkle', g: .6 },
     { t: 13.75, name: 'whoosh', p: .8 }, { t: 14.1, name: 'zip' }, { t: 14.3, name: 'gulp' }, { t: 14.6, name: 'boing' }, { t: 15.4, name: 'magic', g: .5 }, { t: 16.8, name: 'rimshot' },
   ];
   const music = { style: 'bouncy', bpm: 118, seed: 23, sections: [{ t0: 0, t1: 9.6, gain: .8 }, { t0: 9.65, t1: 11.9, cut: true, gain: .7, tempo: 1.3 }, { t0: 12.2, t1: 17.5, gain: .85 }] };

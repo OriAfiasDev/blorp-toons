@@ -17,7 +17,7 @@ Usage
   python3 tools/publish_zernio.py lint ep07                      # title/description/tags rules (STRATEGY.md section 4)
   python3 tools/publish_zernio.py playlists-todo [--max 8]       # published videos missing from their playlists
   python3 tools/publish_zernio.py meta ep01 [--playlist all] [--refresh] [--title "..."] [--thumb thumbs/ep01.jpg --sha <commit>]
-                                                                 # prints call_operation arguments for createPostEdit
+                                                                 # prints call_operation arguments for createYouTubeVideoEdit
   python3 tools/publish_zernio.py record-yt ep06 --video-id lX3XEeYlS_4   # a Zernio post went live
   python3 tools/publish_zernio.py record-meta ep01 [--playlist all] [--refresh] [--title "..."]   # after Zernio accepted it
 
@@ -214,26 +214,32 @@ def main():
         e = next((x for x in log if x['id'] == a.ep), None) or sys.exit(f'{a.ep} is not in data/log.json')
         if not e.get('youtubeId'):
             sys.exit(f'{a.ep} has no youtubeId yet (not published, or analytics.py ingest has not filled it)')
-        body = {'platform': 'youtube', 'videoId': e['youtubeId'], 'accountId': CFG['zernio']['youtubeAccountId'], 'madeForKids': True}
+        # Zernio v2 createYouTubeVideoEdit (checked live 2026-12-14): path accountId + videoId, body
+        # {content: <description>, platformOptions: {tags, categoryId, madeForKids, title, playlistId, ...}}.
+        # Works for videos uploaded outside Zernio too (ep01-ep05 came from Metricool). Answers a job: get_job.
+        opts = {'madeForKids': True}
+        body = {}
         if a.playlist:
             pid = (PLAYLISTS.get(a.playlist) or {}).get('id') or sys.exit(f'playlist {a.playlist} has no id in data/config.json')
-            body['playlistId'] = pid
+            opts['playlistId'] = pid
         if a.title:
-            body['title'] = full_title(e, a.title)
+            opts['title'] = full_title(e, a.title)
         if a.refresh:
             if lint(e, a.title):
                 sys.exit('fix these first: ' + '; '.join(lint(e, a.title)))
-            body.update({'description': full_description(e), 'tags': fit_tags(e.get('tags', [])),
+            body['content'] = full_description(e)
+            opts.update({'tags': fit_tags(e.get('tags', [])),
                          'categoryId': META.get('categoryLong', '1') if is_long(e) else META.get('categoryShort', '23')})
         if a.thumb:
-            body['thumbnailUrl'] = REPO_CDN.format(sha=a.sha or sys.exit('--thumb needs --sha'), path=a.thumb)
-        if len(body) == 5 and 'madeForKids' in body and not (a.playlist or a.title or a.refresh or a.thumb):
+            opts['thumbnail'] = REPO_CDN.format(sha=a.sha or sys.exit('--thumb needs --sha'), path=a.thumb)
+        if not (a.playlist or a.title or a.refresh or a.thumb):
             sys.exit('nothing to change: pass --playlist, --title, --refresh or --thumb')
+        body['platformOptions'] = opts
         if a.cmd == 'meta':
-            # direct mode: '_' as post id works for videos uploaded outside Zernio (ep01-ep05 came from Metricool)
             day = datetime.date.today().strftime('%Y%m%d')
             key = f"blorp-meta-{e['id']}-{a.playlist or ''}{'-t' if a.title else ''}{'-r' if a.refresh else ''}-{day}"
-            print(json.dumps({'operation_id': 'createPostEdit', 'arguments': {'postId': '_', 'idempotencyKey': key, 'body': body}},
+            print(json.dumps({'operation_id': 'createYouTubeVideoEdit', 'arguments': {
+                'accountId': CFG['zernio']['youtubeAccountId'], 'videoId': e['youtubeId'], 'idempotencyKey': key, 'body': body}},
                              indent=1, ensure_ascii=False))
             return
         now = datetime.datetime.now().isoformat(timespec='minutes')

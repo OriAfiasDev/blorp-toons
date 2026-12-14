@@ -25,7 +25,7 @@ jobs:
         id: need
         run: |
           todo="${{ github.event.inputs.episodes }}"
-          if [ -z "$todo" ]; then for f in episodes/ep[0-9]*.js; do e=$(basename "$f" .js); [ -f "videos/$e.mp4" ] || todo="$todo $e"; done; fi
+          if [ -z "$todo" ]; then for f in episodes/ep[0-9]*.js episodes/hb[0-9]*.js; do [ -f "$f" ] || continue; e=$(basename "$f" .js); [ -f "videos/$e.mp4" ] || todo="$todo $e"; done; fi
           echo "todo=$todo" >> "$GITHUB_OUTPUT"; echo "to render: [$todo]"
       - uses: actions/setup-python@v5
         if: steps.need.outputs.todo != ''

@@ -30,3 +30,5 @@
 - 2026-12-13 23:31 (live check): Zernio account 6b1f03cb… listed as connected; zernio.enabled set to true. ep06 rendered on GitHub Actions (first CI render). First Zernio post follows as the test.
 - 2026-12-13 23:32: ep06 scheduled through Zernio for 23:50 (post 6b1f0e9c09608fdfe17c4c4e), media pinned to 22dfd9a. First Zernio post.
 - 2026-12-13 23:20 (thread): routine runs can't push; daily work moves to a runner thread that pushes to claude/project-thread-aqk6pf. RUNBOOK step 0 and ROUTINE.md updated: that branch is the working branch, merge main in first.
+
+- 2026-12-14 (thread): discovery strategy in place (data/STRATEGY.md): weekly long-form show via tools/compile.py, 7 playlists and metadata refresh through Zernio (RUNBOOK 2c, 5c). First show expected Sat Dec 19 once 10 Shorts are live. Waiting on Ori: phone-verify the channel for custom thumbnails.

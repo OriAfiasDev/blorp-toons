@@ -10,7 +10,7 @@ The routine runs every day at 12:40 Israel time and produces the videos for the 
 - **One run per day.** Two routines may fire at the same minute while the old weekly one is still on. Right after `git pull`, if `data/RUN_LOCK` already holds today's date (Asia/Jerusalem), another run owns today: stop with one line and change nothing. Otherwise write today's date and the time to `data/RUN_LOCK`, commit and push it at once. If that push is rejected, `git pull`, read the lock again, and stop if it now holds today's date.
 - `cd /home/claude/blorp-toons && npm ci --silent`
 - Check `python3 -c "import numpy, scipy, matplotlib, playwright"`. If anything is missing, install it with `pip install --break-system-packages <pkg>`. `render.py` uses system Chrome when it is present, otherwise Playwright's Chromium.
-- Read `BIBLE.md`, `data/PLAYBOOK.md` (decision rules), `data/config.json`, `data/SCOREBOARD.md`, the top of `data/learnings.md`, and `data/log.json`.
+- Read `BIBLE.md`, `data/PLAYBOOK.md` (decision rules), `data/STRATEGY.md` (how we get recommended: long-form shows, playlists, metadata), `data/config.json`, `data/SCOREBOARD.md`, the top of `data/learnings.md`, and `data/log.json`.
 
 ## 1. Find the channel in Metricool
 `getBrandSettings`, then pick the brand whose `networksData` contains `youtubeData` (owner blorptoons@gmail.com, brand id 8690408 at setup). Use its `id` as `blogId` and its timezone. If no brand has YouTube, the connection is broken: go to **Failure**.
@@ -29,6 +29,18 @@ python3 tools/analytics.py report
 ```
 This fills YouTube ids, publish times and live titles in `data/log.json`, appends snapshots to `data/history.json` and `data/channel_history.json` (Metricool forgets after 30 days; the repo does not), and rewrites `data/SCOREBOARD.md`. Rows of nulls mean YouTube has not reported yet (2–3 day lag), not zero views.
 
+## 2b. YouTube ids of Zernio posts
+For every log entry with `publisher: "zernio"`, a `zernioPostId` and no `youtubeId` whose time has passed: `get_post` → if `platforms[0].status` is `published`, `python3 tools/publish_zernio.py record-yt epNN --video-id <platforms[0].platformPostId>`. If it is `failed`, note it in STATUS and treat the episode as `rendered` again (it gets scheduled first, RUNBOOK step 7).
+
+## 2c. Playlists and metadata (Zernio on; since 2026-12-14, `data/STRATEGY.md` 3b and 3d)
+All through the Zernio connector with `call_operation`; the script prints the exact arguments. Each edit spends YouTube quota on Zernio's side, so at most **20 edit calls per run**; leftovers wait for the next run. Commit and push after each group.
+1. **Create missing playlists.** For each key in `data/config.json` → `zernio.playlists` whose `id` is null: `call_operation listAccountDestinations {accountId}`; if a playlist with exactly that `title` exists, store its id. Otherwise `call_operation createAccountDestination {accountId, body}` with `title`, `description` and public privacy (the v1 docs name the fields `title`, `description`, `privacy: "public"`; if the v2 schema refuses that body, read the error, use `docs_search "create YouTube playlist"`, fix only the shape, and log the working shape in `data/learnings.md`). Store the returned id at once (commit + push) so no later run creates a duplicate. Never delete or rename a playlist.
+2. **One-time description and tag refresh** for every published video without `metaRefreshedAt` (ep01–ep06 first, at most 6 per run): write a 2–3 sentence story `description` and 300–480 characters of `tags` in `data/log.json` (STRATEGY section 4), run `python3 tools/publish_zernio.py lint epNN` until it passes, then `python3 tools/publish_zernio.py meta epNN --refresh` → `call_operation` with the printed `operation_id` and `arguments` → when it answers a job, `get_job` until it is done → `python3 tools/publish_zernio.py record-meta epNN --refresh`. Titles stay as they are here.
+3. **Playlist sync:** `python3 tools/publish_zernio.py playlists-todo --max 8`, then for each row `meta <id> --playlist <key>` → `call_operation` → `record-meta <id> --playlist <key>`.
+4. **Flop title change** (PLAYBOOK section 6): `meta epNN --title "<new title>"` → `call_operation` → `record-meta epNN --title "<same>"`.
+5. **Thumbnails of live videos:** only after a Zernio upload with a thumbnail shows it live (Ori must phone-verify the channel first). Then `meta epNN --thumb thumbs/epNN.jpg --sha <commit>` for videos that have a `thumbs/` file but no `thumbnail` in the log, at most 3 per run. If YouTube answers 429 or "not verified", stop thumbnails for 7 days and note it in STATUS.
+If a call fails because the operation or field shape changed, fix only that, log it in learnings, and go on; this step never blocks publishing.
+
 ## 3. Analyze and decide
 - Read `data/SCOREBOARD.md` and apply the decision rules in `data/PLAYBOOK.md` section 5 (72 h minimum, index, WINNER → series, kill rule, explore until 8 videos have 72 h of data, then 60 / 40).
 - Update the hypothesis register in `PLAYBOOK.md` (status: open / supported / rejected, with the numbers). Add new hypotheses when the data suggests one.
@@ -45,7 +57,8 @@ Each run fills **tomorrow** (Asia/Jerusalem) only. Count what is already schedul
 - Next ids continue from the highest `epNN` in `episodes/`.
 - For each: one-line premise, then a hook (frame 1 plus a caption of 7 words or fewer), 4–7 beats with timestamps, a twist at about 70 %, a punchline, and a loop-back ending.
 - Follow the BIBLE variety rules: at least 3 formats in the week, never the same format back to back, distinct settings and jokes.
-- Tag every episode in `data/log.json` with `format`, `topic`, `subNiche`, `focus`, `hookType`, `titlePattern`, and `remakeOf` / `series` where they apply. The scoreboard groups by these fields; an untagged video teaches nothing.
+- Tag every episode in `data/log.json` with `format`, `topic`, `subNiche`, `focus`, `hookType`, `titlePattern`, `value` (the BIBLE rule 7 beat: share, help, make-up, creative-fix…), and `remakeOf` / `series` where they apply. The scoreboard groups by these fields; an untagged video teaches nothing. `titleSuffix` (H10) and `playlist` are set by the publisher script.
+- Write the `description` as 2–3 plain sentences that tell the story with the characters' names, and `tags` as 300–480 characters (broad, series, story), per `data/STRATEGY.md` section 4. `python3 tools/publish_zernio.py lint epNN` must pass.
 - Implement `episodes/epNN.js`, using ep01–ep03 as the pattern. Keep the main characters large and visible, and keep bubbles and marks away from the caption area (y < 380) and the frame edges.
 
 ## 5b. Rendering happens on GitHub Actions (since 2026-12-13)
@@ -58,12 +71,22 @@ The run's container has no browser and cannot download one (network policy). Ori
 - Then do the quality gate below by **reading the committed QA images** (`qa/epNN_sheet.png`, `qa/epNN_vsheet.png`, `qa/epNN_audio.txt`) instead of rendering locally. Do not try to install a browser in the run's container.
 - **Branch:** the run pushes to its working branch `claude/project-thread-aqk6pf` (this session may not push to `main`). The workflow runs on that branch and on `main`. Media URLs are pinned to a commit SHA, which works from any branch.
 
+## 5c. Weekly long-form show (since 2026-12-14, `data/STRATEGY.md` 3a)
+Do this in the run on **Thursday** (it fills Friday's Shorts and prepares Saturday's show), or in any later run that week if Thursday's was missed. Skip when `cadence.longForm` says the week already has a show, or when fewer than `minStories` Shorts are published.
+1. Pick a theme with 10–20 published Shorts that fit it (start with the theme of the best index in the scoreboard; then rotate: gaming, Mochi, school, brothers, seasonal, "best of the week"). Each Short may be in at most `storyReuseMax` shows (`shows` list on its log entry). Order: strongest story first, then alternate characters.
+2. Write a host intro `episodes/hbNN.js` (5–8 s, same engine and structure as an episode, `id: 'hbNN'`): Pip waves, holds up a sign with 1–3 words of the theme, Mochi or Bo pops in, Blorpish line, bouncy music. Smoke-test it like an episode (`node --check` + `node tools/smoke.js hbNN`). Optional outro `hbNN+1` (Pip waves bye). Push; Actions renders it (`tools/ci_render.sh` renders `hb` files too); pass the quality gate on its QA sheet.
+3. Write `compilations/cNN.json`: `{"id", "title", "thumbTitle" (2–4 words), "theme", "intro": "hbNN", "outro"?: "hbMM", "episodes": [...]}`. Build it in the run's container: `python3 tools/compile.py cNN` (about 2 minutes; needs ffmpeg + Pillow, install Pillow with pip if missing). If the container cannot build it, push the spec alone and the `compile` workflow builds it on GitHub; wait for `videos/cNN.mp4` as in step 5b.
+4. Look at `qa/cNN_sheet.png` and `thumbs/cNN.jpg` (Read the images): every story framed, cards readable, nothing cropped, thumbnail words readable at a glance. `qa/cNN.txt` holds the duration, size (must be ≤ 18 MB) and chapters.
+5. Add a log entry: `id: "cNN"`, `kind: "long"`, `title` (STRATEGY section 4, no `#shorts`), `description` (2–3 sentences about the show), `chapters` (copied from `qa/cNN.txt`), `tags`, `format: "S1"`, `stories`, `duration`, `status: "rendered"`; add `cNN` to the `shows` list of every Short in it. `lint cNN` must pass.
+6. Publish in step 7 at `cadence.longForm` day and time, with `--thumb thumbs/cNN.jpg`. It is extra to the day's two Shorts.
+
 ## 6. Quality gate (every episode, no exceptions)
 1. `python3 render.py epNN --stills <6–8 key moments>`, then `python3 tools/sheet.py stills epNN`, then **look at the sheet** (Read the png). Fix hidden or cropped characters, overlaps, unreadable text, empty frames, wrong expressions. Repeat until clean.
 2. `./make.sh epNN`
 3. `python3 tools/sheet.py video epNN <8 times across the video>` and look at it.
 4. `python3 tools/audiocheck.py epNN`: peak below 1.0, no unintended silence of 3 s or more, voice and SFX present where planned.
 5. If ep01 was affected by engine changes, re-render one ep01 still to confirm nothing broke.
+6. Kids quality (BIBLE rule 7): could a 6-year-old tell the story from the sheet alone? Is the value beat visible? Is anyone humiliated or is a mean act rewarded? Fix before publishing.
 
 ## 7. Publish files, then schedule
 Choose the publisher from `data/config.json`. **Zernio on:** every video goes through Zernio (steps 1, 2, then 3b). **Zernio off:** Metricool (steps 1, 2, 3). Never schedule the same video in both.
@@ -77,7 +100,7 @@ Log entries that are still `rendered` (never scheduled) from earlier runs are sc
    - If the media URL is rejected, retry once with the fallback URL. If that also fails, go to **Failure**.
 3b. **Zernio:** render a thumbnail first (`python3 render.py epNN --stills <t>` at the funniest reaction, then `ffmpeg -y -loglevel error -i out/epNN_still_<t>.png -q:v 3 thumbs/epNN.jpg`), commit and push it with the video, then
    `python3 tools/publish_zernio.py post epNN --sha <SHA> --at YYYY-MM-DDTHH:MM:SS --thumb thumbs/epNN.jpg`
-   (local time in `config.timezone`; the script sets made for kids, public, not synthetic, category Comedy, and writes the post id into the log). If Zernio answers with an error, retry once; if it still fails and the month has Metricool room, schedule that video in Metricool instead and log the reason; otherwise go to **Failure**.
+   (local time in `config.timezone`; the script sets made for kids, public, not synthetic, the category (Comedy for Shorts, Film & Animation for shows), the series playlist when its id exists, the full description with the playlist link and channel line, the H10 title suffix, and writes the post id into the log). It runs `lint` first and refuses a risky word. If Zernio answers with an error, retry once; if it still fails and the month has Metricool room, schedule that video in Metricool instead and log the reason; otherwise go to **Failure**.
 4. Store the returned post id or `plannerUrl` on each log entry, set status `scheduled` with the time, then commit and push again.
 
 ## 8. Finish

@@ -5,7 +5,8 @@ set -e
 cd "$(dirname "$0")/.."
 mkdir -p out qa thumbs
 eps="$*"
-if [ -z "$eps" ]; then for f in episodes/ep[0-9]*.js; do e=$(basename "$f" .js); [ -f "videos/$e.mp4" ] || eps="$eps $e"; done; fi
+# epNN = Shorts; hbNN = host bumpers (Pip intros/outros for the long-form show, see tools/compile.py)
+if [ -z "$eps" ]; then for f in episodes/ep[0-9]*.js episodes/hb[0-9]*.js; do [ -f "$f" ] || continue; e=$(basename "$f" .js); [ -f "videos/$e.mp4" ] || eps="$eps $e"; done; fi
 for ep in $eps; do
   echo "== $ep"
   python3 render.py "$ep" --stills 0

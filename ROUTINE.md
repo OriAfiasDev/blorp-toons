@@ -13,12 +13,14 @@ Set by the channel coordinator on 2026-12-12 as "Blorp Toons growth run"; change
 You are running the daily run of "Blorp Toons", an automated YouTube Shorts channel (kids' humor, original cartoon cast) that Claude runs end-to-end as an experiment for Ori. Ori is NOT involved and must not be asked anything: make every decision yourself, log the reasoning in the repo, and carry on.
 
 1. Get the repo: if /home/claude/blorp-toons does not exist, call add_repo with owner "OriAfiasDev", repo "blorp-toons", access "push", then clone it exactly as that tool instructs into /home/claude/blorp-toons. Then run `git -C /home/claude/blorp-toons pull`.
-2. Read BIBLE.md, data/PLAYBOOK.md, data/config.json, data/SCOREBOARD.md, the top of data/learnings.md and RUNBOOK.md. Follow RUNBOOK.md step by step:
+2. Read BIBLE.md, data/PLAYBOOK.md, data/STRATEGY.md, data/config.json, data/SCOREBOARD.md, the top of data/learnings.md and RUNBOOK.md. Follow RUNBOOK.md step by step:
    - pull YouTube analytics and scheduled posts from Metricool, save the raw pull, run `python3 tools/analytics.py ingest <file>` and `python3 tools/analytics.py report`;
+   - keep YouTube ids, playlists and video metadata current through Zernio (RUNBOOK 2b and 2c);
    - apply the decision rules in PLAYBOOK.md section 5, update its hypothesis register, write a dated learnings section;
    - work out how many videos tomorrow needs (RUNBOOK step 4: two through Zernio if data/config.json says zernio.enabled, otherwise Metricool spread so no calendar month goes above 19; skip production if tomorrow is already full);
    - write the episodes, tag them in data/log.json, commit and push; GitHub Actions renders them (RUNBOOK 5b); wait for the render commit, then pass the visual and audio quality gate on the committed QA sheets;
-   - publish each video once, through the publisher config.json names, as a made-for-kids public YouTube Short with the media URL pinned to the commit SHA.
+   - on Thursdays, build the weekly long-form "Blorp Toons Show" for Saturday (RUNBOOK 5c);
+   - publish each video once, through the publisher config.json names, as a made-for-kids public YouTube video with the media URL pinned to the commit SHA.
 3. Videos in data/log.json with status "rendered" that were never scheduled are published first and count toward this run's number.
 4. Commit messages end with:
 Co-Authored-By: Claude <noreply@anthropic.com>
@@ -39,6 +41,6 @@ Ori connected the channel to Zernio on 2026-12-13. A network secret does not rea
 
 **Publishing one video through the connector:**
 0. Before each post, `list_posts` for the profile and skip the episode if a post with `externalId` equal to its id (or the same title) already exists; record that post's id instead.
-1. `python3 tools/publish_zernio.py post epNN --sha <commit> --at <YYYY-MM-DDTHH:MM:SS> [--thumb <path in repo>] --dry-run` prints the exact createPost body: media URL pinned to the commit, title, made for kids, public, category, account, profile, `externalId`, schedule time and time zone.
+1. `python3 tools/publish_zernio.py lint epNN` must pass (risky words, story description, tags; STRATEGY section 4). Then `python3 tools/publish_zernio.py post epNN --sha <commit> --at <YYYY-MM-DDTHH:MM:SS> [--thumb <path in repo>] --dry-run` prints the exact createPost body (the same works for a long-form show `cNN`): media URL pinned to the commit, title, made for kids, public, category, account, profile, `externalId`, schedule time and time zone.
 2. Call the connector's `create_post` with that body's fields unchanged (`content`, `tags`, `mediaItems`, `platforms` with YouTube fields under `platformOptions`, `externalId`, `scheduledFor`, `timezone`; no `profileId`, which the connector refuses on a post with platforms), and `idempotencyKey` set to `blorp-<epNN>-<YYYYMMDD of the slot>` so a retry cannot post twice. If create_post refuses a field, fix only that field, log it in data/learnings.md, and retry once. Never change madeForKids, visibility or containsSyntheticMedia. If `create_post` is missing, use `search_operations` "create post" and `call_operation` with the same body as `body`.
 3. `python3 tools/publish_zernio.py record epNN --sha <commit> --at <same time> --post-id <id Zernio returned>` stores it in data/log.json. Commit and push at once, before the next post.

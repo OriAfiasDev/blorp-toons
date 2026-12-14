@@ -222,7 +222,7 @@ def slot_of(e):
     return ('weekend' if local.weekday() >= 5 else 'weekday') + f'-{local.hour:02d}h'
 
 
-DIMENSIONS = ('format', 'topic', 'subNiche', 'focus', 'hookType', 'titlePattern', 'lengthBucket', 'slot')
+DIMENSIONS = ('format', 'topic', 'subNiche', 'focus', 'hookType', 'titlePattern', 'titleSuffix', 'kind', 'playlist', 'lengthBucket', 'slot')
 
 
 def rows_for_report():
@@ -236,6 +236,7 @@ def rows_for_report():
              'format': e.get('format'), 'topic': e.get('topic'), 'subNiche': e.get('subNiche'),
              'focus': e.get('focus'), 'hookType': e.get('hookType'), 'titlePattern': e.get('titlePattern'),
              'lengthBucket': bucket_len(e.get('duration')), 'slot': slot_of(e),
+             'titleSuffix': 'yes' if e.get('titleSuffix') else 'no', 'kind': e.get('kind', 'short'), 'playlist': e.get('playlist'),
              'age': last.get('ageHours'), 'views': last.get('views'), 'retention': last.get('retention'),
              'likes': last.get('likes'), 'shares': last.get('shares')}
         for h in AGES:
@@ -316,8 +317,22 @@ def report():
         out.append('- Not enough data yet (needs 3+ videos with 72 h of data).')
     tr = chan.get('_traffic', {})
     if tr:
-        k = sorted(tr)[-1]
+        # Discovery check (data/STRATEGY.md section 7): is YouTube starting to push us beyond the Shorts feed?
+        def shares(d):
+            tot = sum(v or 0 for v in d.values())
+            return {s: (v or 0) / tot for s, v in d.items()} if tot else {}
+        keys = sorted(tr)
+        k = keys[-1]
         out += ['', f'## Traffic sources ({k})', '', ', '.join(f'{s}: {fmt(v)}' for s, v in sorted(tr[k].items(), key=lambda x: -(x[1] or 0)))]
+        now = shares(tr[k])
+        if now:
+            ref = next((x for x in keys if x <= (dt.date.fromisoformat(k) - dt.timedelta(days=28)).isoformat()), keys[0])
+            old_ = shares(tr[ref])
+            out += ['', f'Share of views by source, {k} vs {ref}: ' + ', '.join(
+                f"{s} {now[s] * 100:.0f}%" + (f" (was {old_.get(s, 0) * 100:.0f}%)" if ref != k else '')
+                for s in sorted(now, key=lambda x: -now[x]))]
+            non_feed = sum(v for s, v in now.items() if 'SHORT' not in s.upper())
+            out.append(f'Views from outside the Shorts feed: {non_feed * 100:.0f}% (goal: rising month over month).')
     open(BOARD, 'w').write('\n'.join(out) + '\n')
     print(f'report: {BOARD} ({len(rows)} videos)')
 

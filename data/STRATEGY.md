@@ -1,0 +1,131 @@
+# Discovery strategy: getting YouTube to recommend a made-for-kids channel
+
+Written 2026-12-14 at Ori's request ("stay in kids' content, but find a way for YouTube to push it actively").
+The channel stays **made for kids** on every upload. This file is the reasoning; `RUNBOOK.md` has the steps the
+daily run takes, `data/PLAYBOOK.md` the decision rules, `BIBLE.md` what the channel is. Change it only with a dated
+note in `data/learnings.md`. No promises about view numbers: the goal is to open more doors, then let data decide.
+
+## 1. The problem in one paragraph
+By Dec 14 the channel had six ~13–25 s Shorts with 2–19 views each, almost all from the owner's circle.
+Made for kids switches off comments, the notification bell, save-to-playlist and Watch Later for viewers, end screens,
+cards, the miniplayer and personalized ads ([YouTube Help 9632097][mfk]). It does **not** switch off search or
+recommendations. So subscribers will never be notified: every view has to come from a surface YouTube chooses to
+show us on. Today we stand on exactly one surface, the Shorts feed, with a library too small to earn trust.
+
+## 2. What YouTube says it rewards for kids
+- YouTube's "best practices for kids and family content" ([10774223][quality]): high-quality made-for-kids content
+  "gets raised up in recommendations"; low quality is demoted and can lose monetization. High quality = being
+  kind and caring, learning and curiosity, creativity and imagination, life skills, showing the world. Low quality =
+  heavily commercial, encouraging bad behavior, deceptively educational, **hard to follow (often mass-produced or
+  auto-generated)**, **sensational or misleading (including keyword stuffing)**, strange use of kids' characters.
+  The same principles decide what goes into YouTube Kids.
+- YouTube Kids recommends from watch history and searches, drawn from everything available in the app
+  ([YouTube Kids Help 6130531][ytk]). Creators cannot apply; filters plus human checks decide.
+- Google's made-for-kids Shorts guide ([PDF][shortsguide]): a welcoming start, an easy pace without too many cuts,
+  standalone stories, readable without sound, recurring characters and series for recognition, titles that give
+  context or humor, and judge results over **90 days**, not days.
+- Reused and inauthentic content ([YouTube Help 1311392][reuse]): "clips … edited together with little or no
+  narrative" and "templated storylines" are not allowed for monetization and hurt trust. An automated channel is
+  exactly what this policy watches for, so every video needs a clear story, and anything built from old clips needs
+  real framing.
+
+## 3. The plan, by surface
+
+### 3a. Long-form "Blorp Toons Show" (new; the biggest change)
+**Why.** A horizontal video is never a Short, so it competes in suggested videos, the home feed, the TV app and
+YouTube Kids, where families leave cartoons playing. AIR's 2026 notes on kids' channels: kids' viewing is moving
+to the TV, parents can set the Shorts limit to zero (which pushes viewing to longer episodes and playlists), small
+kids' channels that published only long-form had a median of about 63 % more subscribers than mixed ones, and the
+best mix they saw was 25–40 % Shorts by upload count. They also say Shorts are still one of the few discovery
+surfaces left for kids, which is why we keep them
+([AIR, 4 tactics][air4], [AIR, TV][airtv], [AIR, 18,000 channels][air18k]). We cannot animate 5-minute originals
+yet, but we can turn the Shorts into a hosted show.
+
+**What it is.** One a week (Saturday 15:00 Israel time = Saturday morning in the US), 16:9 1280×720, built by
+`tools/compile.py` from 10–20 Shorts that share a theme:
+- a Pip **host intro** (`episodes/hbNN.js`, 5–8 s, Pip presents the theme in Blorpish with a sign), written fresh for
+  every show, plus an optional outro;
+- an "Up next" card before every story (title + a still), a branded frame with the show title and "Story 3 of 12",
+  chapters in the description;
+- one theme per show (gaming fails, Mochi chaos, school, brothers, winter break…), so it is a curated episode and not
+  a dump of uploads. A Short may appear in at most two shows.
+**Limits.** Size ≤ 18 MB so jsDelivr can serve it to Zernio (the tool sets the bitrate from the length); about 2
+minutes of build time in the run's container, no Actions minutes (the compile workflow is only a fallback).
+Target 4–8 minutes once the library allows; the first show waits for 10 stories (about Dec 16–17 at two a day).
+
+### 3b. Playlists (new)
+Made for kids removes end screens and cards, so playlists are the only way to chain one video to the next, and
+they are how the TV app and YouTube Kids keep playing our videos. Zernio can create them and add any of our videos
+to them, including the five that Metricool uploaded (`createAccountDestination`, `createPostEdit` with `_` as the
+post id and the video id). Seven public playlists, defined in `data/config.json` → `zernio.playlists`:
+`all`, `shows`, and one per series (`pip`, `mochi`, `siblings`, `school`, `holidays`). Every video goes into its
+series playlist (at upload) and `all` (next run); shows go to `shows` and `all`. Titles hold what parents search
+("Funny Cat Cartoons for Kids"). Descriptions link the series playlist.
+
+### 3c. Shorts (keep two a day)
+Keep the cadence Ori chose. The research does not say fewer Shorts would help a channel this small; it says
+Shorts alone rarely build a returning audience, which is what 3a and 3b are for. Every Short also gets:
+- a **value beat** from YouTube's quality list (Pip shares, Bo helps, Mochi is forgiven, a creative fix), logged as
+  `value` in `data/log.json`; never mean-spirited endings, never Mom mocked;
+- a **story a 6-year-old can follow** without sound: setup, problem, payoff; no cut faster than every ~1 s.
+
+### 3d. Re-optimizing what is already live (new; possible since Zernio can edit metadata)
+Titles, descriptions, tags, thumbnails and playlists of published videos can now be changed (Zernio "update post
+metadata", which works on videos uploaded outside Zernio too). One-time refresh of ep01–ep06 descriptions and tags,
+then PLAYBOOK section 6: a video that flops at 7 days gets one title change, logged in `titleHistory`.
+
+## 4. Titles, descriptions, tags
+- **Shorts title:** the story moment kids recognise, 25–45 characters, one CAPS word, 1–2 emoji, then `#shorts`.
+  Test H10: on even-numbered episodes add " | Funny Cartoon for Kids" (`metadata.titleSuffix`), odd ones without;
+  log `titleSuffix`. The suffix matches what parents type; the plain title may swipe better. Data decides.
+- **Long-form title:** theme + who + search phrase, e.g. "Pip's Biggest Gamer Fails | Funny Cartoons for Kids
+  (Compilation)". Under 70 characters where possible.
+- **Description:** 2–3 plain sentences that tell the story with the characters' names and the situation (search
+  reads the start), then chapters (long-form), then "More like this: <series playlist>" with its link, then the
+  channel line from `metadata.descriptionFooter`. No keyword lists in the description (keyword stuffing is listed
+  as low quality).
+- **Tags:** 300–480 characters: broad (cartoons for kids, funny cartoons, kids cartoon, animated shorts, family
+  friendly), series (pip cartoon, mochi the cat, brother cartoon), story (wifi, final boss, homework…).
+- **Words to avoid** in titles, descriptions and tags (kids filters and parents read them as unsafe):
+  `metadata.riskyWords` in `data/config.json` (monster, fight, crazy, shocking, scary, prank, crush, kiss…).
+  `tools/publish_zernio.py lint` checks all of this and refuses a risky word.
+
+## 5. Thumbnails
+- YouTube accepts custom thumbnails only from **phone-verified channels** (youtube.com/verify). Until Ori verifies,
+  uploads go out without them and Zernio pauses thumbnails for 7 days after a refusal. That is the one thing only
+  Ori can do.
+- Shorts: the funniest happy or surprised moment, big face, no text over 3 words. Long-form (`thumbs/cNN.jpg`,
+  made by `compile.py`): 2–4 big words plus three story frames, bright and calm. No crying or screaming faces, red
+  arrows or fake "shock" bait; AIR found calmer thumbnails rebuilt trust for kids' channels ([AIR, 4 tactics][air4]).
+
+## 6. Cadence and times
+- Shorts: two a day as now (weekday 23:00 and 16:00, weekend 17:00 and 16:00 Israel time = US after school / weekend
+  late morning).
+- Long-form: Saturday 15:00 Israel time (8:00 US Eastern), one a week, `cadence.longForm` in `data/config.json`.
+  That puts long-form at about 1 in 15 uploads, far below AIR's range; raise to two a week once shows beat the
+  Shorts on watch time (H12).
+
+## 7. How we will know it is working (90-day view, checked every run in `data/SCOREBOARD.md`)
+1. **Where views come from:** the share of views from outside the Shorts feed (suggested, browse/home, search,
+   playlists, YouTube Kids). Today it is close to zero; the goal is a rising share month over month.
+2. **Watch time and average view duration** of the shows vs the Shorts (H12), and returning viewers once
+   Metricool reports them.
+3. **Views per video for the same Short before and after** it joined playlists and got the new description (H11).
+4. **Subscribers gained per week.** Not views alone: subscribers are the sign that YouTube is showing us to people
+   who come back.
+If after 90 days (mid-March 2027) the non-feed share has not moved, the next lever is original long-form episodes
+(engine support for 1920×1080 and 3–5 minute stories), logged as a decision in learnings.
+
+## 8. Hypotheses added to PLAYBOOK section 9
+H10 title suffix; H11 playlists and new descriptions lift old videos; H12 shows earn more watch time per upload than
+Shorts; H13 a value beat does not cost retention.
+
+[mfk]: https://support.google.com/youtube/answer/9632097
+[quality]: https://support.google.com/youtube/answer/10774223
+[ytk]: https://support.google.com/youtubekids/answer/6130531
+[reuse]: https://support.google.com/youtube/answer/1311392
+[shortsguide]: https://services.google.com/fh/files/helpcenter/best_practices_for_made_for_kids_youtube_shorts.pdf
+[air4]: https://air.io/en/audience-growth/growing-youtube-kids-channel-4-data-backed-tactics-in-2026
+[airtv]: https://air.io/en/youtube-hacks/kids-videos-are-booming-on-big-screens-how-to-adapt-to-the-living-room-experience
+[air18k]: https://air.io/en/audience-growth/do-youtube-shorts-help-your-long-form-videos-grow-data-from-18000-channels
+Zernio: docs.zernio.com, pages "YouTube" (playlists, platform fields) and "Update post metadata" (read 2026-12-14).

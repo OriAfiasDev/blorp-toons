@@ -1,0 +1,45 @@
+name: compile
+# Fallback for the long-form show (tools/compile.py). The daily run normally builds compilations in its own
+# container (ffmpeg + Pillow, about 2 minutes) and pushes spec and video together, so this job finds nothing to do.
+# It only builds a compilations/cNN.json whose videos/cNN.mp4 is missing. GITHUB_TOKEN pushes never retrigger.
+on:
+  push:
+    branches: [claude/project-thread-aqk6pf, main]
+    paths: ['compilations/**']
+  workflow_dispatch:
+    inputs:
+      ids: { description: 'Compilation ids to (re)build, space separated; empty = all unbuilt', required: false }
+permissions:
+  contents: write
+concurrency:
+  group: compile-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  compile:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Anything to build?
+        id: need
+        run: |
+          todo="${{ github.event.inputs.ids }}"
+          if [ -z "$todo" ]; then for f in compilations/c[0-9]*.json; do [ -f "$f" ] || continue; c=$(basename "$f" .json); [ -f "videos/$c.mp4" ] || todo="$todo $c"; done; fi
+          echo "todo=$todo" >> "$GITHUB_OUTPUT"; echo "to build: [$todo]"
+      - name: Install
+        if: steps.need.outputs.todo != ''
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core > /dev/null
+          pip install -q pillow
+      - name: Build
+        if: steps.need.outputs.todo != ''
+        run: for c in ${{ steps.need.outputs.todo }}; do python3 tools/compile.py "$c"; done
+      - name: Commit back
+        if: steps.need.outputs.todo != ''
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add videos thumbs qa
+          git commit -m "compile:${{ steps.need.outputs.todo }} [skip ci]" || exit 0
+          for i in 1 2 3; do git pull --rebase -q origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}" && exit 0; sleep 5; done; exit 1

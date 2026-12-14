@@ -1,5 +1,16 @@
 # Learnings (newest first)
 
+## 2026-12-14: Discovery strategy for a made-for-kids channel (thread session, Ori's request)
+**Why:** all six videos had 2–19 views, nearly all from Ori's circle. Ori wants to stay made for kids and get YouTube to push the channel. Full reasoning and sources: `data/STRATEGY.md`.
+**What changed in the system**
+- Weekly long-form **Blorp Toons Show** (16:9, Pip host intro `episodes/hbNN.js`, "Up next" cards, themed, chapters): `tools/compile.py`, RUNBOOK 5c, BIBLE format S1 and rule 4 exception. Tested on ep01–ep06: 2:09, 16.2 MB, built in about 2 minutes in the container. `compile` workflow is a fallback only; `ci_render.sh` now renders `hb` clips too.
+- **Playlists** (7, `zernio.playlists` in config), created and filled through Zernio; works for the Metricool uploads too (direct mode `_` + video id). RUNBOOK 2c.
+- **Metadata:** Zernio can edit title, description, tags, thumbnail and playlist of any of our videos, so PLAYBOOK section 6 now allows one title change for a 7-day flop. One-time description/tag refresh of ep01–ep06. `publish_zernio.py lint` (risky words, story description, tags 300–480 chars), H10 title suffix on even episodes, Film & Animation category for shows.
+- **Kids quality:** BIBLE rule 7 (value beat, followable story), logged as `value`; quality gate item 6.
+- **Measurement:** scoreboard shows the share of views by traffic source vs 4 weeks earlier and the share outside the Shorts feed; new dimensions `titleSuffix`, `kind`, `playlist`. Hypotheses H10–H13. Judge over 90 days (mid-March 2027).
+- ep06's Zernio post went live Dec 13 21:50 UTC as YouTube `lX3XEeYlS_4` (recorded with the new `record-yt`).
+**Needs Ori:** phone-verify the channel (youtube.com/verify) so custom thumbnails are accepted. Nothing else.
+
 ## 2026-12-13 (live check, Zernio + GitHub rendering)
 - The run's container cannot download a browser (network policy), so rendering moved to GitHub Actions (`.github/workflows/render.yml`), approved by Ori. ep06 was the first CI render: about 3 minutes, QA sheets look clean, audio peak 0.82.
 - Zernio connector `create_post`: platform fields go in `platformOptions`, not `platformSpecificData`; `profileId` must be left out when `platforms` is given. `tools/publish_zernio.py` now prints that shape.

@@ -11,7 +11,45 @@
   "_doc": "Second publisher with no monthly cap, reached through the Zernio connector (MCP). Account and profile ids were read with list_accounts on 2026-12-13 (channel UC9ih4ruw0mYBtFmjv4vLOPg). enabled stays false until a run publishes a test post and can push its record; see ROUTINE.md.",
   "apiBase": "https://zernio.com/api/v1",
   "youtubeAccountId": "6b1f03cb1f66a183c534111a",
-  "profileId": "6b1f03bc98315b863d7b6eab"
+  "profileId": "6b1f03bc98315b863d7b6eab",
+  "playlists": {
+   "_doc": "One playlist per series plus 'all' and 'shows'. Created once by the run (ROUTINE.md, 'Playlists'); ids are filled in the commit that creates them. Every video belongs to its series playlist and to 'all'; long-form shows go to 'shows' and 'all'. Titles carry what parents and kids search for (data/STRATEGY.md section 4).",
+   "all": {
+    "title": "Blorp Toons: All Funny Cartoons for Kids",
+    "description": "Every Blorp Toons cartoon in order. Pip the gamer, his big brother Bo and Mochi the cat get into silly everyday trouble. No words needed, so kids anywhere can watch.",
+    "id": null
+   },
+   "shows": {
+    "title": "Blorp Toons Show: Long Cartoon Compilations for Kids",
+    "description": "Longer Blorp Toons episodes for the TV and the car: several Pip and Mochi stories in a row, hosted by Pip.",
+    "id": null
+   },
+   "pip": {
+    "title": "Pip the Gamer: Funny Gaming Cartoons for Kids",
+    "description": "Pip loves video games, and everyday life keeps getting in the way. Short funny cartoons for kids.",
+    "id": null
+   },
+   "mochi": {
+    "title": "Mochi the Cat: Funny Cat Cartoons for Kids",
+    "description": "Mochi the cat causes cute chaos and always looks innocent afterwards. Short funny cat cartoons for kids.",
+    "id": null
+   },
+   "siblings": {
+    "title": "Pip and Bo: Funny Brother Cartoons for Kids",
+    "description": "Little brother Pip and big brother Bo argue over the WiFi, the TV and the last snack, and make up in the end.",
+    "id": null
+   },
+   "school": {
+    "title": "School Day Funnies: Cartoons for Kids",
+    "description": "Tests, homework and the school bus: funny school cartoons every kid knows.",
+    "id": null
+   },
+   "holidays": {
+    "title": "Winter Break and Holiday Cartoons for Kids",
+    "description": "Snow days, winter break and holiday fun with Pip, Bo and Mochi.",
+    "id": null
+   }
+  }
  },
  "cadence": {
   "postsPerDayWhenCapped": "one on about every other day, never above metricool.monthlyCap per calendar month",
@@ -26,12 +64,59 @@
    ],
    "secondSlotWhenTwoPerDay": "16:00"
   },
-  "runSchedule": "daily 12:40 Asia/Jerusalem, produces the next day"
+  "runSchedule": "daily 12:40 Asia/Jerusalem, produces the next day",
+  "longForm": {
+   "_doc": "One 16:9 'Blorp Toons Show' a week, built from Shorts with tools/compile.py (data/STRATEGY.md section 3).",
+   "day": "Saturday",
+   "time": "15:00",
+   "minStories": 10,
+   "targetMinutes": [
+    4,
+    8
+   ],
+   "maxPerWeek": 1,
+   "storyReuseMax": 2
+  }
  },
  "analytics": {
   "winnerIndex": 2.0,
   "flopIndex": 0.5,
   "minVideosForIndex": 3,
   "exploitAfterVideosAt72h": 8
+ },
+ "metadata": {
+  "_doc": "Titles, descriptions and tags (data/STRATEGY.md section 4). tools/publish_zernio.py applies these.",
+  "descriptionFooter": "Blorp Toons is a funny cartoon for kids with no words: Pip the gamer, his big brother Bo and Mochi the cat get into silly everyday trouble, and kids anywhere can follow along. New cartoons every day.",
+  "titleSuffix": " | Funny Cartoon for Kids",
+  "titleSuffixTest": "H10: on even-numbered episodes add titleSuffix before #shorts; odd ones go without. Log titleSuffix true/false.",
+  "riskyWords": [
+   "monster",
+   "fight",
+   "blood",
+   "kill",
+   "gun",
+   "weapon",
+   "crazy",
+   "insane",
+   "shocking",
+   "scary",
+   "horror",
+   "creepy",
+   "evil",
+   "crush",
+   "kiss",
+   "prank",
+   "gone wrong",
+   "challenge",
+   "toilet",
+   "gross",
+   "vomit",
+   "hate",
+   "stupid",
+   "idiot",
+   "nightmare"
+  ],
+  "categoryShort": "23",
+  "categoryLong": "1"
  }
 }

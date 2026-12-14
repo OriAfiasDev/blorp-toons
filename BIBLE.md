@@ -11,7 +11,10 @@ Ori is comparing an authentic, human-made YouTube channel with a channel that ru
 ## Audience and positioning
 - Kids aged 8–15, boys and girls, worldwide.
 - **Almost wordless.** Characters speak procedural gibberish ("Blorpish") in speech bubbles with emoji, so no language barrier. On-screen text is limited to a short English hook caption plus labels (simple words only).
-- Format: **YouTube Shorts only.** 1080x1920, 30 fps, 15–30 seconds (25 seconds maximum unless the data says longer works).
+- Format: **YouTube Shorts** (1080x1920, 30 fps, 12–25 seconds unless the data says longer works), plus one weekly
+  **Blorp Toons Show**: a 16:9 long-form episode built from Shorts with a Pip host intro, "Up next" cards and a theme
+  (`tools/compile.py`, `data/STRATEGY.md` section 3a). Long-form exists so YouTube can recommend us outside the
+  Shorts feed (suggested, home, TV, YouTube Kids).
 - Uploads always go out as **Made for Kids = true**. Kids content requires it, and the legal risk sits with the owner. Comments are therefore off, so analysis relies on views, average view duration, likes, shares and subscribers.
 
 ## Cast (original characters, keep them consistent)
@@ -26,7 +29,8 @@ Ori is comparing an authentic, human-made YouTube channel with a channel that ru
 1. **Original IP only.** Never draw characters, logos or UI from real games, shows or brands (Roblox, Brawl Stars, Minecraft, Fortnite, Pokémon and so on). Jokes *about* generic gaming situations are fine. Game names in titles or tags are fine where they are genuinely relevant, but never in the visuals.
 2. **Kid-safe:** slapstick only. No real violence, gore, horror or jump scares; no bullying that punches down; no romance; no dangerous stunts kids could copy; no food or body shaming; no real people; no links; no requests for personal information; no "comment below" (comments are off).
 3. **No copyrighted audio.** All music and sound comes from `audio.py`.
-4. **Variety beats volume.** YouTube's spam policy targets mass-produced, near-identical content. Within one week: at least 3 different formats, never the same format twice in a row, and every video gets a distinct joke, setting and twist. Never re-upload or lightly remix an old video.
+4. **Variety beats volume.** YouTube's spam policy targets mass-produced, near-identical content. Within one week: at least 3 different formats, never the same format twice in a row, and every video gets a distinct joke, setting and twist. Never re-upload or lightly remix an old video as a Short. The one exception is the weekly show (long-form): it reuses Shorts only inside the show's framing (a new Pip host intro written for that show, an "Up next" card per story, one theme), each Short in at most two shows, never two shows with the same theme in a row. Clips stitched together without that framing count as reused content (YouTube policy) and are not allowed.
+7. **Quality for kids (YouTube's own list, `data/STRATEGY.md` section 2).** Every Short has a story a 6-year-old can follow without sound (setup, problem, payoff) and a value beat: someone shares, helps, makes up, or solves it creatively. Nobody is humiliated, Mom is never mocked, and no ending rewards being mean. Log the beat as `value` in `data/log.json`.
 5. **Posting cap:** the Metricool Free plan allows **20 scheduled posts per calendar month**; keep Metricool at 19 or fewer. Zernio (free, no monthly cap) takes over publishing once `data/config.json` says `zernio.enabled: true`; then the cadence in `data/PLAYBOOK.md` section 8 applies (two a day, made by the daily run for the next day).
 6. Do **not** mark uploads as realistic AI/synthetic content (`isAiGeneratedContent: false`): these are obviously stylized cartoons, which YouTube exempts from that disclosure.
 
@@ -39,6 +43,8 @@ Ori is comparing an authentic, human-made YouTube channel with a channel that ru
 | F4 | Micro POV gag | Under 15 s, a single joke, built to loop seamlessly |
 | F5 | Ranking or "rating" | e.g. "Ranking excuses for no homework" with tier labels and a reaction each |
 | F6 | "When you…" chain | 3 rapid mini gags around one theme |
+| S1 | Blorp Toons Show (long-form, weekly) | 16:9, Pip host intro (`episodes/hbNN.js`), then 10–20 themed Shorts each behind an "Up next" card; 4–8 min; `compilations/cNN.json` + `tools/compile.py` |
+| HB | Host bumper (part of S1 only) | 5–8 s vertical clip: Pip presents the show's theme with a sign, in Blorpish; never published on its own |
 
 Topic pools: **gaming** (lag, WiFi, controller battery, a little sibling touching your save file, mom calling mid-match, the last 1 HP), **school** (tests, homework, lunch, bus, group projects, the last day before break), **home** (siblings, chores, bedtime, phone at 1 %, being sent to the shop), **Mochi chaos** (pets ruining things), **seasonal** (winter break, snow day, New Year, Halloween and so on; check the calendar date and use upcoming moments).
 
@@ -48,7 +54,7 @@ Topic pools: **gaming** (lag, WiFi, controller battery, a little sibling touchin
 - **Big readable faces.** Characters fill the frame (scale 1.2–1.6 for the main character). No characters hidden behind desks or furniture.
 - **A clear twist at about 70 %**, then a punchline beat, then an ending that loops visually into the start.
 - **Sound carries the comedy**: every action gets an SFX and every emotional beat gets a voice line. Music cuts out (with a record scratch) on shock beats.
-- Titles are short, English and curiosity-driven, with 1–2 emoji, and end with `#shorts`.
+- Titles are short, English and curiosity-driven, with 1–2 emoji, and end with `#shorts`. Descriptions tell the story in 2–3 plain sentences; tags and risky words follow `data/STRATEGY.md` section 4 (`tools/publish_zernio.py lint` checks them).
 
 ## Production toolkit
 - `engine/engine.js`: canvas engine. Characters via `drawChar(ctx, 'pip'|'bo'|'mochi'|'mom'|customObj, opts)` where opts include `x, y, s, expr, look:[x,y], hl/hr` (hand positions), `held(ctx,hl,hr)`, `squash, tilt, flip, step, sweat, vein, blush, glow, noFeet, noArms`.

@@ -55,7 +55,8 @@
   "hookType": "conflict-caption",
   "titlePattern": "When X at Y (CAPS)",
   "thumbnailFrame": null,
-  "publisher": "metricool"
+  "publisher": "metricool",
+  "metaRefreshedAt": "2026-12-14T10:50"
  },
  {
   "id": "ep02",
@@ -114,7 +115,8 @@
   "hookType": "title-card",
   "titlePattern": "Types of kids during X",
   "thumbnailFrame": null,
-  "publisher": "metricool"
+  "publisher": "metricool",
+  "metaRefreshedAt": "2026-12-14T10:49"
  },
  {
   "id": "ep03",
@@ -171,7 +173,8 @@
   "titlePattern": "Doing X at 2AM",
   "thumbnailFrame": null,
   "publisher": "metricool",
-  "youtubeId": "FJos9y1vGFg"
+  "youtubeId": "FJos9y1vGFg",
+  "metaRefreshedAt": "2026-12-14T10:49"
  },
  {
   "id": "ep04",
@@ -226,7 +229,8 @@
   "titlePattern": "X: Expectation vs Reality",
   "thumbnailFrame": null,
   "publisher": "metricool",
-  "youtubeId": "vIdkd8h40Yw"
+  "youtubeId": "vIdkd8h40Yw",
+  "metaRefreshedAt": "2026-12-14T10:49"
  },
  {
   "id": "ep05",

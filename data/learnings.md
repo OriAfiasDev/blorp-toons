@@ -1,5 +1,14 @@
 # Learnings (newest first)
 
+## 2026-12-14: Daily run (runner thread)
+**Numbers:** Metricool still has no per-video numbers (views, retention all null) for any video; channel evolution shows 25 views on Dec 11 and 4 subscribers. Nothing can be judged yet (rule 1). Raw pull: `data/metrics/2026-12-14.json`. ep03 (`FJos9y1vGFg`) and ep04 (`vIdkd8h40Yw`) are live; ep05 goes out tonight 23:00 through Metricool.
+**Made for Dec 15:** ep07 "Ranking homework EXCUSES" (F5, first ranking, sub-niche homework-excuses, value: Bo helps; odd, no title suffix) and ep08 "Having a BIG brother be like" (F6, first chain, sub-niche sibling-war, value: Bo shares the last cookie; even, with the H10 suffix). Both formats and both sub-niches were untried, as the explore rule asks.
+**Zernio shapes, checked live today (the Dec 14 notes had guessed them):**
+- Editing a live video: operation `createYouTubeVideoEdit`, path `accountId` + `videoId`, body `{content: <description>, platformOptions: {tags, categoryId, madeForKids, title, ...}}`. Answers a job; `get_job` shows `updatedFields`. Works on the Metricool uploads. `createPostEdit` with `postId "_"` refuses these fields. `tools/publish_zernio.py meta` now prints the working shape.
+- Creating a playlist: `createAccountDestination` refused every body tried (`title`/`description`/`privacy`, with `platform`, `type`, `name`, a nested `playlist`): "not valid under any of the given schemas". The connector does not expose the schema and the docs only show the v1 route. Playlists stay without ids; next run: try `support_ask` or `docs_search "Create YouTube playlist v2"` once, otherwise leave it. Does not block publishing.
+- `S_creak` takes no `dur`: the first CI render of ep08 failed on it. Before pushing, run audio locally on the episode's meta (`node` extracts `EPISODE` → `audio.main`), which catches this in seconds.
+**Description and tag refresh** done for ep01–ep04 and ep06 (5 edits). ep05 waits until it is live.
+
 ## 2026-12-14: Discovery strategy for a made-for-kids channel (thread session, Ori's request)
 **Why:** all six videos had 2–19 views, nearly all from Ori's circle. Ori wants to stay made for kids and get YouTube to push the channel. Full reasoning and sources: `data/STRATEGY.md`.
 **What changed in the system**

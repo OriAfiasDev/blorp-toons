@@ -16,7 +16,7 @@
     L('mochi', 3.65, .5, 'meow'),
     L('teacher', 4.3, .7, 'question', TB('🐱❓')),
     L('pip', 6.7, .9, 'talk', PB('📶❌', 6.7)),
-    L('teacher', 8.0, .7, 'talk', TB('📄')),
+    L('teacher', 8.0, .7, 'talk'),
     L('pip', 8.55, .35, 'shock'),
     L('pip', 10.7, 1.2, 'happy', B(450, 980, 300, 260, 360, 1230, dreamDone, { hold: 1.0 })),
     L('teacher', 12.2, .8, 'laugh'),
@@ -69,9 +69,9 @@
     bgClass(ctx, { boardText: 'HOMEWORK? 📚' });
     const shocked = t >= 8.5;
     drawChar(ctx, 'pip', { x: 330, y: 1700, s: 1.25, expr: shocked ? 'shock' : 'sad', squash: shocked && t < 8.75 ? -.12 : 0, look: shocked ? [1, -.3] : [.6, -.4], sweat: shocked ? 1 : 0,
-      hr: [175, -270], hl: [-170, -90], held: (c, hl, hr) => phone(c, hr[0] + 10, hr[1] - 70, .95, .1, '#2b2842', 0, spinScreen) });
+      hr: [130, -230], hl: [-170, -90], held: (c, hl, hr) => phone(c, hr[0] + 5, hr[1] - 70, .95, .1, '#2b2842', 0, spinScreen) });
     const up = t >= 7.9;
-    teacher(ctx, t, up ? 'smug' : 'meh', { hl: up ? [-130, -470] : undefined,
+    teacher(ctx, t, up ? 'smug' : 'meh', { hl: up ? [-60, -520] : undefined,
       held: up ? (c, hl, hr) => paper(c, hl[0] - 10, hl[1] - 120, .8 * pop(t, 7.9, .25), -.1, doneSheet(0)) : null });
     if (t > 8.5 && t < 9.4) mark(ctx, '!', 120, 1080, 140, 8.52, '#ffe14d', -.2);
     drawBubbles(ctx);
@@ -106,15 +106,15 @@
     draw(ctx, t) {
       if (t < SEG[0]) {
         bgStripes(ctx, '#ffcf3f', '#ffbf1f', t);
-        drawChar(ctx, 'pip', { x: 540, y: 1650, s: 1.3, expr: 'nervous', sweat: 1, look: [0, .2], hl: [-100, -260], hr: [100, -260],
-          held: (c) => paper(c, 0, -330, 1.0, Math.sin(t * 30) * .03, blankSheet) });
+        drawChar(ctx, 'pip', { x: 430, y: 1650, s: 1.3, expr: 'nervous', sweat: 1, look: [.5, -.3], hl: [-170, -120], hr: [190, -250],
+          held: (c, hl, hr) => paper(c, hr[0] + 95, hr[1] - 90, 1.0, .12 + Math.sin(t * 30) * .03, blankSheet) });
         caption(ctx, 'Ranking homework *EXCUSES* 📚', 0.0, 470, 118);
         emo(ctx, '😅', 880, 900, 160 * pop(t, .9, .3), .2);
       } else {
         let i = 0; while (t >= SEG[i + 1]) i++;
         const st = STAMP[i];
-        const punch = t > st && t < st + .3 ? 1.06 : 1;
-        cam(ctx, { z: punch, x: 540, y: 1100, shake: t > st && t < st + .2 ? 14 : 0 }, () => [dog, wifiSeg, dream, teamwork][i](ctx, t));
+        const punch = (i < 3 ? 1.12 : 1) * (t > st && t < st + .3 ? 1.06 : 1);
+        cam(ctx, { z: punch, x: 540, y: i < 3 ? 1330 : 1100, shake: t > st && t < st + .2 ? 14 : 0 }, () => [dog, wifiSeg, dream, teamwork][i](ctx, t));
         label(ctx, TIERS[i][1], 540, 175, TIERS[i][2], SEG[i] + .05, 66);
         stamp(ctx, TIERS[i][0], TIERS[i][2], st, i === 3 ? 540 : 880, i === 3 ? 520 : 880);
         if (i === 3) caption(ctx, '*S* tier: *TEAMWORK* 🤝', 17.6, 1780, 92);

@@ -51,25 +51,25 @@
     bgRoom(ctx, { window: 540, poster: 900, floorY: 1500 });
     let hop = 0; for (const h of hops) if (t >= h && t < h + .5) hop = Math.sin(prog(t, h, h + .5) * Math.PI);
     const tease = t >= 3.0;
-    drawChar(ctx, 'bo', { x: 700, y: 1760, s: 1.3, expr: tease ? 'smug' : 'smug', look: [-1, .6], mouth: talk('bo'),
+    drawChar(ctx, 'bo', { x: 770, y: 1760, s: 1.3, expr: tease ? 'smug' : 'smug', look: [-1, .6], mouth: talk('bo'),
       hr: [60 + Math.sin(t * 3) * 20, -640], hl: [-150, -200],
       held: (c, hl, hr) => remote(c, hr[0], hr[1] - 70, 1.0, .2) });
-    drawChar(ctx, 'pip', { x: 400, y: 1760 - hop * 260, s: 1.2, expr: t >= 3.0 ? 'angry' : 'focus', vein: t >= 3.0 ? 1 : 0, look: [.6, -1],
+    drawChar(ctx, 'pip', { x: 320, y: 1760 - hop * 260, s: 1.2, expr: t >= 3.0 ? 'angry' : 'focus', vein: t >= 3.0 ? 1 : 0, look: [.6, -1],
       squash: hop > 0 ? -.08 : 0, hl: [-40, -430], hr: [110, -470], noFeet: false });
-    if (hop > .2) dust(ctx, 400, 1760, t, hops.find(h => t >= h && t < h + .5), 4);
+    if (hop > .2) dust(ctx, 320, 1760, t, hops.find(h => t >= h && t < h + .5), 4);
     drawBubbles(ctx);
   }
   function wifiGag(ctx, t) {
     bgRoom(ctx, { wall: '#5fd1b0', wall2: '#4fc19f', poster: 540, floorY: 1500 });
     const mad = t >= 7.4;
     drawChar(ctx, 'bo', { x: 780, y: 1760, s: 1.2, expr: t >= 6.5 ? 'laugh' : 'happy', look: [0, .6], mouth: talk('bo'),
-      hr: [-120, -330], hl: [-200, -160], held: (c, hl, hr) => phone(c, hr[0] - 10, hr[1] - 60, 1.0, -.1, '#ff5fa2', .6, bars) });
+      hl: [-110, -320], hr: [150, -160], held: (c, hl, hr) => phone(c, hl[0] - 10, hl[1] - 60, 1.0, -.1, '#ff5fa2', .6, bars) });
     drawChar(ctx, 'pip', { x: 330, y: 1760, s: 1.25, expr: mad ? 'angry' : 'meh', vein: mad ? 1 : 0, look: mad ? [1, 0] : [.2, .7], sweat: 0,
-      hr: [160, -280], hl: [-170, -90], held: (c, hl, hr) => phone(c, hr[0] + 10, hr[1] - 70, .95, .1, '#2b2842', 0, spinScreen) });
+      hr: [120, -260], hl: [-170, -90], held: (c, hl, hr) => phone(c, hr[0] + 5, hr[1] - 70, .95, .1, '#2b2842', 0, spinScreen) });
     // big status icons over each head
     const p1 = pop(t, 4.9, .3), p2 = pop(t, 5.3, .3);
-    if (p1 > .01) { ctx.save(); ctx.translate(780, 860); ctx.scale(p1, p1); rr(ctx, -110, -90, 220, 180, 30); inkFill(ctx, '#2b2842', 9); wifi(ctx, 0, 40, 1.3, 3, '#4cd964'); ctx.restore(); }
-    if (p2 > .01) { ctx.save(); ctx.translate(330, 860 + (t >= 6.8 ? 8 * Math.sin(t * 30) : 0)); ctx.scale(p2, p2); rr(ctx, -110, -90, 220, 180, 30); inkFill(ctx, '#2b2842', 9); if (t < 6.8) spinner(ctx, 0, 0, 50, t); else wifi(ctx, 0, 40, 1.3, 0, '#ff3d5a'); ctx.restore(); }
+    if (p1 > .01) { ctx.save(); ctx.translate(780, 700); ctx.scale(p1, p1); rr(ctx, -110, -90, 220, 180, 30); inkFill(ctx, '#2b2842', 9); wifi(ctx, 0, 40, 1.3, 3, '#4cd964'); ctx.restore(); }
+    if (p2 > .01) { ctx.save(); ctx.translate(330, 700 + (t >= 6.8 ? 8 * Math.sin(t * 30) : 0)); ctx.scale(p2, p2); rr(ctx, -110, -90, 220, 180, 30); inkFill(ctx, '#2b2842', 9); if (t < 6.8) spinner(ctx, 0, 0, 50, t); else wifi(ctx, 0, 40, 1.3, 0, '#ff3d5a'); ctx.restore(); }
     if (mad && t < 8.6) { for (let i = 0; i < 3; i++) emo(ctx, '💨', 200 + i * 40, 1250 - ((t * 200 + i * 70) % 200), 60); }
     drawBubbles(ctx);
   }
@@ -100,7 +100,7 @@
       hl: [(boHand[0] - 780) / 1.12, (boHand[1] - 1890) / 1.12], hr: laugh ? [200, -420] : [140, -160],
       held: showHalves ? (c, hl, hr) => cookie(c, hl[0] - 10, hl[1] - 40, .75, 1, .2) : null });
     if (!snapped) cookie(ctx, cw[0], cw[1], 1.0);
-    if (snapped && t < 12.3) burst(ctx, cw[0], cw[1], 120 * pop(t, 11.9, .2), '#ffe14d', 10);
+    if (snapped && t < 12.3) burst(ctx, cw[0], cw[1] - 60, 70 * pop(t, 11.9, .2), '#ffe14d', 10);
     if (tug) { mark(ctx, '!', 300, 1140, 110, 10.4, '#ff3d5a', -.2); mark(ctx, '!', 800, 1100, 110, 10.45, '#ff3d5a', .2); }
     if (seen && t < 10.25) emo(ctx, '😮', 540, 1150, 120 * pop(t, 9.65, .25));
     if (mochi) {
@@ -114,13 +114,13 @@
   function shot(t) {
     if (t < 4.6) return { z: t < .5 ? keys(t, [[0, 1.25], [.5, 1.05, E.out]]) : 1.05, x: 560, y: 1250 };
     if (t < 9.0) return { z: 1.05, x: 540, y: 1250, shake: t > 7.5 && t < 7.8 ? 10 : 0 };
-    if (t < 10.4) return { z: keys(t, [[9.0, 1.0], [9.6, 1.0], [9.75, 1.25, E.out]]), x: 540, y: 1350 };
-    if (t < 11.9) return { z: 1.35, x: 540, y: 1380, shake: 8 };
+    if (t < 10.4) return { z: keys(t, [[9.0, 1.0], [9.6, 1.0], [9.75, 1.15, E.out]]), x: 540, y: 1350 };
+    if (t < 11.9) return { z: 1.2, x: 540, y: 1380, shake: 6 };
     if (t < 13.7) return { z: keys(t, [[11.9, 1.15], [12.4, 1.05, E.out]]), x: 540, y: 1350 };
     return { z: 1.0, x: 540, y: 1300, shake: t > 14.3 && t < 14.5 ? 12 : 0 };
   }
 
-  window.EPISODE = { id: 'ep08', title: 'Having a BIG brother be like 😤🍪', duration: DUR, thumbT: 15.8, lines, sfx, music,
+  window.EPISODE = { id: 'ep08', title: 'Having a BIG brother be like 😤🍪', duration: DUR, thumbT: 13.0, lines, sfx, music,
     draw(ctx, t) {
       let i = 0; while (t >= SEG[i + 1]) i++;
       cam(ctx, shot(t), () => [remoteGag, wifiGag, cookieGag][i](ctx, t));

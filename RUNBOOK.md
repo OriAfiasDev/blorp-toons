@@ -3,7 +3,10 @@
 The routine runs every day at 12:40 Israel time and produces the videos for the next day (Ori, Dec 13). Each run follows this exactly. Ori is not watching and must not be asked anything. Decide, log the reason, continue.
 
 ## 0. Environment
-- Repo at `/home/claude/blorp-toons`. If it is missing: call `add_repo` (owner `OriAfiasDev`, repo `blorp-toons`, access `push`), then clone it the way the tool instructs, then `git pull`.
+- **Working branch: `claude/project-thread-aqk6pf`** (Ori's channel, Dec 13). The daily run happens in a runner thread that can push only to that branch, so the branch, not `main`, holds the live state (log, history, scoreboard, episodes, videos). Start every run with:
+  `cd /home/claude/blorp-toons && git fetch origin && git checkout claude/project-thread-aqk6pf && git pull origin claude/project-thread-aqk6pf && git merge --no-edit origin/main && git push origin HEAD`
+  If the branch does not exist on the remote yet, create it from `origin/main` (`git checkout -b claude/project-thread-aqk6pf origin/main`). `main` only carries changes to the instructions and tools; merging it first picks them up. If the merge conflicts, keep the branch's version of `data/` files and `main`'s version of everything else. Every commit in a run is pushed with `git push origin HEAD`, never to `main`. jsDelivr media URLs pinned to a commit SHA work on any branch, as long as the commit is pushed before the post.
+- Repo at `/home/claude/blorp-toons`. If it is missing, clone it (or call `add_repo` with owner `OriAfiasDev`, repo `blorp-toons`, access `push` if that tool exists), then run the line above.
 - **One run per day.** Two routines may fire at the same minute while the old weekly one is still on. Right after `git pull`, if `data/RUN_LOCK` already holds today's date (Asia/Jerusalem), another run owns today: stop with one line and change nothing. Otherwise write today's date and the time to `data/RUN_LOCK`, commit and push it at once. If that push is rejected, `git pull`, read the lock again, and stop if it now holds today's date.
 - `cd /home/claude/blorp-toons && npm ci --silent`
 - Check `python3 -c "import numpy, scipy, matplotlib, playwright"`. If anything is missing, install it with `pip install --break-system-packages <pkg>`. `render.py` uses system Chrome when it is present, otherwise Playwright's Chromium.
@@ -65,7 +68,7 @@ The run's container has no browser and cannot download one (network policy). Ori
 ## 7. Publish files, then schedule
 Choose the publisher from `data/config.json`. **Zernio on:** every video goes through Zernio (steps 1, 2, then 3b). **Zernio off:** Metricool (steps 1, 2, 3). Never schedule the same video in both.
 Log entries that are still `rendered` (never scheduled) from earlier runs are scheduled first and count toward N.
-1. Add the new entries to `data/log.json` (id, title, format, topic, cast, duration, description, tags, status `rendered`). Then `git add -A && git commit -m "week YYYY-MM-DD: epNN–epMM" && git -c push.negotiate=true push origin main`.
+1. Add the new entries to `data/log.json` (id, title, format, topic, cast, duration, description, tags, status `rendered`). Then `git add -A && git commit -m "week YYYY-MM-DD: epNN–epMM" && git -c push.negotiate=true push origin HEAD`.
 2. Get the commit SHA. Media URL (primary): `https://cdn.jsdelivr.net/gh/OriAfiasDev/blorp-toons@<SHA>/videos/epNN.mp4` (serves video/mp4). Fallback: `https://raw.githubusercontent.com/OriAfiasDev/blorp-toons/<SHA>/videos/epNN.mp4` (serves octet-stream). Record which one Metricool accepted in `data/STATUS.md` so later runs start with it.
 3. `createScheduledPost` for each video:
    - `blogId`, `date` (ISO with offset), and `info`:

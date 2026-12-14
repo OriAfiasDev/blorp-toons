@@ -75,7 +75,7 @@ Disabled on MFK videos: comments, notifications (the bell does nothing), save to
 | H12 | A weekly long-form show earns more watch minutes per upload than a Short and raises the non-feed share of views | `kind` in the scoreboard; traffic share in SCOREBOARD | open (first show ~Dec 19) |
 | H13 | A value beat (share, help, make up) does not cost retention | retention by `value` present vs absent | open |
 
-Sub-niches tried so far: gaming-rage (ep01), school-types (ep02), night-sneak (ep03), seasonal-winter-break (ep04), cat-chaos (ep05). Untried candidates: sibling-war (Bo), ranking (F5), "when you…" chain (F6), snow day, New Year countdown, last-day-of-school, level-up power fantasy, tiny-pet-big-trouble, homework excuses.
+Sub-niches tried so far: gaming-rage (ep01), school-types (ep02), night-sneak (ep03), seasonal-winter-break (ep04), cat-chaos (ep05), phone-battery (ep06), homework-excuses (ep07, F5 ranking), sibling-war (ep08, F6 chain). Untried candidates: snow day, New Year countdown, last-day-of-school, level-up power fantasy, tiny-pet-big-trouble, homework excuses.
 
 ## Sources
 - Google, "Best practices for Made for Kids YouTube Shorts": https://services.google.com/fh/files/helpcenter/best_practices_for_made_for_kids_youtube_shorts.pdf

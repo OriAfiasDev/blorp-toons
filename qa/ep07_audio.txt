@@ -1,2 +1,2 @@
-peak 0.737 | mean rms 0.1385 | silences >=3s: none
+peak 0.738 | mean rms 0.1376 | silences >=3s: none
 out/ep07_audio.png

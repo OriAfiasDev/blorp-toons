@@ -38,3 +38,5 @@
 - Playlists not created: Zernio's createAccountDestination refused every body shape tried. Next run: look the shape up once; not a blocker.
 - First CI render failed (creak SFX takes no dur); fixed, and a local audio check now runs before every push.
 - Analytics: still no per-video numbers in Metricool. Warnings: none.
+
+**2026-12-15 13:00 (daily run, Tue): OK.** Today's ep07 (16:00) and ep08 (23:00) are pending in Zernio. ep05 went live yesterday (YouTube `jtdNuqhmyvA`, metadata refreshed); ep06 live (`lX3XEeYlS_4`). All 7 playlists are created (ids in config) and ep01–ep06 are in them. New for Wed Dec 16, both via Zernio: ep09 "Types of kids opening a PRESENT" at 16:00 (post 6b211c3e…, playlist holidays) and ep10 "Cleaning my room in 10 seconds" at 23:00 (post 6b211ce3…, playlist siblings). Both pass QA. December in Metricool: 5 of 19. No per-video analytics yet. Next: once ep07–ep09 are live, add them to playlists (`playlists-todo`). Thursday run makes the weekly long show. Warnings: none.

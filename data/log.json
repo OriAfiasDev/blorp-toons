@@ -624,8 +624,15 @@
   "remakeOf": null,
   "series": null,
   "publisher": "zernio",
-  "status": "written",
+  "status": "scheduled",
   "titleSuffix": true,
-  "playlist": "siblings"
+  "playlist": "siblings",
+  "scheduledFor": "2026-12-16T23:00:00",
+  "zernioPostId": "6b211ce3fd19cdc27780a74d",
+  "mediaUrl": "https://cdn.jsdelivr.net/gh/OriAfiasDev/blorp-toons@a92d849225adae1479a3c30a2f1be567c778e793/videos/ep10.mp4",
+  "inPlaylists": [
+   "siblings"
+  ],
+  "thumbnail": "thumbs/ep10.jpg"
  }
 ]

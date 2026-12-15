@@ -62,7 +62,7 @@
       emo(ctx, ['🧦', '👕', '📚', '🧸', '⚽', '🎒', '🧩', '👟'][i % 8], 500 + Math.cos(a) * r * 1.5, 1880 - Math.sin(a) * r * 1.1, 160, i); }
   }
 
-  window.EPISODE = { id: 'ep10', title: 'Cleaning my room in 10 seconds 🧹😅', duration: DUR, thumbT: 10.7, lines, sfx, music,
+  window.EPISODE = { id: 'ep10', title: 'Cleaning my room in 10 seconds 🧹😅', duration: DUR, thumbT: 10.8, lines, sfx, music,
     draw(ctx, t) {
       const shake = (t > 5.2 && t < 5.4) || (t > 9.6 && t < 10.1) ? 18 : 0;
       const z = t >= 9.6 && t < 10.9 ? 1.08 : 1;
@@ -80,9 +80,10 @@
           for (let i = 0; i < 10; i++) { const st = 9.6 + i * .06; if (t < st) continue; const p = prog(t, st, st + .45); if (p >= 1) continue;
             emo(ctx, ['🧦', '👕', '📚', '🧸', '⚽'][i % 5], lerp(CX, 420 + i * 18, p), lerp(1100, 1700, p) - Math.sin(p * Math.PI) * 200, 120, p * 6); }
           pile(ctx, t, keys(t, [[9.75, 0], [10.1, 1, E.back], [11.9, 1], [12.4, .2]]));
-          if (t >= 10.1 && t < 12.4) { ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, 1640); ctx.clip();
-            drawChar(ctx, 'pip', { x: 500, y: 1960, s: 1.4, expr: 'cry', look: [0, -.6], noArms: true, tilt: Math.sin(t * 7) * .04 }); ctx.restore();
-            ['👕', '🧦', '📚', '🧸', '👟'].forEach((e, i) => emo(ctx, e, 320 + i * 90, 1660 + (i % 2) * 30, 150, i)); }
+          if (t >= 10.1 && t < 12.4) { ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, 1660); ctx.clip();
+            drawChar(ctx, 'pip', { x: 500, y: 1850, s: 1.4, expr: 'cry', look: [0, -.6], noArms: true, tilt: Math.sin(t * 7) * .04 }); ctx.restore();
+            ['👕', '🧦', '📚', '🧸', '👟'].forEach((e, i) => emo(ctx, e, 320 + i * 90, 1730 + (i % 2) * 30, 150, i));
+            if (t >= 10.3) mark(ctx, '!', 820, 1250, 130, 10.3, '#ffe14d', .2); }
         }
         // shelf items being put away properly
         if (t >= 12.6) {

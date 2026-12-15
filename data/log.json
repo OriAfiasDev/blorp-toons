@@ -58,7 +58,8 @@
   "publisher": "metricool",
   "metaRefreshedAt": "2026-12-14T10:50",
   "inPlaylists": [
-   "pip"
+   "pip",
+   "all"
   ]
  },
  {
@@ -119,7 +120,11 @@
   "titlePattern": "Types of kids during X",
   "thumbnailFrame": null,
   "publisher": "metricool",
-  "metaRefreshedAt": "2026-12-14T10:49"
+  "metaRefreshedAt": "2026-12-14T10:49",
+  "inPlaylists": [
+   "school",
+   "all"
+  ]
  },
  {
   "id": "ep03",
@@ -177,7 +182,11 @@
   "thumbnailFrame": null,
   "publisher": "metricool",
   "youtubeId": "FJos9y1vGFg",
-  "metaRefreshedAt": "2026-12-14T10:49"
+  "metaRefreshedAt": "2026-12-14T10:49",
+  "inPlaylists": [
+   "pip",
+   "all"
+  ]
  },
  {
   "id": "ep04",
@@ -233,7 +242,11 @@
   "thumbnailFrame": null,
   "publisher": "metricool",
   "youtubeId": "vIdkd8h40Yw",
-  "metaRefreshedAt": "2026-12-14T10:49"
+  "metaRefreshedAt": "2026-12-14T10:49",
+  "inPlaylists": [
+   "holidays",
+   "all"
+  ]
  },
  {
   "id": "ep05",
@@ -288,7 +301,12 @@
   "titlePattern": "Never <do X>",
   "thumbnailFrame": null,
   "publisher": "metricool",
-  "youtubeId": "jtdNuqhmyvA"
+  "youtubeId": "jtdNuqhmyvA",
+  "inPlaylists": [
+   "mochi",
+   "all"
+  ],
+  "metaRefreshedAt": "2026-12-15T10:47"
  },
  {
   "id": "ep06",
@@ -345,7 +363,11 @@
   "thumbnail": "thumbs/ep06.jpg",
   "youtubeId": "lX3XEeYlS_4",
   "youtubeUrl": "https://www.youtube.com/watch?v=lX3XEeYlS_4",
-  "metaRefreshedAt": "2026-12-14T10:48"
+  "metaRefreshedAt": "2026-12-14T10:48",
+  "inPlaylists": [
+   "pip",
+   "all"
+  ]
  },
  {
   "id": "ep07",

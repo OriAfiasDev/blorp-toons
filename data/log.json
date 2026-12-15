@@ -272,19 +272,20 @@
   "focus": "mochi",
   "hook": "\"Never tell a cat NO\" warning caption, stare-down",
   "loop": "VHS rewind to frame 1",
-  "status": "scheduled",
+  "status": "published",
   "snapshots": [],
   "scheduledFor": "2026-12-14T23:00:00+02:00",
   "metricoolPostId": 459930339,
   "metricoolUuid": "3919602782808655501",
   "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=8690408&openWithPostUuid=3919602782808655501",
   "mediaUrl": "https://cdn.jsdelivr.net/gh/OriAfiasDev/blorp-toons@42c1fd97e9ff042d0684ae257bfec4eadbff9683/videos/ep05.mp4",
-  "youtubeUrl": null,
+  "youtubeUrl": "https://www.youtube.com/watch?v=jtdNuqhmyvA",
   "subNiche": "cat-chaos",
   "hookType": "warning-caption",
   "titlePattern": "Never <do X>",
   "thumbnailFrame": null,
-  "publisher": "metricool"
+  "publisher": "metricool",
+  "youtubeId": "jtdNuqhmyvA"
  },
  {
   "id": "ep06",

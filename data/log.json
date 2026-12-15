@@ -558,8 +558,16 @@
   "remakeOf": null,
   "series": null,
   "publisher": "zernio",
-  "status": "written",
-  "titleSuffix": false
+  "status": "scheduled",
+  "titleSuffix": false,
+  "playlist": "holidays",
+  "scheduledFor": "2026-12-16T16:00:00",
+  "zernioPostId": "6b211c3e705a2f7b1f8b819b",
+  "mediaUrl": "https://cdn.jsdelivr.net/gh/OriAfiasDev/blorp-toons@3f88c0343d63ad4d126208df1f24a2f7390a11de/videos/ep09.mp4",
+  "inPlaylists": [
+   "holidays"
+  ],
+  "thumbnail": "thumbs/ep09.jpg"
  },
  {
   "id": "ep10",
@@ -617,6 +625,7 @@
   "series": null,
   "publisher": "zernio",
   "status": "written",
-  "titleSuffix": true
+  "titleSuffix": true,
+  "playlist": "siblings"
  }
 ]

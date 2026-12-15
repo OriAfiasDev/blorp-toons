@@ -58,8 +58,8 @@
   }
 
   function pile(ctx, t, h) { // the avalanche pile over Pip
-    for (let i = 0; i < 22; i++) { const a = hash(i + 4) * Math.PI; const r = 300 * h * Math.sqrt(hash(i + 11));
-      emo(ctx, ['🧦', '👕', '📚', '🧸', '⚽', '🎒', '🧩', '👟'][i % 8], 470 + Math.cos(a) * r * 1.25, 1800 - Math.sin(a) * r * 1.4, 130, i); }
+    for (let i = 0; i < 30; i++) { const a = hash(i + 4) * Math.PI; const r = 360 * h * Math.sqrt(hash(i + 11));
+      emo(ctx, ['🧦', '👕', '📚', '🧸', '⚽', '🎒', '🧩', '👟'][i % 8], 500 + Math.cos(a) * r * 1.5, 1880 - Math.sin(a) * r * 1.1, 160, i); }
   }
 
   window.EPISODE = { id: 'ep10', title: 'Cleaning my room in 10 seconds 🧹😅', duration: DUR, thumbT: 10.7, lines, sfx, music,
@@ -80,6 +80,9 @@
           for (let i = 0; i < 10; i++) { const st = 9.6 + i * .06; if (t < st) continue; const p = prog(t, st, st + .45); if (p >= 1) continue;
             emo(ctx, ['🧦', '👕', '📚', '🧸', '⚽'][i % 5], lerp(CX, 420 + i * 18, p), lerp(1100, 1700, p) - Math.sin(p * Math.PI) * 200, 120, p * 6); }
           pile(ctx, t, keys(t, [[9.75, 0], [10.1, 1, E.back], [11.9, 1], [12.4, .2]]));
+          if (t >= 10.1 && t < 12.4) { ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, 1640); ctx.clip();
+            drawChar(ctx, 'pip', { x: 500, y: 1960, s: 1.4, expr: 'cry', look: [0, -.6], noArms: true, tilt: Math.sin(t * 7) * .04 }); ctx.restore();
+            ['👕', '🧦', '📚', '🧸', '👟'].forEach((e, i) => emo(ctx, e, 320 + i * 90, 1660 + (i % 2) * 30, 150, i)); }
         }
         // shelf items being put away properly
         if (t >= 12.6) {
@@ -90,6 +93,10 @@
         // Mom
         if (t < 1.8) drawChar(ctx, 'mom', { x: 150, y: keys(t, [[0, 2500], [.2, 1560, E.out], [1.5, 1560], [1.8, 2500, E.in]]), s: 1.0, look: [.7, 0] });
         if (t >= 6.2 && t < 8.1) drawChar(ctx, 'mom', { x: 150, y: keys(t, [[6.2, 2500], [6.45, 1560, E.out], [7.8, 1560], [8.1, 2500, E.in]]), s: 1.0, look: [t < 6.7 ? .2 : .9, 0] });
+        // Mochi opens the closet
+        if (t >= 8.1 && t < 10.0) { const k = prog(t, 8.1, 9.2);
+          drawChar(ctx, 'mochi', { x: lerp(1180, CX + 40, E.out(k)), y: 1700 - (t >= 9.2 && t < 9.6 ? 120 * Math.sin(prog(t, 9.2, 9.6) * Math.PI) : 0), s: .95, expr: t >= 9.6 ? 'shock' : 'evil', look: [-1, -.3],
+            hl: t >= 9.2 && t < 9.6 ? [-120, -330] : undefined }); }
         // Bo
         if (t >= 11.0) {
           const bx = keys(t, [[11.0, -250], [11.3, 220, E.out]]);
@@ -110,7 +117,7 @@
           if (t >= 5.4 && t < 6.2) for (let i = 0; i < 5; i++) emo(ctx, '✨', 200 + i * 150, 1500 + Math.sin(t * 6 + i) * 30, 70);
         } else if (t < 12.4) {
           if (t < 10.1) drawChar(ctx, 'pip', { x: 470, y: 1760, s: 1.4, expr: 'shock', look: [1, -.4], squash: -.1 });
-          else { emo(ctx, '😭', 470, 1330 + Math.sin(t * 8) * 10, 110); }
+          
         } else {
           const up = t < 14.6;
           drawChar(ctx, 'pip', { x: up ? 560 : 480, y: keys(t, [[12.4, 1950], [12.6, 1760, E.back]]), s: 1.4, expr: t >= 15.95 ? 'meh' : (t >= 14.3 ? 'laugh' : 'joy'), look: t >= 15.6 ? [1, -.3] : [-.3, -.2],

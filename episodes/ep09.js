@@ -88,11 +88,11 @@
     room(ctx);
     const crash = t >= 9.75; const open = t >= 10.55;
     const sh = t >= 7.6 && t < 9.75 ? Math.sin(t * (t > 8.6 ? 55 : 30)) * (t > 8.6 ? 120 : 55) : 0;
-    const boxX = 130 + sh, boxY = -390 + (t > 8.6 && t < 9.75 ? Math.cos(t * 40) * 40 : 0);
+    const boxX = sh * .6, boxY = -400 + (t > 8.6 && t < 9.75 ? Math.cos(t * 40) * 40 : 0);
     drawChar(ctx, 'pip', { x: 420, y: 1720, s: 1.5, expr: open ? (t >= 10.9 ? 'laugh' : 'shock') : (crash ? 'shock' : (t > 8.6 ? 'focus' : 'happy')),
       sweat: crash && !open ? 1 : 0, squash: crash && t < 10.0 ? -.12 : 0, look: open ? [.8, .4] : [.8, -.2],
-      hl: open ? [-150, -120] : [boxX - 160, boxY + 20], hr: open ? [150, -120] : [boxX + 120, boxY + 30],
-      held: open ? null : (c) => gift(c, boxX, boxY + 110, 210, 170, '#3a86ff', '#ffffff') });
+      hl: open ? [-150, -120] : [boxX - 125, boxY + 40], hr: open ? [150, -120] : [boxX + 125, boxY + 40],
+      held: open ? null : (c) => gift(c, boxX, boxY + 60, 210, 170, '#3a86ff', '#ffffff') });
     if (open) {
       gift(ctx, 790, 1760, 250, 170, '#3a86ff', '#ffffff', { open: 1, content: (c, top) => { emo(c, '🧩', -40, top - 30 - 90 * pop(t, 10.6, .3), 120); emo(c, '🧩', 50, top - 10 - 140 * pop(t, 10.7, .3), 110, .5); } });
       if (t >= 10.85) { const p = pop(t, 10.85, .3); ctx.save(); ctx.translate(790, 1180); ctx.scale(p, p); rr(ctx, -200, -55, 400, 110, 30); inkFill(ctx, '#2b2842', 8); txt(ctx, 'A PUZZLE 🧩', 0, 4, 58, { stroke: 10 }); ctx.restore(); }
@@ -106,16 +106,16 @@
     room(ctx);
     const later = t >= 14.1; const done = t >= 16.0;
     // Pip waiting in the back, asleep after the time jump
-    drawChar(ctx, 'pip', { x: 200, y: 1560, s: .95, expr: later ? 'sleepy' : 'meh', look: [1, .4], tilt: later ? -.15 : 0 });
+    drawChar(ctx, 'pip', { x: 235, y: 1560, s: .95, expr: later ? 'sleepy' : 'meh', look: [1, .4], tilt: later ? -.15 : 0 });
     drawChar(ctx, 'mochi', { x: 900, y: 1580, s: .8, expr: later ? 'sleepy' : 'meh', look: [-1, .4] });
     if (later && !done) for (let i = 0; i < 3; i++) emo(ctx, '💤', 280 + i * 40 + Math.sin(t * 2 + i) * 10, 1080 - i * 60 - ((t * 60) % 60), 60 - i * 8);
     const peel = done ? 1 : (later ? .15 + prog(t, 14.1, 16.0) * .2 : prog(t, 12.4, 14.1) * .15);
-    drawChar(ctx, 'bo', { x: 560, y: 1800, s: 1.25, expr: done ? 'joy' : 'focus', look: [0, .9], mouth: talk('bo'), tilt: done ? 0 : .05,
-      hl: done ? [-180, -560] : [-60, -230], hr: done ? [180, -560] : [80 + peel * 80, -260 - peel * 40],
+    drawChar(ctx, 'bo', { x: 560, y: 1760, s: 1.25, expr: done ? 'joy' : 'focus', look: [0, .9], mouth: talk('bo'), tilt: done ? 0 : .05,
+      hl: done ? [-180, -560] : [-90, -40], hr: done ? [180, -560] : [70 + peel * 80, -60 - peel * 40],
       held: done ? (c) => emo(c, '🎧', 0, -680, 220 * pop(t, 16.0, .3)) : null });
     if (!done) {
-      gift(ctx, 560, 1640, 260, 180, '#8338ec', '#ffd23f');
-      ctx.beginPath(); ctx.moveTo(500, 1560); ctx.lineTo(500 + peel * 200, 1560 - peel * 120); inkLine(ctx, 14, 'rgba(255,255,255,.9)');
+      gift(ctx, 560, 1880, 260, 150, '#8338ec', '#ffd23f');
+      ctx.beginPath(); ctx.moveTo(500, 1760); ctx.lineTo(500 + peel * 200, 1760 - peel * 120); inkLine(ctx, 14, 'rgba(255,255,255,.9)');
     } else {
       for (let i = 0; i < 6; i++) { rr(ctx, 760, 1720 - i * 22, 200, 22, 4); inkFill(ctx, i % 2 ? '#8338ec' : '#a46bff', 5); } // neatly folded paper
     }

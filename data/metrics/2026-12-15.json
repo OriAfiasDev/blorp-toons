@@ -1,0 +1,199 @@
+{
+ "pulledAt": "2026-12-15T11:00:00Z",
+ "brandId": "8690408",
+ "range": {
+  "from": "2026-11-15T00:00:00+02:00",
+  "to": "2026-12-15T23:59:59+02:00"
+ },
+ "note": "Daily run Dec 15. Per-video metrics still null. videosAll and trafficSource not re-pulled (empty yesterday, no per-video data yet).",
+ "videosAll": {
+  "metrics": [
+   "YTVV02",
+   "YTVV04",
+   "YTVV17",
+   "YTVV06",
+   "YTVV07",
+   "YTVV08",
+   "YTVV09",
+   "YTVV10",
+   "YTVV11",
+   "YTVV12"
+  ],
+  "response": {
+   "rows": []
+  }
+ },
+ "videosPublishedInRange": {
+  "metrics": [
+   "YTVP02",
+   "YTVP04",
+   "YTVP17",
+   "YTVP06",
+   "YTVP07",
+   "YTVP08",
+   "YTVP09",
+   "YTVP12"
+  ],
+  "response": {
+   "rows": [
+    [
+     "20261210210447",
+     "BU52mUm68KA",
+     "Types of kids during a TEST 📝 #shorts",
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     "20261209210505",
+     "ILtM0pnSXrY",
+     "When the WiFi dies at the FINAL BOSS 😭 #shorts #gaming",
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   ]
+  }
+ },
+ "evolution": {
+  "metrics": [
+   "YTEV01",
+   "YTEV02",
+   "YTEV05",
+   "YTEV06",
+   "YTEV13",
+   "YTEV19"
+  ],
+  "response": {
+   "rows": [
+    [
+     "1.0",
+     "5.0",
+     "0.0",
+     "0.0",
+     null,
+     null,
+     "20261210"
+    ],
+    [
+     null,
+     "25.0",
+     "3.0",
+     "0.0",
+     null,
+     null,
+     "20261211"
+    ],
+    [
+     "4.0",
+     null,
+     null,
+     null,
+     null,
+     null,
+     "20261214"
+    ],
+    [
+     null,
+     null,
+     null,
+     null,
+     "0.0",
+     "0.0",
+     "20261215"
+    ],
+    [
+     "4.0",
+     "3.0",
+     "0.0",
+     "0.0",
+     null,
+     null,
+     "20261212"
+    ],
+    [
+     "1.0",
+     "6.0",
+     "0.0",
+     "0.0",
+     null,
+     null,
+     "20261209"
+    ],
+    [
+     "1.0",
+     "0.0",
+     "1.0",
+     "0.0",
+     null,
+     null,
+     "20261208"
+    ],
+    [
+     "4.0",
+     null,
+     null,
+     null,
+     null,
+     null,
+     "20261213"
+    ]
+   ]
+  }
+ },
+ "trafficSource": {
+  "metrics": [
+   "YTTS01",
+   "YTTS02"
+  ],
+  "response": {
+   "rows": []
+  }
+ },
+ "scheduledPosts": {
+  "response": {
+   "data": [
+    {
+     "id": 459930339,
+     "publicationDate": {
+      "dateTime": "2026-12-14T23:00:00",
+      "timezone": "Asia/Jerusalem"
+     },
+     "text": "Pip said NO. Mochi heard \"push it.\" 😼📱",
+     "providers": [
+      {
+       "network": "youtube",
+       "id": "jtdNuqhmyvA",
+       "status": "PUBLISHED"
+      }
+     ],
+     "youtubeData": {
+      "title": "Never tell a cat NO 😾 #shorts"
+     }
+    }
+   ]
+  }
+ },
+ "zernioPosts": [
+  {
+   "id": "6b1f0e9c09608fdfe17c4c4e",
+   "externalId": "ep06",
+   "status": "published",
+   "platformPostId": "lX3XEeYlS_4"
+  },
+  {
+   "id": "6b1fcbb3b26a1ffbeff934fb",
+   "externalId": "ep07",
+   "status": "scheduled"
+  },
+  {
+   "id": "6b1fcbb65525dcab27ef2f9e",
+   "externalId": "ep08",
+   "status": "scheduled"
+  }
+ ]
+}

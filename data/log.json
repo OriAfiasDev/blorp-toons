@@ -669,7 +669,7 @@
   "subNiche": "last-bell-winter-break",
   "hookType": "countdown-caption",
   "titlePattern": "The LAST <N> seconds before <event>",
-  "thumbnailFrame": 6.15,
+  "thumbnailFrame": 5.75,
   "value": null,
   "tags": [
    "cartoons for kids",

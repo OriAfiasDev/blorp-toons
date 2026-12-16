@@ -114,18 +114,22 @@
     drawChar(ctx, 'bo', Object.assign({ x: 740, y: 1660, s: .95, noFeet: true, expr: bexpr, look: blook, sweat: t >= 6.8 && t < KO2 ? .8 : 0,
       held: (t < 9.8 || t >= 11.0) ? pad(0) : null }, boHands));
     // Pip's dropped controller on the cushion during the party and after
-    if (party || (t >= 11.0 && t < 14.2)) controller(ctx, 470, 1600, .9, .3);
+    if (party || (t >= 11.0 && t < 14.2)) controller(ctx, 540, 1600, .9, .3);
     // Mochi
     let mx = 960, my = 1880, ms = .7, mexpr = 'sleepy', sq = 0, mlook = [-1, -.3];
     if (t >= 4.4) { mexpr = 'joy'; }
-    if (t >= JUMP && t < LAND) { const k = prog(t, JUMP, LAND); mx = lerp(960, 740, k); my = lerp(1880, 1520, k) - Math.sin(k * Math.PI) * 320; mexpr = 'smug'; }
-    if (t >= LAND && t < 11.2) { mx = 740; my = 1530; sq = .28; mexpr = t >= KO2 ? 'happy' : 'smug'; mlook = [0, 0]; }
-    if (t >= 11.2 && t < 11.9) { const k = prog(t, 11.2, 11.9); mx = lerp(740, 470, k); my = lerp(1530, 1560, k) - Math.sin(k * Math.PI) * 180; mexpr = 'evil'; }
-    if (t >= 11.9) { mx = 470; my = 1575; mexpr = t >= MOCHI ? 'smug' : 'evil'; mlook = [.3, -1]; }
-    drawChar(ctx, 'mochi', { x: mx, y: my, s: ms, expr: mexpr, squash: sq, look: mlook, noShadow: t >= JUMP });
-    if (t >= LAND && t < 11.2) emo(ctx, '💜', 740 + Math.sin(t * 3) * 30, 1300 - ((t * 60) % 80), 56, 0, .8);
-    if (t >= MOCHI) { const q = pop(t, MOCHI, .3); emo(ctx, '👑', mx, my - 230, 110 * q); }
+    if (t >= JUMP && t < LAND) { const k = prog(t, JUMP, LAND); mx = lerp(960, 740, k); my = lerp(1880, 1690, k) - Math.sin(k * Math.PI) * 420; mexpr = 'smug'; }
+    if (t >= LAND && t < 11.2) { mx = 740; my = 1690; sq = .32; mexpr = t >= KO2 ? 'happy' : 'smug'; mlook = [0, 0]; }
+    if (t >= 11.2 && t < 11.9) { const k = prog(t, 11.2, 11.9); mx = lerp(740, 540, k); my = lerp(1690, 1700, k) - Math.sin(k * Math.PI) * 220; mexpr = 'evil'; }
+    if (t >= 11.9) { mx = 540; my = 1700; mexpr = t >= MOCHI ? 'smug' : 'evil'; mlook = [.3, -1]; }
+    const cat = () => {
+      drawChar(ctx, 'mochi', { x: mx, y: my, s: ms, expr: mexpr, squash: sq, look: mlook, noShadow: t >= JUMP });
+      if (t >= LAND && t < 11.2) emo(ctx, '💜', 900 + Math.sin(t * 3) * 20, 1420 - ((t * 60) % 80), 56, 0, .8);
+      if (t >= MOCHI) { const q = pop(t, MOCHI, .3); emo(ctx, '👑', mx, my - 200, 110 * q); }
+    };
+    if (t < JUMP) cat();
     couchFront(ctx);
+    if (t >= JUMP) cat();
     if (party) for (let i = 0; i < 14; i++) { const k = ((t - KO2) * .7 + hash(i) ) % 1; emo(ctx, ['🎉', '✨', '⭐'][i % 3], hash(i + 3) * W, 300 + k * 1500, 60, k * 6); }
     drawBubbles(ctx);
   }

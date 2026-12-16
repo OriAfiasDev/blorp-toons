@@ -7,8 +7,8 @@
   const DUR = 15.0, BELL = 6.0, HALL = 6.9, HOME = 8.6, ALARM = 12.3;
   const lines = [
     L('pip', 0.35, .45, 'gasp'),
-    L('pip', 2.3, .9, 'whisper', { text: '🙏', x: 600, y: 1150, w: 200, h: 160, tx: 420, ty: 1330 }),
-    L('pip', 6.05, .8, 'scream', { text: '🎉', x: 700, y: 1150, w: 220, h: 180, tx: 520, ty: 1330, shout: true }),
+    L('pip', 2.3, .9, 'whisper', { text: '🙏', x: 260, y: 1220, w: 200, h: 160, tx: 330, ty: 1420 }),
+    L('pip', 6.05, .8, 'scream', { text: '🎉', x: 330, y: 1250, w: 220, h: 180, tx: 200, ty: 1450, shout: true }),
     L('pip', 7.35, .5, 'laugh'), L('bo', 7.45, .5, 'laugh'),
     L('pip', 8.05, .35, 'happy'), L('bo', 8.05, .35, 'happy'),
     L('mochi', 9.3, .6, 'purr'),
@@ -45,7 +45,7 @@
   }
 
   function classroom(ctx, t) {
-    bgClass(ctx, { boardText: '❄️ WINTER BREAK ❄️' });
+    bgClass(ctx, { board: false }); snowfall(ctx, t, 110, 330, 860, 390, 18, 4, 'rgba(242,242,230,.8)');
     wallClock(ctx, 780, 1080, 150, t);
     const n = secLeft(t);
     if (t < BELL) { const p = pop(t, TICKS[10 - n] || 0, .22); txt(ctx, '0:' + String(n).padStart(2, '0'), 780, 1310, 110 * (.85 + .15 * p), { stroke: 22, col: n <= 3 ? '#ff3d5a' : '#fff' }); }
@@ -56,12 +56,12 @@
     const jit = t > 3.4 && t < BELL ? noise1(t * 30, 2) * (t - 3.4) * 4 : 0;
     const px = gone ? tw(t, BELL, BELL + .45, 330, -420, E.in) : 330 + jit;
     if (px > -400) {
-      emo(ctx, '🎒', px - 150, 1450, 150, -.2);
-      drawChar(ctx, 'pip', { x: px, y: 1660, s: 1.15, noFeet: true, expr: gone ? 'joy' : t > 4.0 ? 'focus' : 'nervous', look: gone ? [-1, 0] : [1, -.6],
+      emo(ctx, '🎒', px - 160, 1600, 150, -.2);
+      drawChar(ctx, 'pip', { x: px, y: 1820, s: 1.15, noFeet: true, expr: gone ? 'joy' : t > 4.0 ? 'focus' : 'nervous', look: gone ? [-1, 0] : [1, -.6],
         sweat: !gone && t > 2.0 ? clamp((t - 2) / 3) : 0, squash: crouch, tilt: gone ? -.25 : 0, hl: gone ? [-200, -260] : undefined, hr: gone ? [160, -300] : undefined });
     }
-    if (gone && t < HALL) { speedLines(ctx, 1350, 1700, -1, t); dust(ctx, 330, 1600, t, BELL); for (let i = 0; i < 4; i++) emo(ctx, '📄', 250 + i * 70, 1450 - prog(t, BELL, BELL + .8) * (300 + i * 80), 70, t * (3 + i)); }
-    desk(ctx, 1600);
+    if (gone && t < HALL) { speedLines(ctx, 1350, 1700, -1, t); dust(ctx, 330, 1760, t, BELL); for (let i = 0; i < 4; i++) emo(ctx, '📄', 560 + i * 90, 1720 - prog(t, BELL, BELL + .8) * (300 + i * 80), 70, t * (3 + i)); }
+    desk(ctx, 1760);
     // chair spins after he leaves
     const spin = gone ? (t - BELL) * 14 : 0;
     ctx.save(); ctx.translate(330, 1880); ctx.scale(Math.cos(spin), 1); rr(ctx, -110, -60, 220, 40, 14); inkFill(ctx, '#ff4f6d', 9); ctx.restore();
@@ -74,8 +74,8 @@
     speedLines(ctx, 1150, 1500, 1, t, 'rgba(255,255,255,.5)');
     const meet = 8.0, k = prog(t, meet - .35, meet);
     const jump = t > meet - .35 && t < meet + .5 ? -Math.sin(prog(t, meet - .35, meet + .5) * Math.PI) * 260 : 0;
-    const pX = t < meet ? tw(t, HALL, meet, -250, 430, E.out) : tw(t, meet + .3, HOME, 430, 1300, E.in);
-    const bX = t < meet ? tw(t, HALL + .3, meet, 1330, 650, E.out) : tw(t, meet + .3, HOME, 650, -250, E.in);
+    const pX = t < meet ? tw(t, HALL, meet, -250, 370, E.out) : tw(t, meet + .3, HOME, 370, 1300, E.in);
+    const bX = t < meet ? tw(t, HALL + .3, meet, 1330, 740, E.out) : tw(t, meet + .3, HOME, 740, -250, E.in);
     const stepP = t * 3.4;
     drawChar(ctx, 'bo', { x: bX, y: 1680 + jump, s: 1.05, step: stepP, expr: 'joy', look: [-1, -.2], hl: t > meet - .35 && t < meet + .4 ? [-140, -470] : [-150, -230], hr: [150, -200], flip: t > meet + .3 });
     drawChar(ctx, 'pip', { x: pX, y: 1690 + jump, s: 1.05, step: stepP, expr: 'joy', look: [1, -.2], hr: t > meet - .35 && t < meet + .4 ? [150, -400] : [170, -200], hl: [-170, -200], flip: t > meet + .3 });
@@ -128,11 +128,11 @@
     drawBubbles(ctx);
   }
 
-  window.EPISODE = { id: 'ep11', title: 'The LAST 10 seconds before WINTER BREAK ❄️🔔', duration: DUR, thumbT: 6.15, lines, sfx, music,
+  window.EPISODE = { id: 'ep11', title: 'The LAST 10 seconds before WINTER BREAK ❄️🔔', duration: DUR, thumbT: 5.75, lines, sfx, music,
     draw(ctx, t) {
       if (t < HALL) {
         const z = keys(t, [[0, 1.0], [3.4, 1.06], [5.9, 1.3, E.in], [BELL, 1.05, E.out]]);
-        cam(ctx, { z, x: t < BELL ? lerp(540, 520, prog(t, 3.4, 5.9)) : 540, y: t < BELL ? lerp(1200, 1350, prog(t, 3.4, 5.9)) : 1200, shake: t >= BELL && t < BELL + .4 ? 20 : 0 }, () => classroom(ctx, t));
+        cam(ctx, { z, x: t < BELL ? lerp(540, 520, prog(t, 3.4, 5.9)) : 540, y: t < BELL ? lerp(1200, 1420, prog(t, 3.4, 5.9)) : 1200, shake: t >= BELL && t < BELL + .4 ? 20 : 0 }, () => classroom(ctx, t));
         if (t >= BELL && t < BELL + .1) flash(ctx, .6);
       } else if (t < HOME) {
         cam(ctx, { z: 1.0, shake: t >= 8.0 && t < 8.2 ? 14 : 0 }, () => hall(ctx, t));

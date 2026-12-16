@@ -50,7 +50,7 @@
   "hook": "\"When the WIFI dies at the FINAL BOSS\" conflict caption",
   "youtubeId": "ILtM0pnSXrY",
   "publishedAt": "2026-12-09T21:05:05+00:00",
-  "liveTitle": "When the WiFi dies at the FINAL BOSS 😭 #shorts #gaming",
+  "liveTitle": "When the WiFi dies at the FINAL BOSS 😭",
   "subNiche": "gaming-rage",
   "hookType": "conflict-caption",
   "titlePattern": "When X at Y (CAPS)",
@@ -114,7 +114,7 @@
   "hook": "\"Types of kids during a TEST\" title card",
   "youtubeId": "BU52mUm68KA",
   "publishedAt": "2026-12-10T21:04:47+00:00",
-  "liveTitle": "Types of kids during a TEST 📝 #shorts",
+  "liveTitle": "Types of kids during a TEST 📝",
   "subNiche": "school-types",
   "hookType": "title-card",
   "titlePattern": "Types of kids during X",
@@ -186,7 +186,9 @@
   "inPlaylists": [
    "pip",
    "all"
-  ]
+  ],
+  "publishedAt": "2026-12-12T15:07:24+00:00",
+  "liveTitle": "Sneaking to play games at 2AM 🎮🌙"
  },
  {
   "id": "ep04",
@@ -246,7 +248,9 @@
   "inPlaylists": [
    "holidays",
    "all"
-  ]
+  ],
+  "publishedAt": "2026-12-13T15:06:47+00:00",
+  "liveTitle": "Winter break: Expectation vs Reality ❄️😭"
  },
  {
   "id": "ep05",
@@ -306,7 +310,9 @@
    "mochi",
    "all"
   ],
-  "metaRefreshedAt": "2026-12-15T10:47"
+  "metaRefreshedAt": "2026-12-15T10:47",
+  "publishedAt": "2026-12-14T21:04:00+00:00",
+  "liveTitle": "Never tell a cat NO 😾"
  },
  {
   "id": "ep06",
@@ -367,7 +373,9 @@
   "inPlaylists": [
    "pip",
    "all"
-  ]
+  ],
+  "publishedAt": "2026-12-13T21:50:24+00:00",
+  "liveTitle": "When your phone hits 1% 😱🔋"
  },
  {
   "id": "ep07",
@@ -425,7 +433,7 @@
   "thumbnailFrame": 17.7,
   "value": "help: Bo helps Pip do the homework; the honest effort ranks highest",
   "titleSuffix": false,
-  "status": "scheduled",
+  "status": "published",
   "snapshots": [],
   "remakeOf": null,
   "series": null,
@@ -434,7 +442,11 @@
   "zernioPostId": "6b1fcbb3b26a1ffbeff934fb",
   "mediaUrl": "https://cdn.jsdelivr.net/gh/OriAfiasDev/blorp-toons@94c370d949c99199e22a53e6def664c7c6548a76/videos/ep07.mp4",
   "playlist": "school",
-  "thumbnail": "thumbs/ep07.jpg"
+  "thumbnail": "thumbs/ep07.jpg",
+  "youtubeId": "MPbQFy3FP3s",
+  "youtubeUrl": "https://www.youtube.com/watch?v=MPbQFy3FP3s",
+  "publishedAt": "2026-12-15T14:00:23+00:00",
+  "liveTitle": "Ranking homework EXCUSES 📚😅"
  },
  {
   "id": "ep08",
@@ -491,7 +503,7 @@
   "thumbnailFrame": 15.8,
   "value": "share: Bo splits the last cookie and gives Pip the bigger half; they laugh together",
   "titleSuffix": true,
-  "status": "scheduled",
+  "status": "published",
   "snapshots": [],
   "remakeOf": null,
   "series": null,
@@ -500,7 +512,11 @@
   "zernioPostId": "6b1fcbb65525dcab27ef2f9e",
   "mediaUrl": "https://cdn.jsdelivr.net/gh/OriAfiasDev/blorp-toons@94c370d949c99199e22a53e6def664c7c6548a76/videos/ep08.mp4",
   "playlist": "siblings",
-  "thumbnail": "thumbs/ep08.jpg"
+  "thumbnail": "thumbs/ep08.jpg",
+  "youtubeId": "OJ9_aDI4EQU",
+  "youtubeUrl": "https://www.youtube.com/watch?v=OJ9_aDI4EQU",
+  "publishedAt": "2026-12-15T21:00:38+00:00",
+  "liveTitle": "Having a BIG brother be like 😤🍪"
  },
  {
   "id": "ep09",

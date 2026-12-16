@@ -1,0 +1,318 @@
+{
+ "pulledAt": "2026-12-16T10:50:00Z",
+ "brandId": "8690408",
+ "range": {
+  "from": "2026-11-17T00:00:00+02:00",
+  "to": "2026-12-16T23:59:59+02:00"
+ },
+ "note": "Daily run Dec 16. Per-video metrics still null in Metricool (videosAll empty, videosPublishedInRange only ep01/ep02 with null stats). Channel evolution: subscribers 4. First per-video numbers come from Zernio's metrics (views, likes), mapped into videosAll.",
+ "videosAll": {
+  "metrics": [
+   "YTVV02",
+   "YTVV04",
+   "YTVV17",
+   "YTVV06",
+   "YTVV07",
+   "YTVV08",
+   "YTVV09",
+   "YTVV10",
+   "YTVV11",
+   "YTVV12"
+  ],
+  "response": {
+   "rows": [
+    [
+     "20261215210038",
+     "OJ9_aDI4EQU",
+     "Having a BIG brother be like 😤🍪",
+     0.0,
+     null,
+     null,
+     0.0,
+     null,
+     null,
+     null
+    ],
+    [
+     "20261215140023",
+     "MPbQFy3FP3s",
+     "Ranking homework EXCUSES 📚😅",
+     3.0,
+     null,
+     null,
+     1.0,
+     null,
+     null,
+     null
+    ],
+    [
+     "20261214210400",
+     "jtdNuqhmyvA",
+     "Never tell a cat NO 😾",
+     2.0,
+     null,
+     null,
+     1.0,
+     null,
+     null,
+     null
+    ],
+    [
+     "20261213215024",
+     "lX3XEeYlS_4",
+     "When your phone hits 1% 😱🔋",
+     7.0,
+     null,
+     null,
+     4.0,
+     null,
+     null,
+     null
+    ],
+    [
+     "20261213150647",
+     "vIdkd8h40Yw",
+     "Winter break: Expectation vs Reality ❄️😭",
+     3.0,
+     null,
+     null,
+     3.0,
+     null,
+     null,
+     null
+    ],
+    [
+     "20261212150724",
+     "FJos9y1vGFg",
+     "Sneaking to play games at 2AM 🎮🌙",
+     3.0,
+     null,
+     null,
+     2.0,
+     null,
+     null,
+     null
+    ],
+    [
+     "20261210210447",
+     "BU52mUm68KA",
+     "Types of kids during a TEST 📝",
+     17.0,
+     null,
+     null,
+     4.0,
+     null,
+     null,
+     null
+    ],
+    [
+     "20261209210505",
+     "ILtM0pnSXrY",
+     "When the WiFi dies at the FINAL BOSS 😭",
+     20.0,
+     null,
+     null,
+     3.0,
+     null,
+     null,
+     null
+    ]
+   ]
+  },
+  "source": "Zernio get_post_metrics (YouTube, synced 2026-12-16), mapped into YTVV columns: views and likes only; Metricool per-video rows were empty"
+ },
+ "videosPublishedInRange": {
+  "metrics": [
+   "YTVP02",
+   "YTVP04",
+   "YTVP17",
+   "YTVP06",
+   "YTVP07",
+   "YTVP08",
+   "YTVP09",
+   "YTVP12"
+  ],
+  "response": {
+   "rows": [
+    [
+     "20261210210447",
+     "BU52mUm68KA",
+     "Types of kids during a TEST 📝 #shorts",
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     "20261209210505",
+     "ILtM0pnSXrY",
+     "When the WiFi dies at the FINAL BOSS 😭 #shorts #gaming",
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   ]
+  }
+ },
+ "evolution": {
+  "metrics": [
+   "YTEV01",
+   "YTEV02",
+   "YTEV05",
+   "YTEV06",
+   "YTEV13",
+   "YTEV19"
+  ],
+  "response": {
+   "rows": [
+    [
+     "1.0",
+     "5.0",
+     "0.0",
+     "0.0",
+     null,
+     null,
+     "20261210"
+    ],
+    [
+     null,
+     "25.0",
+     "3.0",
+     "0.0",
+     null,
+     null,
+     "20261211"
+    ],
+    [
+     "4.0",
+     null,
+     null,
+     null,
+     null,
+     null,
+     "20261214"
+    ],
+    [
+     "1.0",
+     "6.0",
+     "0.0",
+     "0.0",
+     null,
+     null,
+     "20261209"
+    ],
+    [
+     "4.0",
+     null,
+     null,
+     null,
+     null,
+     null,
+     "20261215"
+    ],
+    [
+     "4.0",
+     "3.0",
+     "0.0",
+     "0.0",
+     null,
+     null,
+     "20261212"
+    ],
+    [
+     "4.0",
+     "4.0",
+     "0.0",
+     "0.0",
+     null,
+     null,
+     "20261213"
+    ],
+    [
+     null,
+     null,
+     null,
+     null,
+     "0.0",
+     "0.0",
+     "20261216"
+    ],
+    [
+     "1.0",
+     "0.0",
+     "1.0",
+     "0.0",
+     null,
+     null,
+     "20261208"
+    ]
+   ]
+  }
+ },
+ "trafficSource": {
+  "metrics": [
+   "YTTS01",
+   "YTTS02"
+  ],
+  "response": {
+   "rows": []
+  }
+ },
+ "scheduledPosts": {
+  "response": {
+   "data": [
+    {
+     "id": 459930339,
+     "publicationDate": {
+      "dateTime": "2026-12-14T23:00:00",
+      "timezone": "Asia/Jerusalem"
+     },
+     "text": "Pip said NO. Mochi heard \"push it.\" 😼📱",
+     "providers": [
+      {
+       "network": "youtube",
+       "id": "jtdNuqhmyvA",
+       "status": "PUBLISHED"
+      }
+     ],
+     "youtubeData": {
+      "title": "Never tell a cat NO 😾 #shorts"
+     }
+    }
+   ]
+  }
+ },
+ "zernioPosts": [
+  {
+   "id": "6b1f0e9c09608fdfe17c4c4e",
+   "externalId": "ep06",
+   "status": "published",
+   "platformPostId": "lX3XEeYlS_4"
+  },
+  {
+   "id": "6b1fcbb3b26a1ffbeff934fb",
+   "externalId": "ep07",
+   "status": "published",
+   "platformPostId": "MPbQFy3FP3s"
+  },
+  {
+   "id": "6b1fcbb65525dcab27ef2f9e",
+   "externalId": "ep08",
+   "status": "published",
+   "platformPostId": "OJ9_aDI4EQU"
+  },
+  {
+   "id": "6b211c3e705a2f7b1f8b819b",
+   "externalId": "ep09",
+   "status": "scheduled"
+  },
+  {
+   "id": "6b211ce3fd19cdc27780a74d",
+   "externalId": "ep10",
+   "status": "scheduled"
+  }
+ ]
+}

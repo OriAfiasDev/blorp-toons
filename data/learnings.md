@@ -1,5 +1,13 @@
 # Learnings (newest first)
 
+## 2026-12-16: Daily run (runner thread)
+**Numbers, first per-video data:** Metricool still returns empty per-video rows, but Zernio's `get_post_metrics` (accountId = YouTube account, fromDate/toDate) returns views and likes for every video on the channel, Metricool uploads included. Mapped into the `videosAll` columns of data/metrics/2026-12-16.json (views, likes only) so `analytics.py` ingests them. Use this source from now on until Metricool fills in.
+- ep01 20 views (≈7 days), ep02 17 (≈6 d), ep06 7 (2.5 d), ep03 3, ep04 3, ep05 2, ep07 3 (21 h), ep08 0 (14 h). Channel 4 subscribers.
+- Too few views to judge anything (rule 1); ep03 reads as a flop on the 72 h index but on 3 views that is noise. Likes per view are high everywhere (15 to 100 per 100), typical of a tiny audience.
+- Early read only: the two Wed/Thu 23:00 posts (ep01, ep02) have most views; weekend 17:00 posts and later ones are far behind. Not acting on it yet.
+**Made for Dec 17:** ep11 "The LAST 10 seconds before WINTER BREAK" (F4 micro loop, new sub-niche last-bell-winter-break, school + seasonal, hook: countdown caption; odd, no suffix; holidays playlist) and ep12 "Me vs my BIG brother at video games" (F1, new sub-niche gaming-sibling, combines H1 gaming and H8 siblings; value: Bo cheers Pip's first win; even, suffix; siblings playlist). Both cover untried sub-niches (rule 3).
+**QA catches:** a desk drawn at y 1600 hid a seated Pip down to his eyes (moved to 1760); a cat lying "on a lap" at y 1530 covered a seated tall character's face (lap is about y 1690, and draw the cat after the couch front).
+
 ## 2026-12-15: Daily run (runner thread)
 **Numbers:** still no per-video numbers in Metricool (views and retention null for every video); channel evolution unchanged (4 subscribers). ep05 went live Dec 14 23:00 via Metricool as `jtdNuqhmyvA`; ep07 and ep08 wait in Zernio for Dec 15 16:00 and 23:00. Nothing to judge yet (rule 1). Raw pull: `data/metrics/2026-12-15.json`.
 **Playlists, solved:** `createAccountDestination` takes `{kind: "playlist", name, description, privacy: "public"}` (not `title`). Found by sending `kind` alone: the error then named `name` as required. All 7 playlists now exist (ids in `data/config.json`, written with indent 2), and `listAccountDestinations` shows their item counts, which is how to check a sync. Adding a video: `createYouTubeVideoEdit` with `platformOptions: {madeForKids: true, playlistId}`; answers a job, ~20 s. Synced ep01-ep06 (12 edits) and refreshed ep05's description and tags (13 edits total today, under the cap of 20). ep07/ep08 get synced once live (playlists-todo will list them).

@@ -773,6 +773,13 @@
   "remakeOf": null,
   "series": null,
   "publisher": "zernio",
-  "status": "written"
+  "status": "scheduled",
+  "scheduledFor": "2026-12-17T23:00:00",
+  "zernioPostId": "6b226dcff63abf08f88fc7a0",
+  "mediaUrl": "https://cdn.jsdelivr.net/gh/OriAfiasDev/blorp-toons@930262193a41ff2b0263b160df73c4f7130ca68b/videos/ep12.mp4",
+  "inPlaylists": [
+   "siblings"
+  ],
+  "thumbnail": "thumbs/ep12.jpg"
  }
 ]

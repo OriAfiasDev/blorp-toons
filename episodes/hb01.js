@@ -19,7 +19,7 @@
 
   window.EPISODE = { id: 'hb01', title: 'Blorp Toons Show: Best of the week', duration: DUR, thumbT: 4.8, lines, sfx, music,
     draw(ctx, t) {
-      cam(ctx, { z: 1, x: 540, y: 1200, shake: t >= SIGN && t < SIGN + .15 ? 10 : 0 }, () => {
+      cam(ctx, { z: 1.25, x: 580, y: 1500, shake: t >= SIGN && t < SIGN + .15 ? 10 : 0 }, () => {
         bgRoom(ctx, { wall: '#ffc93c', wall2: '#ffb92e', floor: '#7f5ad6' });
         for (let i = 0; i < 10; i++) emo(ctx, ['⭐', '✨'][i % 2], 80 + hash(i + 2) * 920, 200 + hash(i + 7) * 700 + Math.sin(t * 2 + i) * 20, 70);
         // Bo leans in from the right

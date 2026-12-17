@@ -72,11 +72,11 @@
   }
 
   function gameRoom(ctx, t) {
-    bgRoom(ctx, { wall: '#6c8cff', wall2: '#5f7ef0', floor: '#c98a5b', poster: 860 });
+    bgRoom(ctx, { wall: '#6c8cff', wall2: '#5f7ef0', floor: '#c98a5b', poster: 170 });
     monitor(ctx, 300, 820, 500, 320, screen(t));
     rr(ctx, 120, 1000, 360, 30, 8); inkFill(ctx, '#8a5a3b', 8);
     // beanbag
-    ell(ctx, 640, 1830, 250, 120); inkFill(ctx, '#ff4f6d', 11);
+    ell(ctx, 560, 1830, 250, 120); inkFill(ctx, '#ff4f6d', 11);
     const fast = t >= FAST0 && t < FAST1, mash = fast ? noise1(t * 30, 2) * 12 : (t < FAST0 ? noise1(t * 12, 2) * 4 : 0);
     let expr = 'focus', look = [-1, -.4], hl = [-80, -120 + mash], hr = [80, -120 - mash], held = (c, a, b) => controller(c, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2 + 8, .95, 0);
     if (t >= 1.15 && t < FAST0) expr = 'joy';
@@ -84,13 +84,13 @@
     if (t >= FAST1) { expr = 'shock'; look = [1, -.3]; }
     if (t >= 4.8) { expr = 'nervous'; hl = [-70, -260]; hr = [70, -260]; held = null; }
     if (t >= 5.55) { expr = 'sad'; look = [-.6, .4]; hl = [-120, -60]; hr = [120, -60]; }
-    drawChar(ctx, 'pip', { x: 640, y: 1760, s: 1.2, noFeet: true, expr, look, hl, hr, held, sweat: t >= FAST1 && t < 5.5 ? 1 : 0,
+    drawChar(ctx, 'pip', { x: 560, y: 1760, s: 1.2, noFeet: true, expr, look, hl, hr, held, sweat: t >= FAST1 && t < 5.5 ? 1 : 0,
       squash: t >= FAST1 && t < FAST1 + .2 ? -.1 : 0 });
-    if (t >= 5.6) controller(ctx, 420, 1880, .9, .5);
+    if (t >= 5.6) controller(ctx, 340, 1880, .9, .5);
     if (fast) { speedLines(ctx, 1350, 1900, -1, t); for (let i = 0; i < 6; i++) emo(ctx, '💨', 820 + i * 30, 1500 + i * 60, 60, 0, .7); }
     // Mom in the doorway on the right
     const momY = t < 3.0 ? keys(t, [[0, 2500], [.3, 1560, E.out], [1.4, 1560], [1.7, 2500, E.in]]) : keys(t, [[3.35, 2500], [3.6, 1560, E.out]]);
-    if (t < 1.7 || t >= 3.35) drawChar(ctx, 'mom', { x: 950, y: momY, s: 1.0, look: [-.8, 0], tilt: t >= 4.8 && t < 5.5 ? Math.sin(t * 14) * .05 : 0 });
+    if (t < 1.7 || t >= 3.35) drawChar(ctx, 'mom', { x: 990, y: momY, s: 1.0, look: [-.8, 0], tilt: t >= 4.8 && t < 5.5 ? Math.sin(t * 14) * .05 : 0 });
     if (t >= 3.5 && t < 4.6) mark(ctx, '!', 820, 1100, 110, 3.5, '#ffe14d', .2);
   }
 
@@ -117,21 +117,21 @@
     const drum = t >= 7.6 && t < 8.6 ? Math.abs(Math.sin(t * 22)) * 18 : 0;
     const highFive = t >= 12.95 && t < 13.45;
     // Pip behind the table (left of centre)
-    drawChar(ctx, 'pip', { x: 560, y: 1700 + sag * 60, s: 1.1, noFeet: true, expr, look, tilt: sag * .15,
+    drawChar(ctx, 'pip', { x: 560, y: 1530 + sag * 50, s: 1.2, noFeet: true, expr, look, tilt: sag * .15,
       hl: highFive ? [-200, -430] : (t >= SET0 && t < SET1 ? [-150, -300] : [-150, -200 + drum]), hr: t < 8.6 ? [150, -190 - drum] : (highFive ? [160, -260] : [150, -190]),
       held: t >= 7.4 && t < BO + .7 ? (c, a, b) => emo(c, '🍴', b[0] + 10, b[1] - 50, 80, .3) : null });
-    if (t >= 9.3 && t < BO + .7) { emo(ctx, '🕸️', 470, 1240, 130, -.2, prog(t, 9.3, 9.7)); emo(ctx, '🕸️', 690, 1290, 100, .3, prog(t, 9.6, 10.0)); emo(ctx, '💤', 720, 1180 - (t * 40) % 60, 80); }
+    if (t >= 9.3 && t < BO + .7) { emo(ctx, '🕸️', 440, 1080, 130, -.2, prog(t, 9.3, 9.7)); emo(ctx, '🕸️', 700, 1130, 100, .3, prog(t, 9.6, 10.0)); emo(ctx, '💤', 740, 1000 - (t * 40) % 60, 80); }
     // Bo brings the plates from the left
     if (t >= BO) {
       const bx = keys(t, [[BO, -260], [BO + .35, 230, E.out]]);
-      drawChar(ctx, 'bo', { x: bx, y: 1720, s: 1.05, noFeet: true, expr: t >= 12.9 ? 'laugh' : (t >= SET0 ? 'joy' : 'happy'), look: [1, -.2], mouth: talk('bo'),
+      drawChar(ctx, 'bo', { x: bx, y: 1540, s: 1.05, noFeet: true, expr: t >= 12.9 ? 'laugh' : (t >= SET0 ? 'joy' : 'happy'), look: [1, -.2], mouth: talk('bo'),
         hl: [-150, -250], hr: highFive ? [170, -430] : [150, -250],
         held: t < SET0 ? (c, a, b) => { for (let i = 0; i < 4; i++) emo(c, '🍽️', (a[0] + b[0]) / 2, a[1] - 40 - i * 34, 110); } : null });
-      if (highFive) burst(ctx, 390, 1250, 90 * pop(t, 12.95, .2), '#ffe14d', 10);
+      if (highFive) burst(ctx, 390, 1080, 90 * pop(t, 12.95, .2), '#ffe14d', 10);
     }
     // Mochi
-    if (t < MOCHI) { drawChar(ctx, 'mochi', { x: 930, y: 1760, s: .7, expr: 'sleepy', look: [-1, 0], noShadow: true }); }
     table(ctx);
+    if (t < MOCHI && t >= CUT) { drawChar(ctx, 'mochi', { x: 940, y: 1510, s: .6, expr: 'sleepy', look: [-1, 0], noShadow: true }); }
     // plates flying onto the table while they set it
     const SPOTS = [200, 420, 660, 880];
     SPOTS.forEach((x, i) => { const st = SET0 + .15 + i * .3; if (t < st) return; const p = Math.min(prog(t, st, st + .25), 1);

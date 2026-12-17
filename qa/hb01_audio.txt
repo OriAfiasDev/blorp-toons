@@ -1,2 +1,2 @@
-peak 0.617 | mean rms 0.1219 | silences >=3s: none
+peak 0.616 | mean rms 0.1212 | silences >=3s: none
 out/hb01_audio.png

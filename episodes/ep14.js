@@ -7,15 +7,15 @@
 (function () {
   const L = (who, t, dur, mood, bubble) => ({ who, t, dur, mood, bubble });
   const DUR = 15.2, SPIN0 = 3.5, WRAPPED = 4.3, CAT = 5.0, BO = 6.0, TEAR = 6.8, TEAM0 = 7.4, TEAM1 = 8.5, GIVE = 9.2, RIP = 10.0, POP = 10.5, REAL = 12.1, BACK = 13.8;
-  const BX = 700, BY = 1800, BW = 300, BH = 230; // the present box (bottom centre)
-  const PB = (text, o = {}) => Object.assign({ text, x: 250, y: 1050, w: 210, h: 165, tx: 360, ty: 1260 }, o);
-  const OB = (text, o = {}) => Object.assign({ text, x: 860, y: 900, w: 210, h: 165, tx: 900, ty: 1130 }, o);
+  const BX = 640, BY = 1650, BW = 300, BH = 230; // the present box (bottom centre)
+  const PB = (text, o = {}) => Object.assign({ text, x: 250, y: 900, w: 210, h: 165, tx: 330, ty: 1110 }, o);
+  const OB = (text, o = {}) => Object.assign({ text, x: 830, y: 760, w: 210, h: 165, tx: 870, ty: 980 }, o);
   const lines = [
     L('pip', 0.3, .5, 'happy'),
     L('pip', 1.35, .6, 'sad', PB('😐')),
     L('pip', 2.1, .4, 'gasp'),
     L('pip', 2.9, .6, 'angry', PB('😤', { shout: true })),
-    L('pip', WRAPPED + .1, .7, 'shush', PB('🆘', { y: 960, ty: 1170 })),
+    L('pip', WRAPPED + .1, .7, 'shush', PB('🆘', { y: 800, ty: 1010 })),
     L('mochi', CAT + .2, .4, 'meow'),
     L('mochi', 5.7, .7, 'purr'),
     L('bo', BO + .25, .7, 'laugh', OB('😂')),
@@ -26,7 +26,7 @@
     L('mochi', POP, .5, 'meow'),
     L('bo', POP + .3, .5, 'shock'), L('pip', POP + .35, .5, 'shock'),
     L('bo', 11.2, .7, 'laugh'),
-    L('pip', REAL + .1, .5, 'happy', PB('🎮', { y: 1000 })),
+    L('pip', REAL + .1, .5, 'happy', PB('🎮', { y: 860 })),
     L('bo', 12.7, .7, 'happy', OB('💛')),
     L('mochi', BACK + .3, .5, 'purr'),
   ];
@@ -63,17 +63,17 @@
     draw(ctx, t) {
       let shake = 0; if ((t >= WRAPPED && t < WRAPPED + .2) || (t >= RIP && t < RIP + .3) || (t >= POP && t < POP + .2)) shake = 14;
       const zw = t >= WRAPPED && t < CAT + .4 ? (t < CAT ? keys(t, [[WRAPPED, 0], [4.6, 1, E.out]]) : keys(t, [[CAT, 1], [CAT + .4, 0, E.inOut]])) : 0;
-      cam(ctx, { z: 1.12 + zw * .2, x: lerp(540, 420, zw), y: lerp(1300, 1500, zw), shake }, () => {
-        bgRoom(ctx, { wall: '#ffb3c7', wall2: '#ffa3bb', floor: '#6c5ce7', window: 800, snow: true, snowPile: .5 });
+      cam(ctx, { z: 1.12 + zw * .2, x: lerp(540, 420, zw), y: lerp(1300, 1350, zw), shake }, () => {
+        bgRoom(ctx, { wall: '#ffb3c7', wall2: '#ffa3bb', floor: '#6c5ce7', floorY: 1350, window: 800, snow: true, snowPile: .5 });
         // a little tree on the left wall
-        ctx.save(); ctx.translate(120, 1460); ctx.beginPath(); ctx.moveTo(-90, 0); ctx.lineTo(0, -320); ctx.lineTo(90, 0); ctx.closePath(); inkFill(ctx, '#2bd47d', 9); emo(ctx, '⭐', 0, -330, 70); ctx.restore();
+        ctx.save(); ctx.translate(120, 1330); ctx.beginPath(); ctx.moveTo(-90, 0); ctx.lineTo(0, -320); ctx.lineTo(90, 0); ctx.closePath(); inkFill(ctx, '#2bd47d', 9); emo(ctx, '⭐', 0, -330, 70); ctx.restore();
         // paper roll on the floor (first half)
         if (t < WRAPPED) {
           const long = t >= 2.0 ? keys(t, [[2.0, 0], [2.3, 1, E.out]]) : 0;
           const sheetW = t < 1.1 ? 220 * prog(t, .35, 1.05) : 220 + long * 360;
-          if (t >= .35 && t < SPIN0) stripes(ctx, 540 - sheetW, 1830, sheetW, 60, 6);
-          ctx.save(); ctx.translate(560, 1860); rr(ctx, -30, -40, 60, 80, 20); inkFill(ctx, '#ff4f6d', 8); ctx.restore();
-          if (t >= .35 && t < 1.05) emo(ctx, '✂️', 540 - sheetW, 1800, 110, Math.sin(t * 30) * .3);
+          if (t >= .35 && t < SPIN0) stripes(ctx, 540 - sheetW, 1680, sheetW, 60, 6);
+          ctx.save(); ctx.translate(560, 1710); rr(ctx, -30, -40, 60, 80, 20); inkFill(ctx, '#ff4f6d', 8); ctx.restore();
+          if (t >= .35 && t < 1.05) emo(ctx, '✂️', 540 - sheetW, 1650, 110, Math.sin(t * 30) * .3);
         }
         // the box, with Mochi inside from CAT on
         const catIn = t >= 5.65 && t < POP;
@@ -89,11 +89,11 @@
           ctx.save(); rr(ctx, BX - BW / 2 - 20, BY - BH - 260, BW + 40, 262, 0); ctx.clip(); drawChar(ctx, 'mochi', { x: BX, y: BY - BH + 120, s: .62, expr: 'happy', look: [-.5, -.2], noShadow: true }); ctx.restore();
         }
         // paper pieces flying when Bo frees Pip and when Bo rips the present
-        for (const [t0, cx, cy] of [[TEAR, 380, 1500], [RIP, BX, BY - 120]]) { if (t >= t0 && t < t0 + .9) for (let i = 0; i < 12; i++) { const k = prog(t, t0, t0 + .9); const a = hash(i + t0) * Math.PI * 2;
+        for (const [t0, cx, cy] of [[TEAR, 300, 1350], [RIP, BX, BY - 120]]) { if (t >= t0 && t < t0 + .9) for (let i = 0; i < 12; i++) { const k = prog(t, t0, t0 + .9); const a = hash(i + t0) * Math.PI * 2;
           ctx.save(); ctx.globalAlpha = 1 - k; ctx.translate(cx + Math.cos(a) * 520 * k, cy + Math.sin(a) * 380 * k + k * k * 500); ctx.rotate(k * 8 + i); rr(ctx, -40, -26, 80, 52, 6); inkFill(ctx, i % 2 ? '#ff4f6d' : '#2bd47d', 6); ctx.restore(); } }
         // Mochi walks in and hops into the box
         if (t >= CAT && t < 5.65) { const k = prog(t, CAT, 5.65);
-          drawChar(ctx, 'mochi', { x: lerp(1180, BX, E.out(k)), y: lerp(1880, BY - BH + 60, Math.max(0, (k - .6) / .4)) - Math.sin(Math.max(0, (k - .6) / .4) * Math.PI) * 220, s: .62, expr: 'joy', look: [-1, -.2] }); }
+          drawChar(ctx, 'mochi', { x: lerp(1180, BX, E.out(k)), y: lerp(1730, BY - BH + 60, Math.max(0, (k - .6) / .4)) - Math.sin(Math.max(0, (k - .6) / .4) * Math.PI) * 220, s: .62, expr: 'joy', look: [-1, -.2] }); }
         if (t >= POP && t < BACK) { const k = pop(t, POP, .35);
           drawChar(ctx, 'mochi', { x: BX, y: BY - BH + 20 - (1 - k) * -120, s: .62 * Math.max(k, .3), expr: t < 11.2 ? 'joy' : 'smug', look: [0, 0], noShadow: true });
           if (t < 11.6) for (let i = 0; i < 8; i++) emo(ctx, ['🎉', '✨'][i % 2], BX + Math.cos(i) * 240 * k, BY - BH - 160 + Math.sin(i) * 160 * k, 60); }
@@ -103,7 +103,7 @@
 
         // Bo
         if (t >= BO) {
-          const bx = keys(t, [[BO, 1300], [BO + .35, 950, E.out]]);
+          const bx = keys(t, [[BO, 1300], [BO + .35, 900, E.out]]);
           let expr = 'laugh', look = [-1, .2], hl = [-150, -250], hr = [150, -250];
           if (t >= TEAR - .2 && t < TEAM0) { hl = [-260, -320]; }
           if (t >= TEAM0) { expr = 'happy'; look = [-1, .5]; hl = [-230, -120]; }
@@ -112,10 +112,10 @@
           if (t >= POP + .2) { expr = 'shock'; look = [-.6, .5]; hl = [-170, -420]; hr = [170, -420]; }
           if (t >= 11.2) { expr = 'laugh'; hl = [-160, -260]; hr = [160, -260]; }
           if (t >= REAL + .4) { expr = 'joy'; look = [-1, 0]; hl = [-260, -340]; hr = [150, -260]; }
-          drawChar(ctx, 'bo', { x: bx, y: 1820, s: 1.1, expr, look, hl, hr, mouth: talk('bo'), sweat: t >= GIVE + .7 && t < RIP ? .5 : 0 });
+          drawChar(ctx, 'bo', { x: bx, y: 1670, s: 1.1, expr, look, hl, hr, mouth: talk('bo'), sweat: t >= GIVE + .7 && t < RIP ? .5 : 0 });
         }
         // Pip
-        let px = 330, py = 1800, expr = 'happy', look = [1, .4], hl = [-150, -200], hr = [200, -150], tilt = 0, sq = 0, held = null;
+        let px = 300, py = 1650, expr = 'happy', look = [1, .4], hl = [-150, -200], hr = [200, -150], tilt = 0, sq = 0, held = null;
         if (t >= .35 && t < 1.05) { expr = 'focus'; hr = [200, -60]; }
         if (t >= 1.3) { expr = 'meh'; look = [.6, .6]; }
         if (t >= 2.0) { expr = 'focus'; hl = [-220, -60]; hr = [120, -60]; }
@@ -131,14 +131,14 @@
         if (t >= GIVE && t < RIP) { expr = 'happy'; look = [1, 0]; hr = [260, -200]; }
         if (t >= POP + .3) { expr = 'shock'; look = [1, -.2]; hl = [-170, -420]; hr = [170, -420]; }
         if (t >= 11.2) { expr = 'laugh'; hl = [-150, -230]; hr = [150, -230]; }
-        if (t >= REAL) { expr = 'joy'; look = [1, 0]; hl = [-150, -250]; hr = [230, -560]; held = (c, a, b) => { controller(c, b[0], b[1] - 40, 1.0, -.2); emo(c, '🎀', b[0], b[1] - 130, 80); }; }
+        if (t >= REAL) { expr = 'joy'; look = [1, 0]; hl = [-150, -250]; hr = [200, -480]; held = (c, a, b) => { controller(c, b[0], b[1] - 40, 1.0, -.2); emo(c, '🎀', b[0], b[1] - 130, 80); }; }
         if (t >= BACK) { expr = 'laugh'; look = [1, .5]; }
         if (spinning) { for (let g = 2; g >= 1; g--) drawChar(ctx, 'pip', { x: px, y: py, s: 1.3, expr, look, tilt: Math.sin((t - g * .04) * 30) * .3, alpha: .3 }); speedLines(ctx, 1300, 1900, 1, t); }
         drawChar(ctx, 'pip', { x: px, y: py, s: 1.3, expr, look, hl, hr, tilt, squash: sq, held, noArms: isWrapped, sweat: t >= 2.5 && t < SPIN0 ? 1 : 0 });
         if (t >= 3.0 && t < SPIN0) { // tape stuck on Pip's face
           ctx.save(); ctx.globalAlpha = .85; ctx.translate(px, py - 375); ctx.rotate(.5); rr(ctx, -125, -24, 250, 48, 6); inkFill(ctx, '#e8f7ff', 6); ctx.rotate(-1.0); rr(ctx, -100, -20, 200, 40, 6); inkFill(ctx, '#e8f7ff', 6); ctx.restore(); }
         if (isWrapped) { stripes(ctx, px - 215, py - 340, 430, 340, 66); emo(ctx, '🎀', px, py - 530, 190, .1); if (t >= 4.4) mark(ctx, '?', px + 260, py - 540, 120, 4.4, '#ffe14d', .2); }
-        if (t >= REAL + .4 && t < BACK) for (let i = 0; i < 4; i++) emo(ctx, '💛', 620 + i * 40, 1180 - ((t * 80 + i * 40) % 160), 60);
+        if (t >= REAL + .4 && t < BACK) for (let i = 0; i < 4; i++) emo(ctx, '💛', 580 + i * 40, 1030 - ((t * 80 + i * 40) % 160), 60);
         drawBubbles(ctx);
       });
       if (t < WRAPPED) caption(ctx, 'Me trying to *WRAP a present* 🎁', 0.0, 260, 92, WRAPPED);

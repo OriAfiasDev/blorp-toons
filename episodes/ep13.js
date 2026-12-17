@@ -140,12 +140,12 @@
     // Mom with dinner
     if (t >= 6.4 && t < 8.0) drawChar(ctx, 'mom', { x: 960, y: keys(t, [[6.4, 2500], [6.7, 1560, E.out], [7.6, 1560], [8.0, 2500, E.in]]), s: 1.0, look: [-.8, 0] });
     if (t >= DINNER) {
-      const k = pop(t, DINNER, .35); emo(ctx, '🍝', 660, 1440, 200 * k);
-      if (t < MOCHI + .4) for (let i = 0; i < 5; i++) emo(ctx, '✨', 520 + i * 70, 1290 + Math.sin(t * 6 + i) * 20, 56);
+      const k = pop(t, DINNER, .35); emo(ctx, '🍝', 800, 1440, 200 * k);
+      if (t < MOCHI + .4) for (let i = 0; i < 5; i++) emo(ctx, '✨', 660 + i * 70, 1290 + Math.sin(t * 6 + i) * 20, 56);
     }
     if (t >= MOCHI) { const k = pop(t, MOCHI, .3);
-      drawChar(ctx, 'mochi', { x: 660, y: 1500, s: .7 * k, expr: 'smug', look: [-.4, .2], noShadow: true });
-      emo(ctx, '🍝', 660, 1520, 150); emo(ctx, '😋', 790, 1250, 80 * k); }
+      drawChar(ctx, 'mochi', { x: 820, y: 1500, s: .7 * k, expr: 'smug', look: [-.4, .2], noShadow: true });
+      emo(ctx, '🍝', 820, 1520, 150); emo(ctx, '😋', 950, 1250, 80 * k); }
     drawBubbles(ctx);
   }
 

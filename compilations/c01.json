@@ -1,0 +1,8 @@
+{
+ "id": "c01",
+ "title": "Best of the Week",
+ "thumbTitle": "BEST OF THE WEEK",
+ "theme": "best of the week",
+ "intro": "hb01",
+ "episodes": ["ep02", "ep01", "ep09", "ep06", "ep05", "ep08", "ep07", "ep10", "ep04", "ep03"]
+}

@@ -1,0 +1,31 @@
+{
+ "id": "c01",
+ "duration": 220.14,
+ "mb": 15.88,
+ "video": "1280,720,478915",
+ "stories": [
+  "ep02",
+  "ep01",
+  "ep09",
+  "ep06",
+  "ep05",
+  "ep08",
+  "ep07",
+  "ep10",
+  "ep04",
+  "ep03"
+ ],
+ "chapters": [
+  "0:00 Hello from Pip!",
+  "0:06 Types of kids during a TEST",
+  "0:33 When the WiFi dies at the FINAL BOSS",
+  "0:56 Types of kids opening a PRESENT",
+  "1:21 When your phone hits 1%",
+  "1:36 Never tell a cat NO",
+  "1:51 Having a BIG brother be like",
+  "2:10 Ranking homework EXCUSES",
+  "2:32 Cleaning my room in 10 seconds",
+  "2:51 Winter break: Expectation vs Reality",
+  "3:13 Sneaking to play games at 2AM"
+ ]
+}

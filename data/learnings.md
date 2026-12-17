@@ -1,5 +1,10 @@
 # Learnings (newest first)
 
+## 2026-12-17: Daily run (runner thread)
+- First weekly show c01 built with tools/compile.py (10 Shorts + hb01 intro, 220 s). Keep the spec title short: it is drawn on in-video frames; the long YouTube title goes in the log.
+- Framing lessons: characters behind a table need feet at y ≈ 1530 with the table drawn on top, or faces vanish. Scenes on the default floor (1480) put the action in the bottom third under the Shorts title; raise the floor (≈1350) and/or zoom z ≈ 1.1–1.25.
+- Data still too thin to pick winners (ep01 20 views, ep02 17). Keep exploring formats; first fair comparison when ep07–ep12 pass 72 h.
+
 ## 2026-12-16: Daily run (runner thread)
 **Numbers, first per-video data:** Metricool still returns empty per-video rows, but Zernio's `get_post_metrics` (accountId = YouTube account, fromDate/toDate) returns views and likes for every video on the channel, Metricool uploads included. Mapped into the `videosAll` columns of data/metrics/2026-12-16.json (views, likes only) so `analytics.py` ingests them. Use this source from now on until Metricool fills in.
 - ep01 20 views (≈7 days), ep02 17 (≈6 d), ep06 7 (2.5 d), ep03 3, ep04 3, ep05 2, ep07 3 (21 h), ep08 0 (14 h). Channel 4 subscribers.

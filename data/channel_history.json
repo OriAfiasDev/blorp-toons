@@ -39,7 +39,10 @@
  "20261214": {
   "publishedVideoViews": 0.0,
   "publishedVideoShares": 0.0,
-  "subscribers": 4.0
+  "subscribers": 4.0,
+  "videoViews": 9.0,
+  "gained": 0.0,
+  "lost": 0.0
  },
  "20261215": {
   "publishedVideoViews": 0.0,

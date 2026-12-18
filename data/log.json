@@ -467,6 +467,10 @@
   "liveTitle": "Ranking homework EXCUSES 📚😅",
   "shows": [
    "c01"
+  ],
+  "inPlaylists": [
+   "school",
+   "all"
   ]
  },
  {
@@ -540,6 +544,10 @@
   "liveTitle": "Having a BIG brother be like 😤🍪",
   "shows": [
    "c01"
+  ],
+  "inPlaylists": [
+   "siblings",
+   "all"
   ]
  },
  {
@@ -605,7 +613,8 @@
   "zernioPostId": "6b211c3e705a2f7b1f8b819b",
   "mediaUrl": "https://cdn.jsdelivr.net/gh/OriAfiasDev/blorp-toons@3f88c0343d63ad4d126208df1f24a2f7390a11de/videos/ep09.mp4",
   "inPlaylists": [
-   "holidays"
+   "holidays",
+   "all"
   ],
   "thumbnail": "thumbs/ep09.jpg",
   "youtubeId": "6Fuctatt27M",
@@ -678,7 +687,8 @@
   "zernioPostId": "6b211ce3fd19cdc27780a74d",
   "mediaUrl": "https://cdn.jsdelivr.net/gh/OriAfiasDev/blorp-toons@a92d849225adae1479a3c30a2f1be567c778e793/videos/ep10.mp4",
   "inPlaylists": [
-   "siblings"
+   "siblings",
+   "all"
   ],
   "thumbnail": "thumbs/ep10.jpg",
   "youtubeId": "MXj26RprWAc",
@@ -750,7 +760,8 @@
   "zernioPostId": "6b226dc20effd2f522b899e9",
   "mediaUrl": "https://cdn.jsdelivr.net/gh/OriAfiasDev/blorp-toons@930262193a41ff2b0263b160df73c4f7130ca68b/videos/ep11.mp4",
   "inPlaylists": [
-   "holidays"
+   "holidays",
+   "all"
   ],
   "thumbnail": "thumbs/ep11.jpg",
   "youtubeId": "IL7GwMIZhss",
@@ -820,7 +831,8 @@
   "zernioPostId": "6b226dcff63abf08f88fc7a0",
   "mediaUrl": "https://cdn.jsdelivr.net/gh/OriAfiasDev/blorp-toons@930262193a41ff2b0263b160df73c4f7130ca68b/videos/ep12.mp4",
   "inPlaylists": [
-   "siblings"
+   "siblings",
+   "all"
   ],
   "thumbnail": "thumbs/ep12.jpg",
   "youtubeId": "X60B_nt2TEE",

@@ -74,7 +74,7 @@
       ctx.save(); ctx.beginPath(); ell(ctx, cx, cy, 70, 70); inkLine(ctx, 9, '#ff3d5a'); ctx.beginPath(); ctx.moveTo(cx - 100, cy); ctx.lineTo(cx + 100, cy); ctx.moveTo(cx, cy - 100); ctx.lineTo(cx, cy + 100); inkLine(ctx, 7, '#ff3d5a'); ctx.restore();
     }
     if (thrown && !hit) { const k = prog(t, 5.4, 5.92); snowball(ctx, lerp(450, 800, k), lerp(1150, GY - 300, k) - Math.sin(k * Math.PI) * 220, 44); }
-    if (hit && t < 7.0) { const p = pop(t, 6.0, .3); ctx.save(); ctx.translate(560, 560); ctx.scale(p, p); ctx.rotate(-.05); rr(ctx, -250, -60, 500, 120, 30); inkFill(ctx, '#2b2842', 8); txt(ctx, 'BULLSEYE 🎯', 0, 4, 64, { stroke: 10 }); ctx.restore(); }
+    if (hit && t < 7.0) { const p = pop(t, 6.0, .3); ctx.save(); ctx.translate(560, 720); ctx.scale(p, p); ctx.rotate(-.05); rr(ctx, -250, -60, 500, 120, 30); inkFill(ctx, '#2b2842', 8); txt(ctx, 'BULLSEYE 🎯', 0, 4, 64, { stroke: 10 }); ctx.restore(); }
     drawBubbles(ctx);
   }
 
@@ -100,7 +100,7 @@
     if (t >= 10.45 && t < 10.7) burst(ctx, 400, GY - 170, 90 * pop(t, 10.45, .15), '#ffffff', 10);
     if (done && !fall) for (let i = 0; i < 4; i++) emo(ctx, '✨', 300 + i * 160, 1050 + Math.sin(t * 5 + i) * 30, 60);
     if (t >= 10.0 && t < 10.5) mark(ctx, '!', 380, 1020, 120, 10.0, '#ffe14d', .15);
-    if (t >= 7.4 && t < 9.3) { const p = pop(t, 7.4, .3); ctx.save(); ctx.translate(540, 560); ctx.scale(p, p); rr(ctx, -270, -55, 540, 110, 30); inkFill(ctx, '#2b2842', 8); txt(ctx, '2 HOURS LATER ⏳', 0, 4, 56, { stroke: 10 }); ctx.restore(); }
+    if (t >= 7.4 && t < 9.3) { const p = pop(t, 7.4, .3); ctx.save(); ctx.translate(540, 720); ctx.scale(p, p); rr(ctx, -270, -55, 540, 110, 30); inkFill(ctx, '#2b2842', 8); txt(ctx, '2 HOURS LATER ⏳', 0, 4, 56, { stroke: 10 }); ctx.restore(); }
     drawBubbles(ctx);
   }
 

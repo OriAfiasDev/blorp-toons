@@ -1,2 +1,2 @@
-peak 0.833 | mean rms 0.149 | silences >=3s: none
+peak 0.831 | mean rms 0.1487 | silences >=3s: none
 out/ep15_audio.png

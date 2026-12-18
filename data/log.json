@@ -1099,7 +1099,14 @@
   "remakeOf": null,
   "series": null,
   "publisher": "zernio",
-  "status": "written"
+  "status": "scheduled",
+  "scheduledFor": "2026-12-19T17:00:00",
+  "zernioPostId": "6b2510d6b0986d043bde0684",
+  "mediaUrl": "https://cdn.jsdelivr.net/gh/OriAfiasDev/blorp-toons@7ee7c3e0c9f0c8ff9f7041a3f28b205c17d90612/videos/ep15.mp4",
+  "inPlaylists": [
+   "holidays"
+  ],
+  "thumbnail": "thumbs/ep15.jpg"
  },
  {
   "id": "ep16",
@@ -1156,6 +1163,13 @@
   "remakeOf": null,
   "series": null,
   "publisher": "zernio",
-  "status": "written"
+  "status": "scheduled",
+  "scheduledFor": "2026-12-19T23:00:00",
+  "zernioPostId": "6b2510d8a2206c542340b7ca",
+  "mediaUrl": "https://cdn.jsdelivr.net/gh/OriAfiasDev/blorp-toons@7ee7c3e0c9f0c8ff9f7041a3f28b205c17d90612/videos/ep16.mp4",
+  "inPlaylists": [
+   "pip"
+  ],
+  "thumbnail": "thumbs/ep16.jpg"
  }
 ]

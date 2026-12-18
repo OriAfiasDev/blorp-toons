@@ -1,5 +1,12 @@
 # Learnings (newest first)
 
+## 2026-12-18: Daily run (runner thread)
+- Early read (median at 72 h only 5 views, so weak): "Types of kids..." (ep02 17, ep09 8 at 45 h) and "When X..." (ep01 20, ep06 8) lead; Expectation vs Reality, 2AM sneak and the cat micro loop trail. Leaning: one F2 types + one "When X" gaming skit per day until ep07–ep12 reach 72 h.
+- Lint: "fight" is a risky word (title and tags, "boss fight" too). Snowball episodes go under "snow day".
+- Outdoor snow yard has no engine background yet; ep15 has a `yard()` helper (sky, hills, fence, pine, snow ground) worth moving into the engine if snow scenes repeat.
+- With cam z 1.2 the visible world top is about y 320; anything drawn inside cam above world y ~650 collides with the segment label at screen y 230.
+- Saturday with a show at 15:00: Shorts at 17:00 and 23:00.
+
 ## 2026-12-17: Daily run (runner thread)
 - First weekly show c01 built with tools/compile.py (10 Shorts + hb01 intro, 220 s). Keep the spec title short: it is drawn on in-video frames; the long YouTube title goes in the log.
 - Framing lessons: characters behind a table need feet at y ≈ 1530 with the table drawn on top, or faces vanish. Scenes on the default floor (1480) put the action in the bottom third under the Shorts title; raise the floor (≈1350) and/or zoom z ≈ 1.1–1.25.

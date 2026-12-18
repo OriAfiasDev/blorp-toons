@@ -7,12 +7,12 @@
   const lines = [
     L('pip', 0.25, .8, 'happy', { text: '🏆', x: 830, y: 860, w: 200, h: 160, tx: 680, ty: 1040 }),
     L('pip', 2.3, .8, 'shush'),
-    L('pip', SEE + .1, .9, 'shock', { text: '🙅', x: 230, y: 760, w: 200, h: 160, tx: 360, ty: 940 }),
+    L('pip', SEE + .1, .9, 'shock', { text: '🙅', x: 790, y: 860, w: 200, h: 160, tx: 660, ty: 1060 }),
     L('mochi', 7.6, .7, 'evil'),
     L('pip', DIVE + .1, 1.0, 'scream'),
     L('pip', 10.2, .8, 'sad'),
     L('mochi', TWIST + .3, .7, 'purr', { text: '😇', x: 850, y: 860, w: 200, h: 160, tx: 900, ty: 1050 }),
-    L('pip', NEW + .3, 1.2, 'cry', { text: '😭', x: 230, y: 760, w: 200, h: 160, tx: 380, ty: 950 }),
+    L('pip', NEW + .3, 1.2, 'cry', { text: '😭', x: 720, y: 820, w: 200, h: 160, tx: 700, ty: 1250 }),
   ];
   const sfx = [
     { t: 0.0, name: 'ding' }, { t: 0.15, name: 'sparkle' }, { t: SAVE, name: 'notif' },
@@ -23,7 +23,7 @@
     { t: TWIST, name: 'whoosh' }, { t: TWIST + .2, name: 'sparkle' }, { t: NEW, name: 'notif', p: .8 }, { t: NEW + .2, name: 'trombone' }, { t: 14.0, name: 'rimshot' },
   ];
   const music = { style: 'bouncy', bpm: 124, seed: 16, sections: [{ t0: 0, t1: SAVE, gain: .85 }, { t0: SAVE, t1: ZOOM0, style: 'sneaky', gain: .8 }, { t0: DIVE, t1: LAND, tempo: 1.4, gain: .9 }, { t0: TWIST, t1: DUR, style: 'quirky', gain: .8 }] };
-  const SX = 860, SY = 1500; // power strip
+  const SX = 800, SY = 1500; // power strip
 
   function saveFrac(t) { if (t < SAVE) return 0; const k = prog(t, SAVE, OFF); return Math.min(.99, .04 + .95 * (1 - Math.pow(1 - k, 2)) * .98); }
 
@@ -68,8 +68,8 @@
         sweat: t >= 2.0 ? 1 : 0, squash: t >= SEE && t < SEE + .2 ? -.12 : 0, tilt: t >= SAVE && t < SEE ? Math.sin(t * 25) * .015 : 0 });
     } else {
       const k = landed ? 1 : prog(t, DIVE, LAND);
-      const x = lerp(560, 420, k), y = lerp(1450, 1530, k) - Math.sin(k * Math.PI) * 260, rot = lerp(0, Math.PI / 2, Math.min(1, k * 2.5));
-      const lift = landed && t > 10.0 ? prog(t, 10.0, 10.5) * .35 : 0;
+      const x = lerp(520, 560, k), y = lerp(1450, 1530, k) - Math.sin(k * Math.PI) * 260, rot = lerp(0, Math.PI / 2, Math.min(1, k * 2.5));
+      const lift = 0;
       ctx.save(); ctx.translate(x, y); ctx.rotate(rot - lift);
       drawChar(ctx, 'pip', { x: 0, y: 0, s: 1.0, expr: landed ? (t >= NEW ? 'cry' : (t >= 10.0 ? 'sad' : 'shock')) : 'shock', look: landed ? [-.3, -1] : [0, -1], mouth: talk('pip'),
         hl: [-60, -470], hr: [60, -470], noShadow: true, squash: landed && t < LAND + .15 ? .2 : 0 });
@@ -83,8 +83,8 @@
       let mx, my = SY + 10, expr = 'happy', look = [-1, 0], tilt = 0, squash = 0;
       if (t < 6.0) { mx = lerp(1180, SX + 150, prog(t, CAT, 6.0)); my -= Math.abs(Math.sin(t * 9)) * 10; }
       else if (t < 9.0) { mx = SX + 150; expr = t >= 7.6 ? 'evil' : 'meh'; look = t >= 7.6 ? [-.2, -.6] : [-1, .5]; }
-      else if (t < 9.4) { const k = prog(t, 9.0, 9.4); mx = lerp(SX + 150, 990, k); my -= Math.sin(k * Math.PI) * 240; expr = 'shock'; squash = -.1; }
-      else { mx = 980; expr = t >= TWIST ? (t >= NEW ? 'smug' : 'happy') : 'meh'; look = [-1, .4]; }
+      else if (t < 9.4) { const k = prog(t, 9.0, 9.4); mx = lerp(SX + 150, 950, k); my -= Math.sin(k * Math.PI) * 240; expr = 'shock'; squash = -.1; }
+      else { mx = 950; expr = t >= TWIST ? (t >= NEW ? 'smug' : 'happy') : 'meh'; look = [-1, .4]; }
       drawChar(ctx, 'mochi', { x: mx, y: my, s: .9, expr, look, tilt, squash, flip: true });
       if (t >= 6.3 && t < 9.0) { // paw hovering over the switch
         const hov = Math.sin(t * 3) * 14 - prog(t, 6.3, 7.4) * 30;
@@ -94,7 +94,6 @@
       if (t >= TWIST) for (let i = 0; i < 3; i++) emo(ctx, '💖', 900 + i * 70, 1200 - ((t - TWIST + i * .4) * 110 % 160), 50);
     }
     if (t >= SEE && t < ZOOM0) mark(ctx, '!', 560, 1000, 120, SEE, '#ffe14d', .15);
-    if (t >= 10.0 && t < 11.0) for (let i = 0; i < 3; i++) emo(ctx, '💤', 300 + i * 40, 1350 - i * 50, 40);
     drawBubbles(ctx);
   }
 
@@ -105,7 +104,7 @@
       if (t >= ZOOM0 && t < ZOOM1) { const k = E.inOut(prog(t, ZOOM0, ZOOM0 + .5)); z = lerp(1.08, 1.7, k); x = lerp(560, SX + 60, k); y = lerp(1300, 1480, k); }
       cam(ctx, { z, x, y, shake }, () => room(ctx, t));
       if (t >= ZOOM0 && t < ZOOM1) { ctx.save(); ctx.globalAlpha = .25 + .15 * Math.sin(t * 12); ctx.fillStyle = '#ff3d5a'; ctx.fillRect(0, 0, W, 40); ctx.fillRect(0, H - 40, W, 40); ctx.restore(); }
-      if (t < TWIST) caption(ctx, 'When the game is *SAVING...* 💾', SAVE, 250, 92, TWIST);
+      if (t < TWIST) caption(ctx, 'When the game is *SAVING...* 💾', 0.0, 250, 92, TWIST);
       else caption(ctx, 'The cat didn\'t even *TOUCH* it 😹', TWIST, 250, 88);
       if (t >= LAND && t < LAND + .08) flash(ctx, .5);
     } };

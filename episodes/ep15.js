@@ -66,7 +66,7 @@
     if (hit) { ctx.save(); ctx.beginPath(); ell(ctx, 800, GY - 290, 120, 110); ctx.fillStyle = '#fff'; ctx.fill(); ctx.restore(); splat(ctx, 800, GY - 300, .9 * pop(t, 5.92, .2)); }
     const crouch = t < 4.0 ? Math.min(1, (t - 2.4) * 2) : 0;
     drawChar(ctx, KID1, { x: 300, y: GY + 40, s: 1.25, expr: aim ? 'focus' : (hit ? 'joy' : 'happy'), look: aim ? [1, -.1] : (hit ? [0, 0] : [0, .9]), mouth: talk('kid1'),
-      squash: crouch * .12, hl: thrown ? (hit ? [-160, -430] : [-120, -100]) : (aim ? [60, -300] : [-80, -40 + Math.sin(t * 18) * 15]),
+      squash: crouch * .12, hl: thrown ? (hit ? [-160, -430] : [-120, -100]) : (aim ? [-170, -200] : [-80, -40 + Math.sin(t * 18) * 15]),
       hr: thrown ? (hit ? [160, -430] : [220, -380]) : (aim ? [190, -330] : [80, -40 - Math.sin(t * 18) * 15]),
       held: !thrown ? (c, hl, hr) => snowball(c, aim ? 150 : 0, aim ? -330 : -60, 42 + (t < 4 ? prog(t, 2.4, 4.0) * 10 : 10)) : null });
     if (aim) { // crosshair drifting onto Bo
@@ -84,8 +84,8 @@
     const blocks = []; for (let r = 0; r < 3; r++) for (let c = 0; c < 5; c++) blocks.push([c, r]);
     const fk = fall ? prog(t, 10.45, 11.0) : 0;
     // Bo behind the fort
-    const boY = fall ? GY + 10 + fk * 260 : GY + 10;
-    if (!fall || fk < 1) drawChar(ctx, 'bo', { x: 640, y: boY, s: 1.05, expr: fall ? 'shock' : (done ? 'joy' : 'focus'), look: done && !fall ? [0, 0] : [-.3, .5], mouth: talk('bo'),
+    const boY = GY + 10;
+    drawChar(ctx, 'bo', { x: 640, y: boY, s: 1.05, expr: fall ? (t >= 11.0 ? 'sad' : 'shock') : (done ? 'joy' : 'focus'), look: done && !fall ? [0, 0] : [-.3, .5], mouth: talk('bo'),
       hl: done ? [-130, -420] : [-140, -120 + Math.sin(t * 14) * 30], hr: done ? [130, -420] : [140, -120 - Math.sin(t * 14) * 30],
       held: done && !fall ? (c) => { c.beginPath(); c.moveTo(130, -420); c.lineTo(130, -640); inkLine(c, 10, '#8a5a3b'); c.beginPath(); c.moveTo(130, -640); c.lineTo(250, -600); c.lineTo(130, -560); c.closePath(); inkFill(c, '#ff3d5a', 7); } : null });
     blocks.forEach(([c, r], i) => {
@@ -95,7 +95,7 @@
       if (fall) { const d = fk; x += (c - 2) * 140 * d + Math.sin(i * 3) * 40 * d; y += (r * 105 + 40) * d * d + Math.sin(i) * 20 * d; rot = (hash(i) - .5) * 1.6 * d; }
       ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(p, p); rr(ctx, -58, -100, 116, 100, 14); inkFill(ctx, r % 2 ? '#eef7ff' : '#ffffff', 8); ctx.restore();
     });
-    if (fall) { ell(ctx, 640, GY + 60, 330 * fk, 70 * fk + 20); inkFill(ctx, '#ffffff', 8); if (t >= 11.0) { emo(ctx, '😵', 640, GY - 40, 110, Math.sin(t * 8) * .3); ctx.beginPath(); ctx.moveTo(760, GY - 20); ctx.lineTo(780, GY - 200); inkLine(ctx, 10, '#8a5a3b'); ctx.beginPath(); ctx.moveTo(780, GY - 200); ctx.lineTo(890, GY - 160); ctx.lineTo(775, GY - 120); ctx.closePath(); inkFill(ctx, '#ff3d5a', 7); } }
+    if (fall) { ell(ctx, 640, GY + 30, 360 * Math.min(1, fk * 1.4), 40 + 250 * fk); inkFill(ctx, '#ffffff', 8); ell(ctx, 560, GY - 120 * fk, 90 * fk, 40 * fk); ctx.fillStyle = '#e3f3ff'; ctx.fill(); if (t >= 11.0) { for (let i = 0; i < 3; i++) emo(ctx, '⭐', 640 + Math.cos(t * 6 + i * 2.1) * 120, GY - 560 + Math.sin(t * 6 + i * 2.1) * 30, 50); ctx.beginPath(); ctx.moveTo(770, GY - 200); ctx.lineTo(790, GY - 400); inkLine(ctx, 10, '#8a5a3b'); ctx.beginPath(); ctx.moveTo(790, GY - 400); ctx.lineTo(900, GY - 360); ctx.lineTo(785, GY - 320); ctx.closePath(); inkFill(ctx, '#ff3d5a', 7); } }
     if (t >= 10.1 && t < 10.45) { const k = prog(t, 10.1, 10.45); snowball(ctx, lerp(-40, 380, k), lerp(1100, GY - 160, k) - Math.sin(k * Math.PI) * 120, 26); }
     if (t >= 10.45 && t < 10.7) burst(ctx, 400, GY - 170, 90 * pop(t, 10.45, .15), '#ffffff', 10);
     if (done && !fall) for (let i = 0; i < 4; i++) emo(ctx, '✨', 300 + i * 160, 1050 + Math.sin(t * 5 + i) * 30, 60);
@@ -151,7 +151,7 @@
     drawBubbles(ctx);
   }
 
-  window.EPISODE = { id: 'ep15', title: 'Types of kids on a SNOW DAY ❄️', duration: 21.6, thumbT: 10.9, lines, sfx, music,
+  window.EPISODE = { id: 'ep15', title: 'Types of kids on a SNOW DAY ❄️', duration: 21.6, thumbT: 6.4, lines, sfx, music,
     draw(ctx, t) {
       if (t < SEG[0]) {
         bgStripes(ctx, '#3a86ff', '#2f74e8', t);
@@ -165,7 +165,7 @@
         let i = 0; while (t >= SEG[i + 1]) i++;
         const t0 = SEG[i];
         const shake = (i === 1 && t > 10.45 && t < 10.9) || (i === 0 && t > 5.92 && t < 6.1) ? 18 : 0;
-        cam(ctx, { z: 1.06, x: 540, y: 1080, shake }, () => [sniper, fort, gloves, cat][i](ctx, t));
+        cam(ctx, { z: i === 3 ? 1.06 : 1.2, x: 540, y: i === 3 ? 1080 : 1120, shake }, () => [sniper, fort, gloves, cat][i](ctx, t));
         const names = [['THE PRO THROWER', '#ff3d5a'], ['THE FORT BUILDER', '#3a86ff'], ['THE NO GLOVES KID', '#2bb3c0'], ['THE CAT', '#ff5fa2']];
         label(ctx, `#${i + 1}  ${names[i][0]}`, 540, 230, names[i][1], t0 + .05, 66);
         if (t > 20.6) caption(ctx, 'Which one are *YOU?* 🤔', 20.6, 1450, 96);

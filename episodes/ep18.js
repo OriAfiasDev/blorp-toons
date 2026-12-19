@@ -13,7 +13,7 @@
     L('mom', MOM + .6, .9, 'happy', { text: '😊👍', x: 640, y: 780, w: 240, h: 170, tx: 860, ty: 980 }),
     L('pip', TWIST + .2, .5, 'shock'),
     L('mom', MAD, .9, 'angry', { text: '😤❗', x: 640, y: 780, w: 240, h: 170, tx: 860, ty: 980 }),
-    L('mochi', 12.6, .7, 'purr', { text: '😇', x: 300, y: 900, w: 200, h: 160, tx: 240, ty: 1150 }),
+    L('mochi', 12.6, .7, 'purr', { text: '😇', x: 200, y: 1250, w: 200, h: 160, tx: 300, ty: 1430 }),
     L('pip', 13.5, 1.1, 'cry'),
   ];
   const sfx = [
@@ -49,9 +49,9 @@
     // mess: on the floor until each item flies into the closet; spills back out when the closet opens
     MESS.forEach(([e, x, y, s], i) => {
       const tf = CLEAN + .3 + i * .38;
-      if (t < tf) { emo(ctx, e, x, y, s, (hash(i) - .5) * .7); return; }
-      if (t < tf + .3) { const k = prog(t, tf, tf + .3); emo(ctx, e, lerp(x, CX, k), lerp(y, CY, k) - Math.sin(k * Math.PI) * 200, s * (1 - k * .5)); return; }
-      if (t >= OPEN) { const k = E.out(prog(t, OPEN, OPEN + .5 + i * .03)); emo(ctx, e, lerp(CX, 260 + (i % 6) * 120, k), lerp(CY, 1500 + Math.floor(i / 6) * 90, k), s, (hash(i + 3) - .5) * 2 * k); }
+      if (t < tf) { emo(ctx, e, x, y, s * 1.4, (hash(i) - .5) * .7); return; }
+      if (t < tf + .3) { const k = prog(t, tf, tf + .3); emo(ctx, e, lerp(x, CX, k), lerp(y, CY, k) - Math.sin(k * Math.PI) * 200, s * 1.4 * (1 - k * .5)); return; }
+      if (t >= OPEN) { const k = E.out(prog(t, OPEN, OPEN + .5 + i * .03)); emo(ctx, e, lerp(CX, 260 + (i % 6) * 120, k), lerp(CY, 1580 + Math.floor(i / 6) * 100, k), s * 1.4, (hash(i + 3) - .5) * 2 * k); }
     });
 
     const cleaning = t >= CLEAN && t < SHUT, seated = t < CLEAN || t >= SIT;
@@ -59,7 +59,7 @@
       const angel = t >= SIT && t < MAD;
       const kexpr = (who) => t < CAR + .3 ? 'laugh' : (t < CLEAN ? 'shock' : (t < TWIST ? 'happy' : (t < MAD ? 'shock' : (t >= 13.4 && who === 'pip' ? 'cry' : 'nervous'))));
       const point = t >= 12.3 && t < MAD + 2.5;
-      const holdBook = (c) => emo(c, '📖', 0, -200, 110);
+      const holdBook = (c) => emo(c, '📖', 0, -95, 85);
       const holdPad = (c, a, b) => controller(c, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2 + 8, .8, 0);
       const held = t < CLEAN ? holdPad : (angel ? holdBook : null);
       drawChar(ctx, 'bo', { x: 730, y: 1480, s: .9, noFeet: true, expr: kexpr('bo'), look: t >= TWIST ? [-1, .1] : [0, .2], mouth: talk('bo'),
@@ -67,7 +67,7 @@
       drawChar(ctx, 'pip', { x: 500, y: 1490, s: 1.0, noFeet: true, expr: kexpr('pip'), look: t >= TWIST ? [-1, .1] : [0, .2], mouth: talk('pip'),
         hl: point ? [-280, -220] : [-80, -170], hr: [80, -170], held: point ? null : held, squash: t >= FREEZE && t < FREEZE + .2 ? -.1 : 0, sweat: t >= MAD ? 1 : 0 });
       couchFront(ctx);
-      if (angel) for (const x of [500, 730]) { ell(ctx, x, x === 500 ? 1110 : 920, 70, 18); inkLine(ctx, 10, '#ffe14d'); }
+      if (angel) for (const x of [500, 730]) { ell(ctx, x, x === 500 ? 1050 : 915, 70, 18); inkLine(ctx, 10, '#ffe14d'); }
       if (t >= SIT && t < SIT + .6) for (let i = 0; i < 5; i++) emo(ctx, '✨', 380 + i * 120, 1000 + Math.sin(i * 2) * 60, 60 * pop(t, SIT + i * .05, .2));
     } else {
       couchFront(ctx);
@@ -86,16 +86,16 @@
     if (t >= SHUT && t < SIT) { burst(ctx, 200, 1000, 120 * pop(t, SHUT, .15), '#ffe14d', 10); txt(ctx, 'SLAM!', 240, 800, 70, { stroke: 12 }); }
 
     // Mom rises into the doorway on the right
-    if (t >= MOM) drawChar(ctx, 'mom', { x: 960, y: keys(t, [[MOM, 2500], [MOM + .4, 1560, E.out]]), s: 1.0, look: t >= OPEN ? [-1, .4] : [-.8, 0], tilt: t >= MAD && t < MAD + .8 ? Math.sin(t * 30) * .03 : 0 });
-    if (t >= MAD) { emo(ctx, '💢', 900, 820 + Math.sin(t * 8) * 10, 110 * pop(t, MAD, .25)); for (let i = 0; i < 2; i++) emo(ctx, '💨', 860 + i * 110, 760 - ((t - MAD) * 120 % 80), 60); }
+    if (t >= MOM) drawChar(ctx, 'mom', { x: 1020, y: keys(t, [[MOM, 2500], [MOM + .4, 1560, E.out]]), s: 1.0, look: t >= OPEN ? [-1, .4] : [-.8, 0], tilt: t >= MAD && t < MAD + .8 ? Math.sin(t * 30) * .03 : 0 });
+    if (t >= MAD) { emo(ctx, '💢', 930, 820 + Math.sin(t * 8) * 10, 110 * pop(t, MAD, .25)); for (let i = 0; i < 2; i++) emo(ctx, '💨', 860 + i * 110, 760 - ((t - MAD) * 120 % 80), 60); }
 
     // Mochi walks to the closet and paws it open, then sits on top of the pile
     if (t >= TWIST) {
       let mx, my = GY + 10, expr = 'happy';
       if (t < TWIST + .5) { mx = lerp(-120, 230, prog(t, TWIST, TWIST + .5)); my -= Math.abs(Math.sin(t * 9)) * 10; }
       else if (t < OPEN) { mx = 230; expr = 'evil'; }
-      else if (t < OPEN + .5) { const k = prog(t, OPEN, OPEN + .5); mx = lerp(230, 430, k); my = lerp(GY + 10, 1500, k) - Math.sin(k * Math.PI) * 200; expr = 'shock'; }
-      else { mx = 430; my = 1500; expr = t >= 12.6 ? 'smug' : 'happy'; }
+      else if (t < OPEN + .5) { const k = prog(t, OPEN, OPEN + .5); mx = lerp(230, 330, k); my = lerp(GY + 10, 1640, k) - Math.sin(k * Math.PI) * 200; expr = 'shock'; }
+      else { mx = 330; my = 1640; expr = t >= 12.6 ? 'smug' : 'happy'; }
       drawChar(ctx, 'mochi', { x: mx, y: my, s: .85, expr, look: [1, -.2] });
       if (t >= TWIST + .5 && t < OPEN) { const hov = Math.sin(t * 8) * 16; ell(ctx, 300, 1010 + hov, 30, 24); inkFill(ctx, '#a06bff', 7); }
     }

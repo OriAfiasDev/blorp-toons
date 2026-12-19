@@ -56,7 +56,7 @@
     ell(ctx, 700, GY + 30, 240, 30); ctx.fillStyle = 'rgba(0,0,0,.18)'; ctx.fill();
     if (t >= 3.0) zzz(ctx, t, 820, 900, big);
     drawChar(ctx, 'pip', { x: 310, y: GY + 20, s: 1.05, expr: t >= 6.4 ? 'meh' : (poke ? 'focus' : 'joy'), look: [1, -.2], mouth: talk('pip'),
-      hl: horn ? [70, -260] : [-90, -200], hr: poke ? [330, -330] : (horn ? [130, -260] : [90, -200]),
+      hl: horn ? [70, -260] : [-140, -110], hr: poke ? [330, -330] : (horn ? [130, -260] : [140, -110]),
       held: horn ? (c) => emo(c, '🎉', 200, -300, 110, -.3) : (t < 4.6 ? (c, a, b) => emo(c, '🍿', b[0], b[1] - 20, 90) : null) });
     if (horn) for (let i = 0; i < 6; i++) { const a = i / 6 * Math.PI * 2 + t * 3; emo(ctx, '✨', 540 + Math.cos(a) * 140, 1050 + Math.sin(a) * 60, 44); }
     pill(ctx, 'ALREADY ASLEEP 😴', t, 3.4, 4.5);
@@ -95,11 +95,11 @@
     drawChar(ctx, 'bo', { x: 360 + sh, y: GY - jump, s: .95, expr: scared ? 'shock' : 'nervous', look: [1, 0], mouth: talk('bo'), sweat: 1, hl: [-80, -330], hr: [170, -300] });
     drawChar(ctx, 'pip', { x: 300 - sh, y: GY + 30 - jump * 1.2, s: .9, expr: scared ? 'shock' : 'nervous', look: [1, 0], mouth: talk('pip'), sweat: 1, hl: [-110, -200], hr: [110, -200] });
     // story teller with a flashlight under the chin
-    const fx = 830, light = !off;
-    if (light) { ctx.save(); ctx.globalAlpha = .28; ctx.beginPath(); ctx.moveTo(fx - 40, GY - 230); ctx.lineTo(fx - 220, GY - 760); ctx.lineTo(fx + 220, GY - 760); ctx.closePath(); ctx.fillStyle = '#fff3a8'; ctx.fill(); ctx.restore(); }
+    const fx = 800, light = !off;
+    if (light) { ctx.save(); ctx.globalAlpha = .28; ctx.beginPath(); ctx.moveTo(fx - 40, GY - 140); ctx.lineTo(fx - 220, GY - 760); ctx.lineTo(fx + 220, GY - 760); ctx.closePath(); ctx.fillStyle = '#fff3a8'; ctx.fill(); ctx.restore(); }
     drawChar(ctx, KID1, { x: fx, y: GY + 20, s: 1.0, expr: back && t < 15.8 ? 'shock' : 'evil', look: [-.6, -.2], mouth: talk('kid1'),
-      hl: [-60, -230], hr: [60, -230], held: (c) => { rr(c, -30, -250, 60, 110, 14); inkFill(c, '#4d4d5c', 7); ell(c, 0, -255, 34, 14); c.fillStyle = light ? '#fff6a0' : '#555'; c.fill(); } });
-    if (back) drawChar(ctx, 'mochi', { x: 560, y: GY + 30, s: 1.0, expr: t >= 15.8 ? 'smug' : 'happy', look: [0, 0], squash: t < 15.0 ? .05 : 0 });
+      hl: [-60, -120], hr: [60, -120], held: (c) => { rr(c, -30, -140, 60, 110, 14); inkFill(c, '#4d4d5c', 7); ell(c, 0, -145, 34, 14); c.fillStyle = light ? '#fff6a0' : '#555'; c.fill(); } });
+    if (back) drawChar(ctx, 'mochi', { x: 530, y: GY + 30, s: 1.0, expr: t >= 15.8 ? 'smug' : 'happy', look: [0, 0], squash: t < 15.0 ? .05 : 0 });
     if (off) {
       ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H);
       if (t >= 14.5) for (const s of [-1, 1]) { ell(ctx, 560 + s * 70, 1230, 34, 26 * (Math.sin(t * 9) > -.8 ? 1 : .1)); ctx.fillStyle = '#ffe14d'; ctx.fill(); ell(ctx, 560 + s * 70, 1230, 10, 22); ctx.fillStyle = '#111'; ctx.fill(); }

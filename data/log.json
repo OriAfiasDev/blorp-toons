@@ -1236,7 +1236,14 @@
   "remakeOf": null,
   "series": null,
   "publisher": "zernio",
-  "status": "draft"
+  "status": "scheduled",
+  "scheduledFor": "2026-12-20T23:00",
+  "zernioPostId": "6b266440e3974bb21b2188d1",
+  "mediaUrl": "https://cdn.jsdelivr.net/gh/OriAfiasDev/blorp-toons@1db0f77304436d754a58858a929736cf344b01e3/videos/ep17.mp4",
+  "inPlaylists": [
+   "siblings"
+  ],
+  "thumbnail": "thumbs/ep17.jpg"
  },
  {
   "id": "ep18",
@@ -1295,6 +1302,13 @@
   "remakeOf": null,
   "series": null,
   "publisher": "zernio",
-  "status": "draft"
+  "status": "scheduled",
+  "scheduledFor": "2026-12-20T17:00",
+  "zernioPostId": "6b26643fc3971bd950c566fb",
+  "mediaUrl": "https://cdn.jsdelivr.net/gh/OriAfiasDev/blorp-toons@1db0f77304436d754a58858a929736cf344b01e3/videos/ep18.mp4",
+  "inPlaylists": [
+   "siblings"
+  ],
+  "thumbnail": "thumbs/ep18.jpg"
  }
 ]

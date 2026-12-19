@@ -1,5 +1,14 @@
 # Learnings (newest first)
 
+## 2026-12-19: Daily run (runner thread)
+- Numbers unchanged in shape: ep01 20, ep02 17 lead; ep13/ep14 at 0 views after 14–21 h. Median at 72 h fell to 4. Still noise; keep one "Types of kids" plus one "When X" a day.
+- Weekend slots: 17:00 and 23:00 on both days (config's second slot 16:00 is too close to 17:00).
+- Sleeping bags: a bag taller than ~150 px hides a seated Pip completely; keep the bag to the waist (top at y − 150).
+- A night room reads well with bgRoom night window + fairy lights; with z 1.28 / y 1140 and floor at 1250 (feet 1450) characters sit above the Shorts title area. Keep fairy lights and clocks below world y ~840 so the pill at 720 stays clear.
+- Held props near the face (books, flashlights) at y −200 cover a round character's face; hold them at about −100 to −140.
+- The QA sheet's 6th frame of a 21.6 s video falls at 14.85 s; a flash there makes the frame look washed out, not the video.
+- Mom (shadow) is 400 px wide; at x 960 she covers anyone right of ~760. Put her at x ≥ 1020.
+
 ## 2026-12-18: Daily run (runner thread)
 - Early read (median at 72 h only 5 views, so weak): "Types of kids..." (ep02 17, ep09 8 at 45 h) and "When X..." (ep01 20, ep06 8) lead; Expectation vs Reality, 2AM sneak and the cat micro loop trail. Leaning: one F2 types + one "When X" gaming skit per day until ep07–ep12 reach 72 h.
 - Lint: "fight" is a risky word (title and tags, "boss fight" too). Snowball episodes go under "snow day".

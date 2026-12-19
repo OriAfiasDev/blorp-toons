@@ -903,7 +903,8 @@
   "zernioPostId": "6b23c0c58067f290a3b84791",
   "mediaUrl": "https://cdn.jsdelivr.net/gh/OriAfiasDev/blorp-toons@32c9145f651122293c747b938524d1b5090edfd2/videos/ep13.mp4",
   "inPlaylists": [
-   "pip"
+   "pip",
+   "all"
   ],
   "thumbnail": "thumbs/ep13.jpg",
   "youtubeId": "1Z3wY8pMavA",
@@ -975,7 +976,8 @@
   "zernioPostId": "6b23c0c8a6008389e8f42eb1",
   "mediaUrl": "https://cdn.jsdelivr.net/gh/OriAfiasDev/blorp-toons@32c9145f651122293c747b938524d1b5090edfd2/videos/ep14.mp4",
   "inPlaylists": [
-   "holidays"
+   "holidays",
+   "all"
   ],
   "thumbnail": "thumbs/ep14.jpg",
   "youtubeId": "udNm4dJ6Wq8",

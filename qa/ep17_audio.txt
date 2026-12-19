@@ -1,4 +1,4 @@
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/matplotlib/axes/_axes.py:8647: RuntimeWarning: divide by zero encountered in log10
   Z = 10. * np.log10(spec)
-peak 0.706 | mean rms 0.1424 | silences >=3s: none
+peak 0.733 | mean rms 0.143 | silences >=3s: none
 out/ep17_audio.png

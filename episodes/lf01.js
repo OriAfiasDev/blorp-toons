@@ -75,7 +75,7 @@
   }
   function hat(c, s = 1) { c.save(); c.scale(s, s); ell(c, 0, -330, 150, 30); inkFill(c, '#8a5a3b', 8); rr(c, -95, -430, 190, 100, [50, 50, 8, 8]); inkFill(c, '#8a5a3b', 8); rr(c, -95, -360, 190, 22, 4); c.fillStyle = '#2b2842'; c.fill(); c.restore(); }
   function magnifier(c, x, y) { c.beginPath(); c.moveTo(x, y); c.lineTo(x + 70, y + 80); inkLine(c, 16, '#8a5a3b'); ell(c, x - 30, y - 34, 56, 56); c.fillStyle = 'rgba(190,240,255,.55)'; c.fill(); ell(c, x - 30, y - 34, 56, 56); inkLine(c, 10, '#c9c4e0'); }
-  function paw(ctx, x, y, a = 1, rot = 0) { ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.globalAlpha *= a; ell(ctx, 0, 6, 18, 14); ctx.fillStyle = '#6a4a8a'; ctx.fill(); for (let i = -1; i <= 1; i++) { ell(ctx, i * 14, -14 - Math.abs(i) * -4, 7, 7); ctx.fill(); } ctx.restore(); }
+  function paw(ctx, x, y, a = 1, rot = 0) { ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.globalAlpha *= a; ell(ctx, 0, 8, 24, 18); ctx.fillStyle = '#3d2a5c'; ctx.fill(); for (let i = -1; i <= 1; i++) { ell(ctx, i * 19, -16 + Math.abs(i) * 5, 9, 9); ctx.fill(); } ctx.restore(); }
   function pill(ctx, text, t, t0, t1, w) { if (t < t0 || t >= t1) return; const p = pop(t, t0, .3); ctx.save(); ctx.translate(W / 2, 150); ctx.scale(p, p); ctx.rotate(-.03); rr(ctx, -w / 2, -54, w, 108, 30); inkFill(ctx, '#2b2842', 8); txt(ctx, text, 0, 4, 56, { stroke: 10 }); ctx.restore(); }
 
   // ---------- scenes ----------
@@ -212,8 +212,8 @@
     // Pip: idea, runs off, comes back carrying the box
     let px, held = null, expr = 'happy', hl = [-150, -120], hr = [150, -120], look = [-1, 0];
     if (t < 100) { px = 1250; expr = 'joy'; hl = [-120, -120]; hr = [150, -330]; }
-    else if (t < 103) { px = keys(t, [[100, 1250], [100.8, 2200, E.in], [101.6, 2200], [103, 1400, E.out]]); look = [1, 0]; if (t >= 101.6) { held = (c) => box(c, 0, -120, .8); hl = [-200, -260]; hr = [200, -260]; } }
-    else { px = 1400; }
+    else if (t < 103) { px = keys(t, [[100, 1250], [100.8, 2200, E.in], [101.6, 2200], [103, 1520, E.out]]); look = [1, 0]; if (t >= 101.6) { held = (c) => box(c, 0, -120, .8); hl = [-200, -260]; hr = [200, -260]; } }
+    else { px = 1520; }
     if (t >= 103 && !inBox) { box(ctx, 1160, GY + 10, 1, 1); }
     if (inBox) box(ctx, 1160, GY + 10, 1, 1);
     if (t >= 108) { held = (c, a, b) => controller(c, (a[0] + b[0]) / 2, a[1] - 30, .8, 0); hl = [-110, -330]; hr = [110, -330]; expr = 'joy'; look = [0, -.3]; }

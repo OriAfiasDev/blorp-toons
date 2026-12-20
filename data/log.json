@@ -1511,7 +1511,15 @@
   ],
   "snapshots": [],
   "publisher": "zernio",
-  "status": "draft",
-  "thumbnailFrame": 106.8
+  "status": "scheduled",
+  "thumbnailFrame": 106.8,
+  "scheduledFor": "2026-12-21T20:00",
+  "zernioPostId": "6b284cbe63fe4ac6056c288d",
+  "mediaUrl": "https://cdn.jsdelivr.net/gh/OriAfiasDev/blorp-toons@d8a13cded364f2cc53f756d7a102bbe3ad532c4c/videos/lf01.mp4",
+  "playlist": "episodes",
+  "inPlaylists": [
+   "episodes"
+  ],
+  "thumbnail": "thumbs/lf01.jpg"
  }
 ]

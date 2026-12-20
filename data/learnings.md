@@ -1,5 +1,11 @@
 # Learnings (newest first)
 
+## 2026-12-20: Daily run (runner thread)
+- **First long-form signal:** the weekly show c01 (220 s, 16:9, 10 Shorts + host intro) got 31 views in its first ~22 h, more than any Short has in a week (ep01 20 after 10 days). One data point, but it fits the made-for-kids pattern (long videos surface in YouTube Kids and suggested). Next: compare c01 at 72 h with the Shorts median; if it holds, add a mid-week show.
+- ep13 and ep14 sit at 0 views after ~40 h while every earlier Short had 1+ by then. Not explained yet (both F1, Friday slots). Recheck before reading anything into it.
+- Tree scenes: a full tree is ~800 px tall; with z 1.28 / y 1140 its top (and anything popping out of it) runs into the segment label. Scale the tree to 0.8 when the joke happens at the top.
+- A one-foot hop reads better with both hands low (holding the foot) than one hand across the body; arms across a round character always cover the face.
+
 ## 2026-12-19: Daily run (runner thread)
 - Numbers unchanged in shape: ep01 20, ep02 17 lead; ep13/ep14 at 0 views after 14–21 h. Median at 72 h fell to 4. Still noise; keep one "Types of kids" plus one "When X" a day.
 - Weekend slots: 17:00 and 23:00 on both days (config's second slot 16:00 is too close to 17:00).

@@ -1049,7 +1049,8 @@
   "zernioPostId": "6b23c0ca240adbc0cd13882e",
   "mediaUrl": "https://cdn.jsdelivr.net/gh/OriAfiasDev/blorp-toons@32c9145f651122293c747b938524d1b5090edfd2/videos/c01.mp4",
   "inPlaylists": [
-   "shows"
+   "shows",
+   "all"
   ],
   "thumbnail": "thumbs/c01.jpg",
   "youtubeId": "SPJEOeOuCyg",
@@ -1118,7 +1119,8 @@
   "zernioPostId": "6b2510d6b0986d043bde0684",
   "mediaUrl": "https://cdn.jsdelivr.net/gh/OriAfiasDev/blorp-toons@7ee7c3e0c9f0c8ff9f7041a3f28b205c17d90612/videos/ep15.mp4",
   "inPlaylists": [
-   "holidays"
+   "holidays",
+   "all"
   ],
   "thumbnail": "thumbs/ep15.jpg",
   "youtubeId": "6m8sGesFqLk",
@@ -1186,7 +1188,8 @@
   "zernioPostId": "6b2510d8a2206c542340b7ca",
   "mediaUrl": "https://cdn.jsdelivr.net/gh/OriAfiasDev/blorp-toons@7ee7c3e0c9f0c8ff9f7041a3f28b205c17d90612/videos/ep16.mp4",
   "inPlaylists": [
-   "pip"
+   "pip",
+   "all"
   ],
   "thumbnail": "thumbs/ep16.jpg",
   "youtubeId": "VrxHyF2H7s4",
@@ -1381,7 +1384,14 @@
   "remakeOf": null,
   "series": null,
   "publisher": "zernio",
-  "status": "draft"
+  "status": "scheduled",
+  "scheduledFor": "2026-12-21T23:00",
+  "zernioPostId": "6b27b2c06b1885f212a535f5",
+  "mediaUrl": "https://cdn.jsdelivr.net/gh/OriAfiasDev/blorp-toons@f8a7282a42e9a41d9dbcdd546d175e43f828be83/videos/ep19.mp4",
+  "inPlaylists": [
+   "holidays"
+  ],
+  "thumbnail": "thumbs/ep19.jpg"
  },
  {
   "id": "ep20",
@@ -1437,6 +1447,13 @@
   "remakeOf": null,
   "series": null,
   "publisher": "zernio",
-  "status": "draft"
+  "status": "scheduled",
+  "scheduledFor": "2026-12-21T16:00",
+  "zernioPostId": "6b27b2be85e28dc4d8b37b1c",
+  "mediaUrl": "https://cdn.jsdelivr.net/gh/OriAfiasDev/blorp-toons@f8a7282a42e9a41d9dbcdd546d175e43f828be83/videos/ep20.mp4",
+  "inPlaylists": [
+   "pip"
+  ],
+  "thumbnail": "thumbs/ep20.jpg"
  }
 ]

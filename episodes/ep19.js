@@ -44,7 +44,7 @@
   }
   // tree: base at (x, by), height ~ 800
   function tree(ctx, x, by, o = {}) {
-    ctx.save(); ctx.translate(x, by); if (o.rot) ctx.rotate(o.rot);
+    ctx.save(); ctx.translate(x, by); if (o.rot) ctx.rotate(o.rot); if (o.sc) ctx.scale(o.sc, o.sc);
     rr(ctx, -70, -110, 140, 110, 18); inkFill(ctx, '#c65d3b', 8); rr(ctx, -24, -170, 48, 70, 8); inkFill(ctx, '#8a5a3b', 7);
     const layers = [[-170, 280, 260], [-370, 230, 240], [-560, 170, 230]];
     for (const [y0, w, h] of layers) { ctx.beginPath(); ctx.moveTo(-w, y0); ctx.lineTo(0, y0 - h); ctx.lineTo(w, y0); ctx.closePath(); inkFill(ctx, '#2fb36a', 9); }
@@ -61,17 +61,17 @@
     room(ctx);
     const n = Math.min(6, Math.max(0, Math.floor((t - 2.9) / .5) + 1)), fell = t >= 6.3;
     const droop = fell ? 0 : n * 10 + (t >= 5.8 ? 25 : 0);
-    tree(ctx, 420, GY, { extra: (c) => {
+    tree(ctx, 360, GY, { extra: (c) => {
       // the one overloaded branch on the right
       c.beginPath(); c.moveTo(150, -260); c.quadraticCurveTo(260, -250 + droop * .6, 330, -240 + droop); inkLine(c, 16, '#2fb36a');
       if (!fell) for (let i = 0; i < n; i++) { const ox = 250 + (i % 3) * 30, oy = -200 + droop * .8 + Math.floor(i / 3) * 40 - (i % 3) * 10; c.beginPath(); ell(c, ox, oy, 22, 22); inkFill(c, ORN[i], 6); }
     } });
-    if (fell) for (let i = 0; i < 6; i++) { const k = prog(t, 6.3, 6.9), x = 670 + (i - 2.5) * 70 * k * 2, y = lerp(GY - 220, GY + 20, Math.min(1, k * 1.5)) - Math.abs(Math.sin(k * 8 + i)) * 60 * (1 - k); ell(ctx, x, y, 22, 22); inkFill(ctx, ORN[i], 6); }
+    if (fell) for (let i = 0; i < 6; i++) { const k = prog(t, 6.3, 6.9), x = 610 + (i - 2.5) * 70 * k * 2, y = lerp(GY - 220, GY + 20, Math.min(1, k * 1.5)) - Math.abs(Math.sin(k * 8 + i)) * 60 * (1 - k); ell(ctx, x, y, 22, 22); inkFill(ctx, ORN[i], 6); }
     const hang = t >= 2.9 && t < 5.9 && ((t - 2.9) % .5) < .25;
-    drawChar(ctx, KID1, { x: 820, y: GY + 20, s: 1.0, expr: fell ? 'shock' : (t >= 5.2 ? 'smug' : 'happy'), look: [-1, -.2], mouth: talk('kid1'),
-      hl: [-80, -150], hr: hang ? [-130, -300] : [80, -150], held: hang ? null : (c) => { ell(c, 80, -150, 22, 22); inkFill(c, ORN[n % 6], 6); } });
+    drawChar(ctx, KID1, { x: 880, y: GY + 20, s: .9, expr: fell ? 'shock' : (t >= 5.2 ? 'smug' : 'happy'), look: [-1, -.2], mouth: talk('kid1'),
+      hl: hang ? [-210, -230] : [-80, -150], hr: [80, -150], held: hang ? null : (c) => { ell(c, 80, -150, 22, 22); inkFill(c, ORN[n % 6], 6); } });
     pill(ctx, 'ONE BRANCH ONLY 😌', t, 4.0, 5.6, 560);
-    if (fell && t < 6.6) mark(ctx, '!', 820, 1000, 110, 6.3, '#ffe14d', .15);
+    if (fell && t < 6.6) mark(ctx, '!', 880, 1020, 110, 6.3, '#ffe14d', .15);
     drawBubbles(ctx);
   }
 
@@ -83,13 +83,13 @@
       hl: [-60 + Math.sin(t * 14) * 30, -260], hr: [60 - Math.sin(t * 14) * 30, -260], sweat: wrap > .5 && !on ? 1 : 0 });
     // tangle: a ball in his hands that grows into loops around his whole body
     ctx.save();
-    for (let i = 0; i < 6 + Math.floor(wrap * 10); i++) {
-      const r = 60 + wrap * 120 + hash(i) * 40, cy = GY - 260 - wrap * 120 + (hash(i + 5) - .5) * wrap * 300;
+    for (let i = 0; i < 5 + Math.floor(wrap * 6); i++) {
+      const r = 60 + wrap * 110 + hash(i) * 40, cy = GY - 230 - wrap * 30 + (hash(i + 5) - .5) * wrap * 160;
       ctx.beginPath(); ctx.ellipse(330, cy, r * (1 + wrap * .6), r * .45, (hash(i + 9) - .5) * 1.2, 0, Math.PI * 2); inkLine(ctx, 5, '#2b2842');
       for (let j = 0; j < 4; j++) { const a = j * 1.6 + i; ell(ctx, 330 + Math.cos(a) * r * (1 + wrap * .6), cy + Math.sin(a) * r * .45, 10, 10); ctx.fillStyle = on ? ORN[(i + j + Math.floor(t * 6)) % 6] : '#6b6b7a'; ctx.fill(); }
     }
     ctx.restore();
-    if (on) { ctx.save(); ctx.globalAlpha = .2 + .1 * Math.sin(t * 10); ell(ctx, 330, GY - 300, 300, 330); ctx.fillStyle = '#ffe14d'; ctx.fill(); ctx.restore(); }
+    if (on) { ctx.save(); ctx.globalAlpha = .2 + .1 * Math.sin(t * 10); ell(ctx, 330, GY - 260, 300, 300); ctx.fillStyle = '#ffe14d'; ctx.fill(); ctx.restore(); }
     // plug + socket
     rr(ctx, 540, 1150, 60, 80, 10); inkFill(ctx, '#f4efe2', 6);
     if (t >= 10.0) { ctx.beginPath(); ctx.moveTo(400, GY - 120); ctx.quadraticCurveTo(520, GY, 570, 1200); inkLine(ctx, 6, '#2b2842'); }
@@ -126,11 +126,11 @@
     room(ctx);
     const shake = (t >= 17.5 && t < 17.9) || (t >= 18.1 && t < 18.5) ? Math.sin(t * 60) * .03 : 0, pop1 = t >= 19.0;
     const orn = FULL.filter((o, i) => !(i === 3 && t >= 18.4));
-    tree(ctx, 540, GY, { orn, lights: true, rot: shake, extra: (c) => {
+    tree(ctx, 540, GY, { orn, lights: true, rot: shake, sc: .8, extra: (c) => {
       if (pop1) { c.save(); c.translate(0, -770); const p = pop(t, 19.0, .3); c.scale(p, p); drawChar(c, 'mochi', { x: 0, y: 90, s: .7, expr: t >= 19.2 ? 'smug' : 'happy', look: [0, 0], noShadow: true }); c.restore(); }
       else if (t >= 17.2) { for (const s of [-1, 1]) { ell(c, s * 20 - 30, -330, 10, 8); c.fillStyle = '#ffe14d'; c.fill(); } }
     } });
-    if (t >= 18.4) { const k = prog(t, 18.4, 18.8); ell(ctx, 740, lerp(GY - 190, GY + 10, Math.min(1, k * 1.4)) - Math.abs(Math.sin(k * 8)) * 40 * (1 - k), 22, 22); inkFill(ctx, ORN[3], 6); }
+    if (t >= 18.4) { const k = prog(t, 18.4, 18.8); ell(ctx, 700, lerp(GY - 150, GY + 10, Math.min(1, k * 1.4)) - Math.abs(Math.sin(k * 8)) * 40 * (1 - k), 22, 22); inkFill(ctx, ORN[3], 6); }
     emo(ctx, '⭐', 230, GY + 10, 90, .4); // the real star, left on the floor
     if (t >= 19.2) for (let i = 0; i < 3; i++) emo(ctx, '💖', 420 + i * 120, 600 + 200 - ((t - 19.2 + i * .4) * 110 % 160), 50);
     drawBubbles(ctx);

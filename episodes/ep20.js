@@ -36,11 +36,11 @@
   }
 
   function pipPose(t) {
-    if (t < STEP) return { x: lerp(160, 430, prog(t, 0, STEP)), y: GY + 20 - Math.abs(Math.sin(t * 7)) * 18, expr: 'focus', look: [1, -.1], hl: [-120, -170], hr: [130, -200], rot: 0 };
+    if (t < STEP) return { x: lerp(230, 430, prog(t, 0, STEP)), y: GY + 20 - Math.abs(Math.sin(t * 7)) * 18, expr: 'focus', look: [1, -.1], hl: [-120, -170], hr: [130, -200], rot: 0 };
     if (t < HOP) return { x: 430, y: GY + 20, expr: t < OUCH ? 'shock' : 'cry', look: [0, -.3], hl: t < OUCH ? [-150, -260] : [-160, -380], hr: t < OUCH ? [150, -260] : [160, -380], rot: 0, sweat: 1 };
     if (t < FALL) {
       const k = t < B2 ? prog(t, HOP, B2) : (t < B3 ? prog(t, B2, B3) : 1), x = t < B2 ? lerp(430, 590, k) : (t < B3 ? lerp(590, 740, k) : 740);
-      return { x, y: GY + 20 - Math.abs(Math.sin(t * 8)) * 90, expr: 'cry', look: [0, .3], hl: [-150, -40], hr: [-60, -60], rot: Math.sin(t * 8) * .12, sweat: 1 };
+      return { x, y: GY + 20 - Math.abs(Math.sin(t * 8)) * 90, expr: 'cry', look: [0, .3], hl: [-150, -20], hr: [150, -20], rot: Math.sin(t * 8) * .12, sweat: 1 };
     }
     const k = prog(t, FALL, LAND);
     return { x: lerp(740, 700, k), y: lerp(GY + 20, GY - 40, k) - Math.sin(k * Math.PI) * 160, expr: t >= 12.2 ? 'cry' : (t >= LAND ? 'sad' : 'shock'), look: [0, -1], hl: [-60, -430], hr: [60, -430], rot: lerp(0, -Math.PI / 2, E.out(k)), lying: t >= LAND };

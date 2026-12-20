@@ -6,7 +6,8 @@ HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(HERE, 'out
 with sync_playwright() as p:
     exe = next((c for c in ('/usr/bin/google-chrome', '/usr/bin/chromium', '/usr/bin/chromium-browser') if os.path.exists(c)), None)
     b = p.chromium.launch(executable_path=exe, args=['--no-sandbox', '--disable-gpu']) if exe else p.chromium.launch(args=['--no-sandbox'])
-    pg = b.new_page(viewport={'width': 1080, 'height': 1920})
+    land = a.ep.startswith('lf')
+    pg = b.new_page(viewport={'width': 1920, 'height': 1080} if land else {'width': 1080, 'height': 1920})
     pg.on('console', lambda m: print('[console]', m.text) if m.type in ('error', 'warning') else None)
     pg.on('pageerror', lambda e: print('[pageerror]', e))
     pg.goto(f'file://{HERE}/engine/index.html?ep={a.ep}')

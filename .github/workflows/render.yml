@@ -18,14 +18,14 @@ jobs:
   render:
     if: github.actor != 'github-actions[bot]'
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - name: Anything to render?
         id: need
         run: |
           todo="${{ github.event.inputs.episodes }}"
-          if [ -z "$todo" ]; then for f in episodes/ep[0-9]*.js episodes/hb[0-9]*.js; do [ -f "$f" ] || continue; e=$(basename "$f" .js); [ -f "videos/$e.mp4" ] || todo="$todo $e"; done; fi
+          if [ -z "$todo" ]; then for f in episodes/ep[0-9]*.js episodes/hb[0-9]*.js episodes/lf[0-9]*.js; do [ -f "$f" ] || continue; e=$(basename "$f" .js); [ -f "videos/$e.mp4" ] || todo="$todo $e"; done; fi
           echo "todo=$todo" >> "$GITHUB_OUTPUT"; echo "to render: [$todo]"
       - uses: actions/setup-python@v5
         if: steps.need.outputs.todo != ''

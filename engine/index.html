@@ -12,10 +12,10 @@ const s = document.createElement('script'); s.src = '../episodes/' + ep + '.js';
 s.onload = async () => {
   await Promise.all([document.fonts.load("80px 'Lilita One'"), document.fonts.load("700 80px 'Fredoka'"), document.fonts.load("600 80px 'Fredoka'"), document.fonts.load("80px 'Noto Color Emoji'", "😀")]);
   setupEpisode(window.EPISODE);
-  const c = document.getElementById('c'), ctx = c.getContext('2d');
+  const c = document.getElementById('c'); c.width = W; c.height = H; const ctx = c.getContext('2d');
   window.frameJPEG = (ts) => ts.map(t => { renderFrame(ctx, t); return c.toDataURL('image/jpeg', 0.92); });
   window.framePNG = (t) => { renderFrame(ctx, t); return c.toDataURL('image/png'); };
-  window.getMeta = () => ({ id: EP.id, title: EP.title, duration: EP.duration, music: EP.music, sfx: EP.sfx || [],
+  window.getMeta = () => ({ id: EP.id, width: W, height: H, title: EP.title, duration: EP.duration, music: EP.music, sfx: EP.sfx || [],
     lines: (EP.lines || []).map(l => ({ who: l.who, t: l.t, dur: l.dur, mood: l.mood, syl: l.syl })) });
   window.READY = true;
 };

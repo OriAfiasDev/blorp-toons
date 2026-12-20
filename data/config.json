@@ -13,7 +13,7 @@
     "youtubeAccountId": "6b1f03cb1f66a183c534111a",
     "profileId": "6b1f03bc98315b863d7b6eab",
     "playlists": {
-      "_doc": "One playlist per series plus 'all' and 'shows'. Created once by the run (ROUTINE.md, 'Playlists'); ids are filled in the commit that creates them. Every video belongs to its series playlist and to 'all'; long-form shows go to 'shows' and 'all'. Titles carry what parents and kids search for (data/STRATEGY.md section 4).",
+      "_doc": "One playlist per series plus 'all' and 'shows'. Created once by the run (ROUTINE.md, 'Playlists'); ids are filled in the commit that creates them. Every video belongs to its series playlist and to 'all'; long-form shows go to 'shows' and 'all'. Titles carry what parents and kids search for (data/STRATEGY.md section 4). Original 16:9 episodes (lfNN) go to 'episodes' and 'all'.",
       "all": {
         "title": "Blorp Toons: All Funny Cartoons for Kids",
         "description": "Every Blorp Toons cartoon in order. Pip the gamer, his big brother Bo and Mochi the cat get into silly everyday trouble. No words needed, so kids anywhere can watch.",
@@ -48,13 +48,18 @@
         "title": "Winter Break and Holiday Cartoons for Kids",
         "description": "Snow days, winter break and holiday fun with Pip, Bo and Mochi.",
         "id": "PLXCN3LH65W70"
+      },
+      "episodes": {
+        "title": "Blorp Toons Full Episodes: Funny Cartoons for Kids",
+        "description": "Brand-new Blorp Toons episodes, a few minutes long. Pip the gamer, his big brother Bo and Mochi the cat go on silly everyday adventures. No words needed, so kids anywhere can watch.",
+        "id": "PLDDmWdvfUing"
       }
     }
   },
   "cadence": {
     "postsPerDayWhenCapped": "one on about every other day, never above metricool.monthlyCap per calendar month",
     "postsPerDayUncapped": 2,
-    "maxPostsPerDay": 2,
+    "maxPostsPerDay": 4,
     "slots": {
       "weekday": [
         "23:00"
@@ -66,7 +71,7 @@
     },
     "runSchedule": "daily 12:40 Asia/Jerusalem, produces the next day",
     "longForm": {
-      "_doc": "One 16:9 'Blorp Toons Show' a week, built from Shorts with tools/compile.py (data/STRATEGY.md section 3).",
+      "_doc": "Weekly compilation 'Blorp Toons Show' (cNN, built from Shorts with tools/compile.py), Saturday 15:00. The daily original long-form episode is cadence.original.",
       "day": "Saturday",
       "time": "15:00",
       "minStories": 10,
@@ -76,6 +81,18 @@
       ],
       "maxPerWeek": 1,
       "storyReuseMax": 2
+    },
+    "original": {
+      "_doc": "Since 2026-12-20 (Ori's request): one brand-new 16:9 episode every day, written from scratch (episodes/lfNN.js, EPISODE.size 'landscape'), unrelated to the Shorts. Rendered on GitHub Actions like a Short (render ~4-8 min for 2-3 minutes), delivered 1280x720 under 17 MB. RUNBOOK 5d, STRATEGY 3a.",
+      "perDay": 1,
+      "time": "20:00",
+      "targetSeconds": [
+        120,
+        180
+      ],
+      "playlist": "episodes",
+      "prefix": "lf",
+      "produces": "the next day, in the same run as the two Shorts"
     }
   },
   "analytics": {

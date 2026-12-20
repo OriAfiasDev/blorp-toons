@@ -1455,5 +1455,63 @@
    "pip"
   ],
   "thumbnail": "thumbs/ep20.jpg"
+ },
+ {
+  "id": "lf01",
+  "kind": "long",
+  "title": "Pip and the Missing Controller | Funny Cartoon for Kids",
+  "format": "L1",
+  "topic": "home",
+  "cast": [
+   "pip",
+   "bo",
+   "mochi"
+  ],
+  "duration": 136,
+  "description": "Pip sits down to play his favorite game, but the controller is gone. He searches every couch cushion, asks his big brother Bo, even checks the fridge, then puts on a detective hat and follows a trail of tiny paw prints down the hallway. The trail leads to Mochi the cat, fast asleep right on top of the controller, and she does not want to move. Pip comes up with a kind and clever plan: a big cardboard box. A funny cartoon for kids with no words, so anyone can follow along.",
+  "chapters": [
+   "0:00 Blorp Toons!",
+   "0:08 The controller is gone",
+   "0:24 The big search",
+   "0:44 A clue in the kitchen",
+   "0:58 Detective Pip",
+   "1:18 Found it!",
+   "1:38 The box plan",
+   "1:56 Game on",
+   "2:10 The End"
+  ],
+  "focus": "pip+mochi",
+  "subNiche": "original-mystery",
+  "hookType": "title-card",
+  "titlePattern": "Pip and the <thing>",
+  "value": "a kind, creative fix instead of fighting with the cat",
+  "tags": [
+   "cartoons for kids",
+   "funny cartoons",
+   "kids cartoon",
+   "full episode",
+   "cartoon episode",
+   "funny cartoons for kids",
+   "animated cartoon",
+   "family friendly",
+   "pip cartoon",
+   "blorp toons",
+   "mochi the cat",
+   "funny cat cartoon",
+   "big brother",
+   "video games",
+   "missing controller",
+   "detective",
+   "paw prints",
+   "cardboard box",
+   "cat loves boxes",
+   "cartoons with no words",
+   "kids tv",
+   "funny animation"
+  ],
+  "snapshots": [],
+  "publisher": "zernio",
+  "status": "draft",
+  "thumbnailFrame": 106.8
  }
 ]

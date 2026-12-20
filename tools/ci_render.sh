@@ -5,14 +5,15 @@ set -e
 cd "$(dirname "$0")/.."
 mkdir -p out qa thumbs
 eps="$*"
-# epNN = Shorts; hbNN = host bumpers (Pip intros/outros for the long-form show, see tools/compile.py)
-if [ -z "$eps" ]; then for f in episodes/ep[0-9]*.js episodes/hb[0-9]*.js; do [ -f "$f" ] || continue; e=$(basename "$f" .js); [ -f "videos/$e.mp4" ] || eps="$eps $e"; done; fi
+# epNN = Shorts; lfNN = original 16:9 long-form episodes; hbNN = host bumpers (Pip intros/outros for the long-form show, see tools/compile.py)
+if [ -z "$eps" ]; then for f in episodes/ep[0-9]*.js episodes/hb[0-9]*.js episodes/lf[0-9]*.js; do [ -f "$f" ] || continue; e=$(basename "$f" .js); [ -f "videos/$e.mp4" ] || eps="$eps $e"; done; fi
 for ep in $eps; do
   echo "== $ep"
   python3 render.py "$ep" --stills 0
   rm -f out/${ep}_still_*.png
   dur=$(python3 -c "import json;print(json.load(open('out/$ep.json'))['duration'])")
-  times=$(python3 -c "d=$dur;print(','.join(str(round(d*(i+.5)/8,2)) for i in range(8)))")
+  n=8; [[ $ep == lf* ]] && n=24   # long originals get a 24-frame sheet
+  times=$(python3 -c "d=$dur;n=$n;print(','.join(str(round(d*(i+.5)/n,2)) for i in range(n)))")
   thumb=$(grep -oP 'thumbT:\s*\K[0-9.]+' "episodes/$ep.js" || python3 -c "print(round($dur*0.6,2))")
   python3 render.py "$ep" --stills "$times"
   python3 tools/sheet.py stills "$ep"

@@ -63,15 +63,17 @@ PLAYLISTS = CFG['zernio'].get('playlists', {})
 
 
 def is_long(e):
-    return e.get('kind') == 'long' or e['id'].startswith('c')
+    return e.get('kind') == 'long' or e['id'].startswith('c') or e['id'].startswith('lf')
 
 
 def series_key(e):
     """The one series playlist a video belongs to (besides 'all'). Explicit e['playlist'] wins."""
     if e.get('playlist'):
         return e['playlist']
+    if e['id'].startswith('lf'):
+        return 'episodes'   # original 16:9 episodes
     if is_long(e):
-        return 'shows'
+        return 'shows'      # weekly compilation
     sub, focus, topic = (e.get('subNiche') or ''), (e.get('focus') or ''), (e.get('topic') or '')
     if sub.startswith('seasonal') or 'holiday' in sub or 'winter' in sub or 'snow' in sub:
         return 'holidays'

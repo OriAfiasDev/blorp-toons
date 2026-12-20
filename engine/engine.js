@@ -1,5 +1,6 @@
 // ===== Mini cartoon engine: deterministic canvas drawing, time-driven =====
-const W = 1080, H = 1920, FPS = 30;
+// W, H: 1080x1920 for Shorts; a landscape episode (EPISODE.size === 'landscape', files lfNN.js) switches to 1920x1080 in setupEpisode.
+var W = 1080, H = 1920; const FPS = 30;
 const INK = '#1b1530';
 const LW = 10;
 let T = 0; // current time, set per frame
@@ -536,5 +537,5 @@ function drawBubbles(ctx) {
 
 // ---------- runtime ----------
 let EP = null;
-function setupEpisode(ep) { EP = ep; LINES = ep.lines || []; }
+function setupEpisode(ep) { EP = ep; LINES = ep.lines || []; if (ep.size === 'landscape') { W = 1920; H = 1080; } else { W = 1080; H = 1920; } }
 function renderFrame(ctx, t) { T = t; ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, W, H); EP.draw(ctx, t); }

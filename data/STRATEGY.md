@@ -31,7 +31,15 @@ show us on. Today we stand on exactly one surface, the Shorts feed, with a libra
 
 ## 3. The plan, by surface
 
-### 3a. Long-form "Blorp Toons Show" (new; the biggest change)
+### 3a0. Daily original long-form episodes (since 2026-12-20, Ori's decision)
+On Dec 20 the first show (c01) got 31 views in its first day, more than any Short in a week, and Ori asked for a
+brand-new long episode every day, made from scratch and unrelated to the Shorts, with the weekly compilation kept.
+So each daily run now makes one 16:9 original of 2–3 minutes (`episodes/lfNN.js`, RUNBOOK 5d), published at 20:00
+Israel time (13:00 US Eastern) into the "Full Episodes" playlist. This also answers the reused-content risk of
+compilations: most long-form uploads are now new material. Measure: views at 72 h and subscribers per week for
+originals vs Shorts vs compilations; if originals win, lengthen them toward 4–6 minutes.
+
+### 3a. Long-form "Blorp Toons Show" (weekly compilation)
 **Why.** A horizontal video is never a Short, so it competes in suggested videos, the home feed, the TV app and
 YouTube Kids, where families leave cartoons playing. AIR's 2026 notes on kids' channels: kids' viewing is moving
 to the TV, parents can set the Shorts limit to zero (which pushes viewing to longer episodes and playlists), small
@@ -101,7 +109,8 @@ then PLAYBOOK section 6: a video that flops at 7 days gets one title change, log
 ## 6. Cadence and times
 - Shorts: two a day as now (weekday 23:00 and 16:00, weekend 17:00 and 16:00 Israel time = US after school / weekend
   late morning).
-- Long-form: Saturday 15:00 Israel time (8:00 US Eastern), one a week, `cadence.longForm` in `data/config.json`.
+- Long-form originals: one a day at 20:00 Israel time, `cadence.original` (section 3a0).
+- Long-form compilation: Saturday 15:00 Israel time (8:00 US Eastern), one a week, `cadence.longForm` in `data/config.json`.
   That puts long-form at about 1 in 15 uploads, far below AIR's range; raise to two a week once shows beat the
   Shorts on watch time (H12).
 

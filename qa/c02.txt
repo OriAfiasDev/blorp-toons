@@ -1,0 +1,25 @@
+{
+ "id": "c02",
+ "duration": 140.72,
+ "mb": 15.3,
+ "video": "1280,720,789049",
+ "stories": [
+  "ep16",
+  "ep01",
+  "ep13",
+  "ep12",
+  "ep18",
+  "ep06",
+  "ep03"
+ ],
+ "chapters": [
+  "0:00 Hello from Pip!",
+  "0:06 When the game is SAVING and the cat walks by",
+  "0:23 When the WiFi dies at the FINAL BOSS",
+  "0:46 5 minutes of GAMING vs 5 minutes of WAITING",
+  "1:04 Me vs my BIG brother at video games",
+  "1:21 When you hear MOM'S CAR outside",
+  "1:38 When your phone hits 1%",
+  "1:54 Sneaking to play games at 2AM"
+ ]
+}

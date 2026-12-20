@@ -62,7 +62,8 @@
    "all"
   ],
   "shows": [
-   "c01"
+   "c01",
+   "c02"
   ]
  },
  {
@@ -196,7 +197,8 @@
   "publishedAt": "2026-12-12T15:07:24+00:00",
   "liveTitle": "Sneaking to play games at 2AM 🎮🌙",
   "shows": [
-   "c01"
+   "c01",
+   "c02"
   ]
  },
  {
@@ -392,7 +394,8 @@
   "publishedAt": "2026-12-13T21:50:24+00:00",
   "liveTitle": "When your phone hits 1% 😱🔋",
   "shows": [
-   "c01"
+   "c01",
+   "c02"
   ]
  },
  {
@@ -838,7 +841,10 @@
   "youtubeId": "X60B_nt2TEE",
   "youtubeUrl": "https://www.youtube.com/watch?v=X60B_nt2TEE",
   "publishedAt": "2026-12-17T21:00:28+00:00",
-  "liveTitle": "Me vs my BIG brother at video games 🎮😤"
+  "liveTitle": "Me vs my BIG brother at video games 🎮😤",
+  "shows": [
+   "c02"
+  ]
  },
  {
   "id": "ep13",
@@ -910,7 +916,10 @@
   "youtubeId": "1Z3wY8pMavA",
   "youtubeUrl": "https://www.youtube.com/watch?v=1Z3wY8pMavA",
   "publishedAt": "2026-12-18T14:00:20+00:00",
-  "liveTitle": "5 minutes of GAMING vs 5 minutes of WAITING ⏰😩"
+  "liveTitle": "5 minutes of GAMING vs 5 minutes of WAITING ⏰😩",
+  "shows": [
+   "c02"
+  ]
  },
  {
   "id": "ep14",
@@ -1195,7 +1204,10 @@
   "youtubeId": "VrxHyF2H7s4",
   "youtubeUrl": "https://www.youtube.com/watch?v=VrxHyF2H7s4",
   "publishedAt": "2026-12-19T21:00:27+00:00",
-  "liveTitle": "When the game is SAVING and the cat walks by 😱🎮"
+  "liveTitle": "When the game is SAVING and the cat walks by 😱🎮",
+  "shows": [
+   "c02"
+  ]
  },
  {
   "id": "ep17",
@@ -1326,7 +1338,10 @@
   "inPlaylists": [
    "siblings"
   ],
-  "thumbnail": "thumbs/ep18.jpg"
+  "thumbnail": "thumbs/ep18.jpg",
+  "shows": [
+   "c02"
+  ]
  },
  {
   "id": "ep19",
@@ -1521,5 +1536,57 @@
    "episodes"
   ],
   "thumbnail": "thumbs/lf01.jpg"
+ },
+ {
+  "id": "c02",
+  "kind": "long",
+  "title": "Gamer Fails: Pip's Funniest Video Game Moments | Funny Cartoons for Kids",
+  "format": "S1",
+  "description": "Pip hosts a Blorp Toons Show all about video games: the save screen and the cat, the WiFi dying at the final boss, five minutes of gaming that fly by, a match against big brother Bo and a living room that gets cleaned at ten times speed. Pip, Bo and Mochi need no words, so kids anywhere can follow along.",
+  "chapters": [
+   "0:00 Hello from Pip!",
+   "0:06 When the game is SAVING and the cat walks by",
+   "0:23 When the WiFi dies at the FINAL BOSS",
+   "0:46 5 minutes of GAMING vs 5 minutes of WAITING",
+   "1:04 Me vs my BIG brother at video games",
+   "1:21 When you hear MOM'S CAR outside",
+   "1:38 When your phone hits 1%",
+   "1:54 Sneaking to play games at 2AM"
+  ],
+  "stories": [
+   "ep16",
+   "ep01",
+   "ep13",
+   "ep12",
+   "ep18",
+   "ep06",
+   "ep03"
+  ],
+  "duration": 140.72,
+  "theme": "gaming",
+  "intro": "hb02",
+  "playlist": "shows",
+  "tags": [
+   "cartoons for kids",
+   "funny cartoons",
+   "kids cartoon",
+   "cartoon compilation",
+   "kids cartoon compilation",
+   "funny cartoons for kids",
+   "gaming cartoon",
+   "video game cartoon",
+   "gamer fails",
+   "family friendly",
+   "pip cartoon",
+   "blorp toons",
+   "mochi the cat",
+   "brother cartoon",
+   "cartoons with no words",
+   "kids tv",
+   "saturday morning cartoons"
+  ],
+  "snapshots": [],
+  "publisher": "zernio",
+  "status": "rendered"
  }
 ]

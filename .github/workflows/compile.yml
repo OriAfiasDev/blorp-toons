@@ -25,7 +25,11 @@ jobs:
         id: need
         run: |
           todo="${{ github.event.inputs.ids }}"
-          if [ -z "$todo" ]; then for f in compilations/c[0-9]*.json; do [ -f "$f" ] || continue; c=$(basename "$f" .json); [ -f "videos/$c.mp4" ] || todo="$todo $c"; done; fi
+          if [ -z "$todo" ]; then for f in compilations/c[0-9]*.json; do [ -f "$f" ] || continue; c=$(basename "$f" .json); [ -f "videos/$c.mp4" ] && continue
+            # wait (do not fail) while the intro/outro or a story is still being rendered by the render workflow
+            missing=$(python3 -c "import json,os;s=json.load(open('$f'));ids=[s.get('intro'),s.get('outro')]+s['episodes'];print(' '.join(i for i in ids if i and not os.path.exists(f'videos/{i}.mp4')))")
+            if [ -n "$missing" ]; then echo "$c waits for: $missing (the daily run builds it later)"; continue; fi
+            todo="$todo $c"; done; fi
           echo "todo=$todo" >> "$GITHUB_OUTPUT"; echo "to build: [$todo]"
       - name: Install
         if: steps.need.outputs.todo != ''

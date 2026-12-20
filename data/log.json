@@ -1587,6 +1587,13 @@
   ],
   "snapshots": [],
   "publisher": "zernio",
-  "status": "rendered"
+  "status": "scheduled",
+  "scheduledFor": "2026-12-26T15:00",
+  "zernioPostId": "6b2861c847c64aa5331bb60f",
+  "mediaUrl": "https://cdn.jsdelivr.net/gh/OriAfiasDev/blorp-toons@990d5903a0997d2476e2f695db3e3136b1391676/videos/c02.mp4",
+  "inPlaylists": [
+   "shows"
+  ],
+  "thumbnail": "thumbs/c02.jpg"
  }
 ]

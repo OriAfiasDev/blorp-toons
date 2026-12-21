@@ -1,5 +1,12 @@
 # Learnings (newest first)
 
+## 2026-12-21: Daily run (runner thread)
+- The compilation c01 keeps climbing (41 views in ~2 days) while new Shorts stall at 0–3 views. Long-form is where the channel's views come from right now; the daily original (from Dec 21) is the test of whether new long material does even better than compilations.
+- Behind a table (top at y 1310), seated characters need y ≈ 1390–1400 so the face clears the table; at 1470 only the top of the head shows.
+- Mom's shadow is wide (≈340 px at s 0.85): keep everyone she stands next to 200+ px away from her center.
+- Landscape originals: a hat on Pip sits at local y −330, on Bo at about −450 (his head is taller); a scarf on Pip covers his face, so skip it.
+- An original of 2:16 renders on Actions in about 5 minutes and lands at 16.7–17.2 MB at 1280×720.
+
 ## 2026-12-20: Daily run (runner thread)
 - **First long-form signal:** the weekly show c01 (220 s, 16:9, 10 Shorts + host intro) got 31 views in its first ~22 h, more than any Short has in a week (ep01 20 after 10 days). One data point, but it fits the made-for-kids pattern (long videos surface in YouTube Kids and suggested). Next: compare c01 at 72 h with the Shorts median; if it holds, add a mid-week show.
 - ep13 and ep14 sit at 0 views after ~40 h while every earlier Short had 1+ by then. Not explained yet (both F1, Friday slots). Recheck before reading anything into it.

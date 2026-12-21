@@ -1,2 +1,2 @@
-peak 0.903 | mean rms 0.1518 | silences >=3s: none
+peak 0.903 | mean rms 0.1517 | silences >=3s: none
 out/ep22_audio.png

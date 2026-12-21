@@ -147,7 +147,7 @@
       ctx.beginPath(); ctx.moveTo(1500, GY - 380); ctx.lineTo(1500, GY - 560); inkLine(ctx, 10, '#8a5a3b'); ctx.beginPath(); ctx.moveTo(1500, GY - 560); ctx.lineTo(1610, GY - 520); ctx.lineTo(1500, GY - 480); ctx.closePath(); inkFill(ctx, '#ff3d5a', 7);
     }
     const boY = hit && t < 52.2 ? GY - Math.sin(prog(t, 50.4, 51.4) * Math.PI) * 200 : GY;
-    drawChar(ctx, 'bo', { x: 1400, y: boY, s: .95, expr: !hit ? 'happy' : (t < 52.2 ? 'shock' : (t >= 57.6 ? 'happy' : 'angry')), look: hit ? [-1, 0] : [1, -.2],
+    drawChar(ctx, 'bo', { x: hit ? lerp(1400, 1720, Math.min(1, prog(t, 50.4, 51.0))) : 1400, y: boY, s: .95, expr: !hit ? 'happy' : (t < 52.2 ? 'shock' : (t >= 57.6 ? 'happy' : 'angry')), look: hit ? [-1, 0] : [1, -.2],
       hl: t >= 57.8 ? [-230, -260] : [-150, -150], hr: !hit ? [160, -380] : [150, -150], tilt: hit && t < 52.2 ? -.4 : 0, held: (c) => beanie(c, '#2bd47d', -120, 125) });
     if (hit) {
       // the ball sits where the fort was, blocks scattered
@@ -158,9 +158,9 @@
     // Pip runs in, says sorry, they shake hands
     if (t >= 53.4) {
       const px = keys(t, [[53.4, -200], [54.6, 760, E.out]]), shake = t >= 58.2;
-      drawChar(ctx, 'pip', { x: shake ? 900 : px, y: GY, s: .9, expr: t >= 57.6 ? 'joy' : 'sad', look: [1, -.2], step: t < 54.6 ? t * 3 : 0,
+      drawChar(ctx, 'pip', { x: shake ? 960 : px, y: GY, s: .9, expr: t >= 57.6 ? 'joy' : 'sad', look: [1, -.2], step: t < 54.6 ? t * 3 : 0,
         hl: [-150, -120], hr: shake ? [240, -200] : [120, -200], held: pipWinter(t) });
-      if (t >= 57.8) { emo(ctx, '🤝', 1150, GY - 260, 90 * pop(t, 57.8, .3)); }
+      if (t >= 57.8) { emo(ctx, '🤝', 1340, GY - 300, 90 * pop(t, 57.8, .3)); }
     }
     pill(ctx, 'OOPS... 😬', t, 51.0, 54.0, 380);
     drawBubbles(ctx);

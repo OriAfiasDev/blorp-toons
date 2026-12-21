@@ -51,7 +51,7 @@
     const mom = t >= 4.9, ate = t >= 5.8;
     if (mom) drawChar(ctx, 'mom', { x: 930, y: keys(t, [[4.9, 2300], [5.2, 1480, E.out]]), s: .85, look: [-1, .3] });
     const push = t >= 3.0 && t < 4.9;
-    drawChar(ctx, 'pip', { x: 460, y: 1470, s: 1.05, noFeet: true, expr: ate ? (t >= 6.4 ? 'joy' : 'nervous') : (push ? 'meh' : 'happy'), look: mom && !ate ? [1, 0] : [0, .7], mouth: talk('pip'), sweat: mom && t < 6.4 ? 1 : 0,
+    drawChar(ctx, 'pip', { x: 460, y: 1390, s: 1.05, noFeet: true, expr: ate ? (t >= 6.4 ? 'joy' : 'nervous') : (push ? 'meh' : 'happy'), look: mom && !ate ? [1, 0] : [0, .7], mouth: talk('pip'), sweat: mom && t < 6.4 ? 1 : 0,
       hl: [-150, -120], hr: ate && t < 6.4 ? [60, -250] : [170, -110 + (push ? Math.sin(t * 9) * 20 : 0)] });
     table(ctx);
     plate(ctx, 500);
@@ -67,7 +67,7 @@
     room(ctx);
     const e1 = t >= 8.3, refill = t >= 9.4, e2 = t >= 10.1;
     const n = !e1 ? 1 : (refill && !e2 ? 1.2 : 0);
-    drawChar(ctx, 'bo', { x: 520, y: 1470, s: .95, noFeet: true, expr: (t >= 8.0 && t < 8.3) || (t >= 9.9 && t < 10.1) ? 'focus' : (e2 ? 'laugh' : (e1 ? 'smug' : 'happy')), look: [0, .6], mouth: talk('bo'),
+    drawChar(ctx, 'bo', { x: 520, y: 1440, s: .95, noFeet: true, expr: (t >= 8.0 && t < 8.3) || (t >= 9.9 && t < 10.1) ? 'focus' : (e2 ? 'laugh' : (e1 ? 'smug' : 'happy')), look: [0, .6], mouth: talk('bo'),
       squash: e2 ? -.06 : 0, hl: t >= 9.0 && t < 9.4 ? [-120, -360] : [-150, -150], hr: t >= 9.0 && t < 9.4 ? [130, -360] : [150, -150],
       held: t >= 9.0 && t < 9.4 ? (c) => { ell(c, 0, -400, 110, 26); inkFill(c, '#fff', 7); } : null });
     if (e1) { ell(ctx, 520, 1080, 70, 16); ctx.fillStyle = '#e8432f'; ctx.fill(); } // sauce mustache
@@ -83,8 +83,8 @@
     room(ctx);
     const left = t >= 15.4;
     const pipX = left ? lerp(820, 1300, prog(t, 15.4, 16.0)) : 820;
-    drawChar(ctx, 'pip', { x: pipX, y: left ? 1480 : 1470, s: .85, noFeet: !left, expr: left ? 'happy' : 'sleepy', look: [-1, 0], mouth: talk('pip'), hl: [-140, -120], hr: left ? [170, -300] : [140, -120], step: left ? t * 3 : 0 });
-    drawChar(ctx, KID1, { x: 360, y: 1470, s: 1.05, noFeet: true, expr: t >= 16.2 ? 'sad' : 'laugh', look: [1, -.1], mouth: talk('kid1'),
+    drawChar(ctx, 'pip', { x: pipX, y: left ? 1480 : 1410, s: .85, noFeet: !left, expr: left ? 'happy' : 'sleepy', look: [-1, 0], mouth: talk('pip'), hl: [-140, -120], hr: left ? [170, -300] : [140, -120], step: left ? t * 3 : 0 });
+    drawChar(ctx, KID1, { x: 360, y: 1390, s: 1.05, noFeet: true, expr: t >= 16.2 ? 'sad' : 'laugh', look: [1, -.1], mouth: talk('kid1'),
       hl: [-180 + Math.sin(t * 8) * 40, -260 + Math.cos(t * 7) * 40], hr: [180 + Math.cos(t * 9) * 40, -250 + Math.sin(t * 6) * 50] });
     table(ctx);
     plate(ctx, 360, t >= 16.0 ? '🧊' : '🍝', 1); plate(ctx, 820);
@@ -98,7 +98,7 @@
   function cat(ctx, t) {
     room(ctx);
     const turned = t >= 18.4 && t < 19.5, taken = t >= 18.8;
-    drawChar(ctx, 'pip', { x: 760, y: 1470, s: .95, noFeet: true, expr: t >= 19.5 ? 'shock' : (turned ? 'happy' : 'happy'), look: turned ? [1, -.3] : [-1, .6], mouth: talk('pip'), hl: [-150, -120], hr: turned ? [180, -300] : [150, -120] });
+    drawChar(ctx, 'pip', { x: 760, y: 1400, s: .95, noFeet: true, expr: t >= 19.5 ? 'shock' : (turned ? 'happy' : 'happy'), look: turned ? [1, -.3] : [-1, .6], mouth: talk('pip'), hl: [-150, -120], hr: turned ? [180, -300] : [150, -120] });
     // Mochi on a booster pile of cushions with a napkin bib
     rr(ctx, 200, 1150, 260, 160, 30); inkFill(ctx, '#9b5de5', 8);
     drawChar(ctx, 'mochi', { x: 330, y: 1180, s: .85, expr: t >= 20.0 ? 'smug' : (t >= 18.6 && t < 19.4 ? 'evil' : 'happy'), look: taken ? [0, 0] : [1, .3], noShadow: true });

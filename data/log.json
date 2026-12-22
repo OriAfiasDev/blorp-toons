@@ -1418,7 +1418,9 @@
   ],
   "thumbnail": "thumbs/ep19.jpg",
   "youtubeId": "n1mfYMUX6Jk",
-  "youtubeUrl": "https://www.youtube.com/watch?v=n1mfYMUX6Jk"
+  "youtubeUrl": "https://www.youtube.com/watch?v=n1mfYMUX6Jk",
+  "publishedAt": "2026-12-21T21:00:16+00:00",
+  "liveTitle": "Types of kids decorating the TREE 🎄"
  },
  {
   "id": "ep20",
@@ -1474,7 +1476,7 @@
   "remakeOf": null,
   "series": null,
   "publisher": "zernio",
-  "status": "scheduled",
+  "status": "published",
   "scheduledFor": "2026-12-22T12:00",
   "zernioPostId": "6b2a066a47ccd2764f7a2225",
   "mediaUrl": "https://media.zernio.com/media/1797916046646_067394ee0cb088ba_ep20.mp4",
@@ -1483,7 +1485,9 @@
   ],
   "thumbnail": "thumbs/ep20.jpg",
   "failedPostId": "6b27b2be85e28dc4d8b37b1c",
-  "note": "Dec 21 16:00 post failed (jsDelivr 429), YouTube kept an empty placeholder; old post set to draft; reposted Dec 22 12:00 with Zernio-hosted media."
+  "note": "Dec 21 16:00 post failed (jsDelivr 429), YouTube kept an empty placeholder; old post set to draft; reposted Dec 22 12:00 with Zernio-hosted media.",
+  "youtubeId": "CRs4hZ0w0a8",
+  "youtubeUrl": "https://www.youtube.com/watch?v=CRs4hZ0w0a8"
  },
  {
   "id": "lf01",
@@ -1552,7 +1556,9 @@
   "thumbnail": "thumbs/lf01.jpg",
   "youtubeId": "q3zf5FRX2cc",
   "youtubeUrl": "https://www.youtube.com/watch?v=q3zf5FRX2cc",
-  "note": "Dec 21 20:00 post failed (jsDelivr 429); retried with Zernio-hosted media and published Dec 22 07:10 Israel. An empty placeholder from the failed try may remain on YouTube."
+  "note": "Dec 21 20:00 post failed (jsDelivr 429); retried with Zernio-hosted media and published Dec 22 07:10 Israel. An empty placeholder from the failed try may remain on YouTube.",
+  "publishedAt": "2026-12-22T05:10:29+00:00",
+  "liveTitle": "Pip and the Missing Controller | Funny Cartoon for Kids"
  },
  {
   "id": "c02",

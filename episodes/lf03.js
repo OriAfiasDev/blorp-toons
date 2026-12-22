@@ -103,13 +103,13 @@
     let vx = 960, vy = GY + 60;
     if (t >= 10.8 && t < 12.4) { const k = prog(t, 10.8, 12.4); vx = lerp(600, 960, k); vy = lerp(GY - 300, GY + 60, k) - Math.sin(k * Math.PI) * 120; }
     if (t >= 15.0) vx = Math.min(1560, lerp(960, 1560, prog(t, 15.0, 19.2)));
-    if (t >= 19.6) vx = lerp(1560, 1250, Math.min(1, prog(t, 19.6, 20.4)));
+    if (t >= 19.6) vx = lerp(1560, 1100, Math.min(1, prog(t, 19.6, 20.4)));
     const eatenX = t >= 15.0 ? vx : 0;
     crumbs(ctx, trail, eatenX);
     // Bo on the couch, munching chips, a few crumbs fall at 19.4
-    drawChar(ctx, 'bo', { x: 1240, y: 820, s: .85, expr: t >= 20.4 ? 'laugh' : 'happy', look: t >= 19.4 ? [0, 1] : [-1, .2], hl: [-150, -150], hr: [140, -230], noShadow: true, held: (c, a, b) => emo(c, '🍟', b[0] + 10, b[1] - 20, 50) });
+    drawChar(ctx, 'bo', { x: 1020, y: 820, s: .85, expr: t >= 20.4 ? 'laugh' : 'happy', look: t >= 19.4 ? [0, 1] : [-1, .2], hl: [-150, -150], hr: [140, -230], noShadow: true, held: (c, a, b) => emo(c, '🍟', b[0] + 10, b[1] - 20, 50) });
     couch(ctx, 820, true);
-    if (t >= 19.4 && t < 20.6) for (let i = 0; i < 3; i++) { ell(ctx, 1220 + i * 40, lerp(700, 960, prog(t, 19.4, 19.8)), 9, 7); inkFill(ctx, '#ffd23f', 4); }
+    if (t >= 19.4 && t < 20.6) for (let i = 0; i < 3; i++) { ell(ctx, 1040 + i * 40, lerp(700, 960, prog(t, 19.4, 19.8)), 9, 7); inkFill(ctx, '#ffd23f', 4); }
     if (opened && t < 10.8) for (let i = 0; i < 5; i++) emo(ctx, '✨', 500 + hash(i) * 200, 600 + Math.sin(t * 6 + i) * 30, 44);
     if (out) vac(ctx, vx, vy, .9, t, { dir: 1, on, mood: t >= 19.6 && t < 20.6 ? 'greedy' : 'happy' });
     if (on && t < 14.6) emo(ctx, '✨', vx, vy - 120, 70 * pop(t, 13.6, .3));
@@ -141,7 +141,7 @@
     if (t >= 27.4 && t < 27.9) for (let i = 0; i < 6; i++) emo(ctx, '💨', vx - 80 + i * 30, GY - 40 - i * 10, 40);
     const expr = !grabbed ? 'focus' : (fell ? 'shock' : 'scream');
     drawChar(ctx, 'pip', { x: px, y: fell ? GY + 20 : GY, s: .9, expr, look: grabbed ? [1, .2] : [0, .3], tilt: fell ? -1.3 : (grabbed ? .12 : 0), noShadow: fell,
-      step: grabbed && !fell ? t * 3.4 : 0, hl: grabbed ? [-120, -300] : [-40, -200], hr: grabbed ? [220, -330] : [40, -200],
+      step: grabbed && !fell ? t * 3.4 : 0, hl: grabbed ? [-120, -300] : [-50, -90], hr: grabbed ? [220, -330] : [50, -90],
       held: !grabbed ? (c, a, b) => controller(c, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2, .8, 0) : null });
     if (fell) for (let i = 0; i < 3; i++) emo(ctx, '⭐', px + Math.cos(t * 6 + i * 2.1) * 120, 650 + Math.sin(t * 6 + i * 2.1) * 30, 44);
     if (grabbed) speedLines(ctx, 760, 1020, 1, t);
@@ -193,7 +193,7 @@
     if (t >= 64.2 && t < 64.8) mark(ctx, '!', 960, 680, 100, 64.2, '#ffe14d', .2);
     // Pip and Bo stand in the way, then both dive for it and bump heads
     const dive = t >= 73.6 && t < 74.8, bumped = t >= 74.8 && t < 78.4;
-    const pX = dive ? lerp(700, 900, prog(t, 73.6, 74.8)) : (bumped ? 860 : 700), bX = dive ? lerp(1250, 1050, prog(t, 73.6, 74.8)) : (bumped ? 1090 : 1250);
+    const pX = dive ? lerp(700, 830, prog(t, 73.6, 74.8)) : (bumped ? 810 : 700), bX = dive ? lerp(1250, 1120, prog(t, 73.6, 74.8)) : (bumped ? 1140 : 1250);
     drawChar(ctx, 'pip', { x: pX, y: GY - 10, s: .85, expr: bumped ? 'cry' : (t >= 68.0 ? 'shock' : 'happy'), look: [Math.sign(vx - pX) || 1, .3], tilt: dive ? .3 : 0, hl: [-150, -200], hr: [160, -220] });
     drawChar(ctx, 'bo', { x: bX, y: GY - 10, s: .9, expr: bumped ? 'cry' : (t >= 68.6 ? 'shock' : 'happy'), look: [Math.sign(vx - bX) || -1, .3], tilt: dive ? -.3 : 0, hl: [-160, -220], hr: [150, -200] });
     if (bumped) for (let i = 0; i < 4; i++) emo(ctx, '⭐', 975 + Math.cos(t * 6 + i * 1.6) * 160, 470 + Math.sin(t * 6 + i * 1.6) * 30, 44);
@@ -213,7 +213,7 @@
     box(ctx, 1560, GY + 40, 1.05, 1, false);
     const boX = keys(t, [[84, 1800], [96.6, 1800], [97.6, 1820]]);
     drawChar(ctx, 'bo', { x: boX, y: GY, s: .9, expr: t >= 96 ? 'focus' : 'happy', look: [-1, .3], hl: [-160, -260], hr: [150, -150], squash: t >= 97 ? .08 : 0 });
-    const px = t < 88.6 ? 900 : (t < 96 ? Math.max(200, dropX) : lerp(1400, 1320, prog(t, 96, 97)));
+    const px = t < 88.6 ? 900 : (t < 96 ? Math.max(200, Math.min(1250, dropX)) : 1220);
     drawChar(ctx, 'pip', { x: px, y: GY, s: .9, expr: t >= 86 && t < 88.6 ? 'joy' : (t >= 96 ? 'smug' : 'focus'), look: t < 88.6 ? [0, -.3] : [-1, .6], step: t >= 88.6 && t < 96 ? t * 2.6 : 0, squash: t >= 97 ? .08 : 0,
       hl: t >= 86 && t < 88.6 ? [-150, -350] : [-150, -150], hr: t >= 88.6 && t < 96 ? [-60, -120] : [150, -150],
       held: t >= 88.6 && t < 96 ? (c, a) => emo(c, '🍪', a[0] - 20, a[1] - 10, 60) : null });
@@ -240,7 +240,7 @@
     ctx.save(); ctx.translate(1560, GY + 40); ctx.rotate(wig); ctx.translate(-1560, -GY - 40); box(ctx, 1560, GY + 40, 1.05, open, false); ctx.restore();
     if (t >= 110.6) vac(ctx, lerp(1560, 1250, Math.min(1, prog(t, 110.8, 111.6))), GY + 60, .9, t, { dir: -1, mood: t >= 113.8 ? 'love' : (t >= 112 ? 'sad' : 'happy'), controller: false, on: true });
     drawChar(ctx, 'bo', { x: 1820, y: GY, s: .9, expr: t >= 107.6 ? 'laugh' : 'focus', look: [-1, .3], hl: closed && t < 108.4 ? [-260, -200] : [-160, -260], hr: t >= 108.4 && t < 109.2 ? [-200, -420] : [150, -150] });
-    const px = t < 108.4 ? 1320 : (t < 110 ? 1360 : 1060);
+    const px = t < 108.4 ? 1220 : (t < 110 ? 1300 : 1060);
     const holding = t >= 110.6;
     drawChar(ctx, 'pip', { x: px, y: GY, s: .9, expr: t >= 113.6 ? 'happy' : (t >= 112 ? 'sad' : (t >= 107.6 ? 'joy' : 'focus')), look: t >= 111.6 ? [1, .8] : [1, .1],
       hl: t >= 113.6 ? [120, -40] : [-150, -150], hr: t >= 108.4 && t < 109.2 ? [220, -420] : (holding && t < 113.6 ? [150, -260] : [150, -150]),
@@ -264,7 +264,7 @@
     if (t >= 121) for (let i = 0; i < 2; i++) { const k = ((t - 121) * .5 + i / 2) % 1; emo(ctx, '💤', vx + 60 + k * 80, vy - 240 - k * 140, 44, 0, 1 - k); }
     const sit = t >= 119.6;
     drawChar(ctx, 'pip', { x: sit ? 640 : 1200, y: sit ? 830 : GY, s: .85, expr: t >= 127.6 ? 'laugh' : 'joy', look: sit ? [1, .4] : [-1, .6], noShadow: sit,
-      hl: sit ? [-60, -180] : [-200, -60], hr: sit ? [60, -180] : [150, -150], held: sit ? (c, a, b) => controller(c, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2, .75, 0) : null });
+      hl: sit ? [-60, -80] : [-200, -60], hr: sit ? [60, -80] : [150, -150], held: sit ? (c, a, b) => controller(c, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2, .75, 0) : null });
     if (t >= 118.6) drawChar(ctx, 'bo', { x: 1000, y: 820, s: .85, expr: t >= 127.6 ? 'laugh' : 'happy', look: [1, .4], noShadow: true, hl: [-60, -180], hr: [60, -180], held: (c, a, b) => controller(c, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2, .75, 0) });
     couch(ctx, 820, true);
     if (named && t < 118.4) emo(ctx, '✨', vx, vy - 140, 70 * pop(t, 117.4, .3));

@@ -20,7 +20,7 @@
     L('pip', 17.6, .5, 'happy'),
     L('mochi', 18.6, .5, 'meow'),
     L('pip', 19.2, .5, 'shock'),
-    L('mochi', 20.0, .7, 'purr', B('🎅😼', 840, 760, 740, 900)),
+    L('mochi', 20.0, .7, 'purr', B('🎅😼', 640, 640, 600, 800)),
   ];
   const sfx = [
     { t: 0.05, name: 'whoosh' }, { t: 0.35, name: 'pop' }, { t: 1.0, name: 'sparkle' },
@@ -91,41 +91,41 @@
     room(ctx, t);
     // box trap propped on a stick with a string and a cookie as bait, in front of the fireplace
     const fell = t >= 14.9;
-    const kid = keys(t, [[12.0, 330], [13.6, 330], [14.6, 640, E.inOut]]);
+    const kid = keys(t, [[12.0, 330], [13.6, 330], [14.6, 560, E.inOut]]);
     if (!fell) {
-      emo(ctx, '🍪', 640, 1440, 56);
-      ctx.save(); ctx.translate(640, 1450); ctx.rotate(-.35); rr(ctx, -140, -220, 280, 220, 8); inkFill(ctx, '#d9a066', 9); ctx.restore();
-      ctx.beginPath(); ctx.moveTo(560, 1450); ctx.lineTo(560, 1300); inkLine(ctx, 10, '#8a5a3b');
-      ctx.beginPath(); ctx.moveTo(560, 1440); ctx.quadraticCurveTo(450, 1490, kid + 60, 1360); inkLine(ctx, 4, '#fff');
+      emo(ctx, '🍪', 760, 1440, 56);
+      ctx.save(); ctx.translate(780, 1450); ctx.rotate(-.35); rr(ctx, -140, -220, 280, 220, 8); inkFill(ctx, '#d9a066', 9); ctx.restore();
+      ctx.beginPath(); ctx.moveTo(700, 1450); ctx.lineTo(700, 1300); inkLine(ctx, 10, '#8a5a3b');
+      ctx.beginPath(); ctx.moveTo(700, 1440); ctx.quadraticCurveTo(450, 1490, kid + 60, 1360); inkLine(ctx, 4, '#fff');
     }
-    drawChar(ctx, KID1, { x: fell ? 640 : kid, y: 1450, s: 1.0, expr: fell ? 'sad' : (t >= 13.6 ? 'focus' : 'smug'), look: t >= 13.6 ? [1, .6] : [1, -.2], mouth: talk('kid1'),
+    drawChar(ctx, KID1, { x: fell ? 560 : kid, y: 1450, s: 1.0, expr: fell ? 'sad' : (t >= 13.6 ? 'focus' : 'smug'), look: t >= 13.6 ? [1, .6] : [1, -.2], mouth: talk('kid1'),
       hl: [-150, -120], hr: t < 13.6 ? [180, -300] : [160, -60], step: t >= 13.6 && t < 14.6 ? t * 3 : 0 });
     if (fell) {
       const k = E.out(prog(t, 14.9, 15.1));
-      rr(ctx, 640 - 160, lerp(1150, 1250, k), 320, 220, 8); inkFill(ctx, '#d9a066', 9); emo(ctx, '📦', 720, lerp(1270, 1370, k), 46, 0, .5);
-      if (t >= 15.6) { ell(ctx, 600, 1410, 18, 18); ctx.fillStyle = '#2b2842'; ctx.fill(); ell(ctx, 660, 1410, 18, 18); ctx.fill(); }
+      rr(ctx, 560 - 160, lerp(1150, 1250, k), 320, 220, 8); inkFill(ctx, '#d9a066', 9); emo(ctx, '📦', 640, lerp(1270, 1370, k), 46, 0, .5);
+      if (t >= 15.6) { ell(ctx, 520, 1410, 18, 18); ctx.fillStyle = '#2b2842'; ctx.fill(); ell(ctx, 580, 1410, 18, 18); ctx.fill(); }
     }
-    if (t >= 14.9 && t < 15.3) burst(ctx, 640, 1350, 200 * pop(t, 14.9, .2), '#ffe14d', 10);
+    if (t >= 14.9 && t < 15.3) burst(ctx, 560, 1350, 200 * pop(t, 14.9, .2), '#ffe14d', 10);
     pill(ctx, 'GOTCHA! ...ME? 🪤', t, 15.2, 16.8, 560);
     drawBubbles(ctx);
   }
 
   function cat(ctx, t) {
     // the right stocking is fat and wiggles, then Mochi pops out in a Santa hat
-    room(ctx, t, { stockings: [FX - 150] });
+    room(ctx, t, { stockings: [FX + 150] });
     const out = t >= 19.2;
     const wig = t >= 18.2 && t < 19.2 ? Math.sin(t * 30) * .15 : 0;
-    ctx.save(); ctx.translate(FX + 150, 954); ctx.rotate(wig); ctx.scale(1.35, 1.35); stocking(ctx, 0, 0, 0, '#3a86ff'); ctx.restore();
+    ctx.save(); ctx.translate(FX - 150, 954); ctx.rotate(wig); ctx.scale(1.35, 1.35); stocking(ctx, 0, 0, 0, '#3a86ff'); ctx.restore();
     if (out) {
       const p = E.back(prog(t, 19.2, 19.5));
-      drawChar(ctx, 'mochi', { x: FX + 150, y: lerp(1060, 970, p), s: .62, expr: t >= 20.0 ? 'smug' : 'joy', look: [-1, .5], noShadow: true, held: (c) => santaHat(c, -230, .85) });
-      ctx.save(); ctx.translate(FX + 150, 954); ctx.scale(1.35, 1.35); rr(ctx, -50, -6, 100, 40, 14); inkFill(ctx, '#ffffff', 7); ctx.restore();
+      drawChar(ctx, 'mochi', { x: FX - 150, y: lerp(1060, 970, p), s: .62, expr: t >= 20.0 ? 'smug' : 'joy', look: [-1, .5], noShadow: true, held: (c) => santaHat(c, -230, .85) });
+      ctx.save(); ctx.translate(FX - 150, 954); ctx.scale(1.35, 1.35); rr(ctx, -50, -6, 100, 40, 14); inkFill(ctx, '#ffffff', 7); ctx.restore();
     }
-    const px = keys(t, [[16.8, -100], [17.8, 330, E.out]]);
+    const px = keys(t, [[16.8, -100], [17.8, 300, E.out]]);
     drawChar(ctx, 'pip', { x: px, y: 1450, s: 1.0, expr: t >= 19.2 ? (t >= 20.4 ? 'laugh' : 'shock') : 'happy', look: t >= 18.2 ? [1, -.6] : [1, 0], mouth: talk('pip'), step: t < 17.8 ? t * 3 : 0,
       hl: [-150, -120], hr: t >= 20.4 ? [190, -320] : [150, -120], held: (c) => santaHat(c, -320, 1) });
-    if (t >= 19.2 && t < 19.8) mark(ctx, '!', 360, 1000, 110, 19.2, '#ffe14d', .15);
-    if (t >= 20.0) for (let i = 0; i < 3; i++) emo(ctx, '💖', FX + 90 + i * 60, 760 - ((t - 20 + i * .4) * 90 % 120), 40);
+    if (t >= 19.2 && t < 19.8) mark(ctx, '!', 300, 1000, 110, 19.2, '#ffe14d', .15);
+    if (t >= 20.0) for (let i = 0; i < 3; i++) emo(ctx, '💖', FX - 210 + i * 60, 760 - ((t - 20 + i * .4) * 90 % 120), 40);
     drawBubbles(ctx);
   }
 

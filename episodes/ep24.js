@@ -91,21 +91,21 @@
     room(ctx, t);
     // box trap propped on a stick with a string and a cookie as bait, in front of the fireplace
     const fell = t >= 14.9;
-    const kid = keys(t, [[12.0, 330], [13.6, 330], [14.6, 560, E.inOut]]);
+    const kid = keys(t, [[12.0, 330], [13.6, 330], [14.6, 470, E.inOut]]);
     if (!fell) {
       emo(ctx, '🍪', 760, 1440, 56);
       ctx.save(); ctx.translate(780, 1450); ctx.rotate(-.35); rr(ctx, -140, -220, 280, 220, 8); inkFill(ctx, '#d9a066', 9); ctx.restore();
       ctx.beginPath(); ctx.moveTo(700, 1450); ctx.lineTo(700, 1300); inkLine(ctx, 10, '#8a5a3b');
       ctx.beginPath(); ctx.moveTo(700, 1440); ctx.quadraticCurveTo(450, 1490, kid + 60, 1360); inkLine(ctx, 4, '#fff');
     }
-    drawChar(ctx, KID1, { x: fell ? 560 : kid, y: 1450, s: 1.0, expr: fell ? 'sad' : (t >= 13.6 ? 'focus' : 'smug'), look: t >= 13.6 ? [1, .6] : [1, -.2], mouth: talk('kid1'),
+    drawChar(ctx, KID1, { x: fell ? 470 : kid, y: 1450, s: 1.0, expr: fell ? 'sad' : (t >= 13.6 ? 'focus' : 'smug'), look: t >= 13.6 ? [1, .6] : [1, -.2], mouth: talk('kid1'),
       hl: [-150, -120], hr: t < 13.6 ? [180, -300] : [160, -60], step: t >= 13.6 && t < 14.6 ? t * 3 : 0 });
     if (fell) {
       const k = E.out(prog(t, 14.9, 15.1));
-      rr(ctx, 560 - 160, lerp(1150, 1250, k), 320, 220, 8); inkFill(ctx, '#d9a066', 9); emo(ctx, '📦', 640, lerp(1270, 1370, k), 46, 0, .5);
-      if (t >= 15.6) { ell(ctx, 520, 1410, 18, 18); ctx.fillStyle = '#2b2842'; ctx.fill(); ell(ctx, 580, 1410, 18, 18); ctx.fill(); }
+      rr(ctx, 470 - 160, lerp(1150, 1250, k), 320, 220, 8); inkFill(ctx, '#d9a066', 9); emo(ctx, '📦', 550, lerp(1270, 1370, k), 46, 0, .5);
+      if (t >= 15.6) { ell(ctx, 430, 1410, 18, 18); ctx.fillStyle = '#2b2842'; ctx.fill(); ell(ctx, 490, 1410, 18, 18); ctx.fill(); }
     }
-    if (t >= 14.9 && t < 15.3) burst(ctx, 560, 1350, 200 * pop(t, 14.9, .2), '#ffe14d', 10);
+    if (t >= 14.9 && t < 15.3) burst(ctx, 470, 1350, 200 * pop(t, 14.9, .2), '#ffe14d', 10);
     pill(ctx, 'GOTCHA! ...ME? 🪤', t, 15.2, 16.8, 560);
     drawBubbles(ctx);
   }

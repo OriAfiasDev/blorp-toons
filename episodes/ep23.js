@@ -82,14 +82,14 @@
     const x = keys(t, [[0, 200], [OPEN, 470, E.out]]);
     let expr = t < OPEN ? 'focus' : t < SHAKE ? 'joy' : t < MOM ? 'smug' : t < FREEZE ? 'shock' : frozen ? 'meh' : t < TWIST ? 'happy' : t < 12.0 ? 'shock' : 'laugh';
     const shaking = t >= SHAKE && t < MOM;
-    const hl = frozen ? [-120, -60] : shaking ? [120, -230] : [-140, -120], hr = frozen ? [120, -60] : shaking ? [240, -230] : (t >= 12.0 ? [190, -320] : [140, -120]);
+    const hl = frozen ? [-120, -60] : shaking ? [-70, -420] : [-140, -120], hr = frozen ? [120, -60] : shaking ? [70, -420] : (t >= 12.0 ? [190, -320] : [140, -120]);
     drawChar(ctx, 'pip', { x: frozen ? 560 : x, y: frozen ? GY - 10 : GY, s: 1.0, expr, look: t >= TWIST ? [1, -.4] : (t >= MOM && t < LEAVE ? [-1, 0] : [1, -.2]), mouth: talk('pip'),
       step: t < OPEN ? t * 3 : 0, sweat: t >= MOM && t < LEAVE + .6 ? 1 : 0, squash: frozen ? .06 : 0, tilt: shaking ? Math.sin(t * 30) * .05 : 0,
       held: (c, a, b) => {
-        if (shaking) { c.save(); c.translate((a[0] + b[0]) / 2 + Math.sin(t * 30) * 12, -235); rr(c, -60, -50, 120, 100, 8); inkFill(c, '#ffe14d', 7); c.fillStyle = '#ff3d5a'; c.fillRect(-10, -46, 20, 92); rr(c, -60, -50, 120, 100, 8); inkLine(c, 7); c.restore(); }
+        if (shaking) { c.save(); c.translate(Math.sin(t * 30) * 14, -470); rr(c, -60, -50, 120, 100, 8); inkFill(c, '#ffe14d', 7); c.fillStyle = '#ff3d5a'; c.fillRect(-10, -46, 20, 92); rr(c, -60, -50, 120, 100, 8); inkLine(c, 7); c.restore(); }
         if (frozen || (t >= LEAVE && t < TWIST)) bow(c, 0, -360, 1.1);
       } });
-    if (shaking) for (let i = 0; i < 3; i++) emo(ctx, '🎵', 560 + i * 70, 1000 - ((t - SHAKE + i * .3) * 150 % 180), 44);
+    if (shaking) for (let i = 0; i < 3; i++) emo(ctx, '🎵', 600 + i * 70, 900 - ((t - SHAKE + i * .3) * 150 % 180), 44);
     // Mom's shadow at the door on the left
     if (t >= MOM && t < LEAVE + .6) drawChar(ctx, 'mom', { x: 210, y: t < LEAVE ? keys(t, [[MOM, 2400], [MOM + .35, 1500, E.out]]) : lerp(1500, 2500, E.in(prog(t, LEAVE, LEAVE + .6))), s: .85, look: [1, .3] });
     if (t >= MOM && t < MOM + .6) mark(ctx, '!', 560, 940, 110, MOM, '#ffe14d', .15);

@@ -1414,7 +1414,8 @@
   "zernioPostId": "6b27b2c06b1885f212a535f5",
   "mediaUrl": "https://cdn.jsdelivr.net/gh/OriAfiasDev/blorp-toons@f8a7282a42e9a41d9dbcdd546d175e43f828be83/videos/ep19.mp4",
   "inPlaylists": [
-   "holidays"
+   "holidays",
+   "all"
   ],
   "thumbnail": "thumbs/ep19.jpg",
   "youtubeId": "n1mfYMUX6Jk",
@@ -1481,7 +1482,8 @@
   "zernioPostId": "6b2a066a47ccd2764f7a2225",
   "mediaUrl": "https://media.zernio.com/media/1797916046646_067394ee0cb088ba_ep20.mp4",
   "inPlaylists": [
-   "pip"
+   "pip",
+   "all"
   ],
   "thumbnail": "thumbs/ep20.jpg",
   "failedPostId": "6b27b2be85e28dc4d8b37b1c",
@@ -1551,7 +1553,8 @@
   "mediaUrl": "https://media.zernio.com/media/1797916047037_d7a005173efb9376_lf01.mp4",
   "playlist": "episodes",
   "inPlaylists": [
-   "episodes"
+   "episodes",
+   "all"
   ],
   "thumbnail": "thumbs/lf01.jpg",
   "youtubeId": "q3zf5FRX2cc",

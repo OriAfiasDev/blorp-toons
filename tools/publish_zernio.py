@@ -11,7 +11,7 @@ Auth: the API key is never stored in the repo. Either
 
 Usage
   python3 tools/publish_zernio.py check                         # can we reach Zernio, which YouTube account id?
-  python3 tools/publish_zernio.py post ep06 --sha <commit> --at 2026-12-20T23:00:00 [--thumb thumbs/ep06.png] [--dry-run]
+  python3 tools/publish_zernio.py post ep06 --sha <commit> --at 2026-12-20T23:00:00 --media-url <media.zernio.com url> [--thumb thumbs/ep06.png --thumb-url <url>] [--dry-run]
   python3 tools/publish_zernio.py post c01 --sha <commit> --at 2026-12-19T15:00:00 --thumb thumbs/c01.jpg --dry-run   # long-form show
   python3 tools/publish_zernio.py posts                          # recent posts with status and YouTube URL
   python3 tools/publish_zernio.py lint ep07                      # title/description/tags rules (STRATEGY.md section 4)
@@ -148,10 +148,12 @@ def lint(e, title=None):
     return probs
 
 
-def payload(e, sha, at, thumb, account):
-    media = {'type': 'video', 'url': REPO_CDN.format(sha=sha, path=f"videos/{e['id']}.mp4")}
-    if thumb:
-        media['thumbnail'] = REPO_CDN.format(sha=sha, path=thumb)
+def payload(e, sha, at, thumb, account, media_url=None, thumb_url=None):
+    # Since 2026-12-22 media must be uploaded into Zernio (media.zernio.com): jsDelivr started answering Zernio
+    # with HTTP 429 and two posts failed. --media-url/--thumb-url carry those URLs; jsDelivr stays only as a fallback.
+    media = {'type': 'video', 'url': media_url or REPO_CDN.format(sha=sha, path=f"videos/{e['id']}.mp4")}
+    if thumb_url or thumb:
+        media['thumbnail'] = thumb_url or REPO_CDN.format(sha=sha, path=thumb)
     title = full_title(e)
     opts = {'title': title, 'visibility': 'public', 'madeForKids': True, 'containsSyntheticMedia': False,
             'categoryId': META.get('categoryLong', '1') if is_long(e) else META.get('categoryShort', '23')}
@@ -176,6 +178,7 @@ def main():
     ap.add_argument('cmd', choices=['check', 'post', 'posts', 'record', 'lint', 'playlists-todo', 'meta', 'record-meta', 'record-yt'])
     ap.add_argument('ep', nargs='?')
     ap.add_argument('--sha'); ap.add_argument('--at'); ap.add_argument('--thumb'); ap.add_argument('--dry-run', action='store_true'); ap.add_argument('--post-id')
+    ap.add_argument('--media-url'); ap.add_argument('--thumb-url')
     ap.add_argument('--playlist'); ap.add_argument('--refresh', action='store_true'); ap.add_argument('--title'); ap.add_argument('--max', type=int, default=8); ap.add_argument('--video-id')
     a = ap.parse_args()
 
@@ -290,7 +293,9 @@ def main():
     m = re.fullmatch(r'ep(\d+)', e['id'])
     if m and int(m.group(1)) >= 7 and 'titleSuffix' not in e:
         e['titleSuffix'] = int(m.group(1)) % 2 == 0      # H10: even episodes carry the search suffix
-    body = payload(e, a.sha, a.at, a.thumb, account or '<accountId>')
+    if a.cmd == 'post' and not a.media_url:
+        print('warning: no --media-url; jsDelivr links failed with 429 on Dec 21 (upload into Zernio first, RUNBOOK 7)', file=sys.stderr)
+    body = payload(e, a.sha, a.at, a.thumb, account or '<accountId>', a.media_url, a.thumb_url)
     probs = lint(e)
     if probs and a.cmd == 'post':
         print('lint: ' + '; '.join(probs), file=sys.stderr)

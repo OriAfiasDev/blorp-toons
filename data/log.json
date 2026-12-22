@@ -1409,14 +1409,16 @@
   "remakeOf": null,
   "series": null,
   "publisher": "zernio",
-  "status": "scheduled",
+  "status": "published",
   "scheduledFor": "2026-12-21T23:00",
   "zernioPostId": "6b27b2c06b1885f212a535f5",
   "mediaUrl": "https://cdn.jsdelivr.net/gh/OriAfiasDev/blorp-toons@f8a7282a42e9a41d9dbcdd546d175e43f828be83/videos/ep19.mp4",
   "inPlaylists": [
    "holidays"
   ],
-  "thumbnail": "thumbs/ep19.jpg"
+  "thumbnail": "thumbs/ep19.jpg",
+  "youtubeId": "n1mfYMUX6Jk",
+  "youtubeUrl": "https://www.youtube.com/watch?v=n1mfYMUX6Jk"
  },
  {
   "id": "ep20",
@@ -1473,13 +1475,15 @@
   "series": null,
   "publisher": "zernio",
   "status": "scheduled",
-  "scheduledFor": "2026-12-21T16:00",
-  "zernioPostId": "6b27b2be85e28dc4d8b37b1c",
-  "mediaUrl": "https://cdn.jsdelivr.net/gh/OriAfiasDev/blorp-toons@f8a7282a42e9a41d9dbcdd546d175e43f828be83/videos/ep20.mp4",
+  "scheduledFor": "2026-12-22T12:00",
+  "zernioPostId": "6b2a066a47ccd2764f7a2225",
+  "mediaUrl": "https://media.zernio.com/media/1797916046646_067394ee0cb088ba_ep20.mp4",
   "inPlaylists": [
    "pip"
   ],
-  "thumbnail": "thumbs/ep20.jpg"
+  "thumbnail": "thumbs/ep20.jpg",
+  "failedPostId": "6b27b2be85e28dc4d8b37b1c",
+  "note": "Dec 21 16:00 post failed (jsDelivr 429), YouTube kept an empty placeholder; old post set to draft; reposted Dec 22 12:00 with Zernio-hosted media."
  },
  {
   "id": "lf01",
@@ -1536,16 +1540,19 @@
   ],
   "snapshots": [],
   "publisher": "zernio",
-  "status": "scheduled",
+  "status": "published",
   "thumbnailFrame": 106.8,
   "scheduledFor": "2026-12-21T20:00",
   "zernioPostId": "6b284cbe63fe4ac6056c288d",
-  "mediaUrl": "https://cdn.jsdelivr.net/gh/OriAfiasDev/blorp-toons@d8a13cded364f2cc53f756d7a102bbe3ad532c4c/videos/lf01.mp4",
+  "mediaUrl": "https://media.zernio.com/media/1797916047037_d7a005173efb9376_lf01.mp4",
   "playlist": "episodes",
   "inPlaylists": [
    "episodes"
   ],
-  "thumbnail": "thumbs/lf01.jpg"
+  "thumbnail": "thumbs/lf01.jpg",
+  "youtubeId": "q3zf5FRX2cc",
+  "youtubeUrl": "https://www.youtube.com/watch?v=q3zf5FRX2cc",
+  "note": "Dec 21 20:00 post failed (jsDelivr 429); retried with Zernio-hosted media and published Dec 22 07:10 Israel. An empty placeholder from the failed try may remain on YouTube."
  },
  {
   "id": "c02",
@@ -1600,7 +1607,7 @@
   "status": "scheduled",
   "scheduledFor": "2026-12-26T15:00",
   "zernioPostId": "6b2861c847c64aa5331bb60f",
-  "mediaUrl": "https://cdn.jsdelivr.net/gh/OriAfiasDev/blorp-toons@990d5903a0997d2476e2f695db3e3136b1391676/videos/c02.mp4",
+  "mediaUrl": "https://media.zernio.com/media/1797916160672_e9b306e0c8a884b1_c02.mp4",
   "inPlaylists": [
    "shows"
   ],
@@ -1665,7 +1672,7 @@
   "status": "scheduled",
   "scheduledFor": "2026-12-22T23:00",
   "zernioPostId": "6b2905c62006cc6b58c1db85",
-  "mediaUrl": "https://cdn.jsdelivr.net/gh/OriAfiasDev/blorp-toons@0f65fd2971d8cf69df4072feced2f0c157c20899/videos/ep21.mp4",
+  "mediaUrl": "https://media.zernio.com/media/1797916045771_5ea6b7f7636a0ef5_ep21.mp4",
   "inPlaylists": [
    "siblings"
   ],
@@ -1731,7 +1738,7 @@
   "status": "scheduled",
   "scheduledFor": "2026-12-22T16:00",
   "zernioPostId": "6b2905c440d264075ee370a4",
-  "mediaUrl": "https://cdn.jsdelivr.net/gh/OriAfiasDev/blorp-toons@0f65fd2971d8cf69df4072feced2f0c157c20899/videos/ep22.mp4",
+  "mediaUrl": "https://media.zernio.com/media/1797915977935_5f29482847502932_ep22.mp4",
   "inPlaylists": [
    "siblings"
   ],
@@ -1796,7 +1803,7 @@
   "thumbnailFrame": 112.2,
   "scheduledFor": "2026-12-22T20:00",
   "zernioPostId": "6b2905c52b8861c0c33d4c5e",
-  "mediaUrl": "https://cdn.jsdelivr.net/gh/OriAfiasDev/blorp-toons@0f65fd2971d8cf69df4072feced2f0c157c20899/videos/lf02.mp4",
+  "mediaUrl": "https://media.zernio.com/media/1797916046181_bfe0c400bf2bbfa0_lf02.mp4",
   "playlist": "episodes",
   "inPlaylists": [
    "episodes"

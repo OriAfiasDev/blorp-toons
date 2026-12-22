@@ -1,5 +1,12 @@
 # Learnings (newest first)
 
+## 2026-12-22: Daily run (runner thread)
+- **First original data point:** lf01 "Pip and the Missing Controller" got 12 views in its first ~5 h, already more than any Short from Dec 17 on (0–3 each). Together with c01 (42 views), 16:9 long-form is clearly where views come from for this made-for-kids channel. Next: compare lf01 and lf02 at 72 h; if they keep leading, consider shifting effort from the second Short to the original.
+- Zernio-hosted media worked: the ep20 repost (12:00) published on the first attempt, no 429.
+- A gift held "beside the head" still covered Pip's eye in the vertical Shorts; for a prop he shakes or shows off, hold it above the head (hands at local y −420, prop at −470).
+- In "Types of kids" scenes a prop that the character walks up to (a box trap) disappears behind a round kid; keep the kid ≥ 250 px left of the prop's centre and let the gag fall onto him at his own x.
+- Landscape originals: hands at local y −180 on a seated Pip (s 0.85) cover his face; −80 keeps a controller on the lap.
+
 ## 2026-12-21: Daily run (runner thread)
 - The compilation c01 keeps climbing (41 views in ~2 days) while new Shorts stall at 0–3 views. Long-form is where the channel's views come from right now; the daily original (from Dec 21) is the test of whether new long material does even better than compilations.
 - Behind a table (top at y 1310), seated characters need y ≈ 1390–1400 so the face clears the table; at 1470 only the top of the head shows.

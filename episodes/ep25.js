@@ -31,8 +31,8 @@
     for (let i = 0; i < 9; i++) { const x = 640 + i * 45, y = 330 + Math.sin(i / 8 * Math.PI) * 30; ell(ctx, x, y, 10, 13); ctx.fillStyle = ['#ff3d5a', '#ffe14d', '#2bd47d', '#3a86ff'][i % 4]; ctx.fill(); }
     // clock on the nightstand side
     const mins = t < LATE ? lerp(23 * 60, 23 * 60 + 50, prog(t, 0, LATE)) : (t < ALARM ? 6 * 60 + 59 : 7 * 60);
-    clock(ctx, 210, 620, 80, mins);
-    if (t >= LATE && t < ALARM) { const p = pop(t, LATE, .3); ctx.save(); ctx.translate(210, 760); ctx.scale(p, p); rr(ctx, -90, -34, 180, 68, 20); inkFill(ctx, '#2b2842', 6); txt(ctx, '6:59 AM', 0, 3, 38, { stroke: 6 }); ctx.restore(); }
+    clock(ctx, 960, 900, 70, mins);
+    if (t >= LATE && t < ALARM) { const p = pop(t, LATE, .3); ctx.save(); ctx.translate(960, 1010); ctx.scale(p, p); rr(ctx, -90, -34, 180, 68, 20); inkFill(ctx, '#2b2842', 6); txt(ctx, '6:59 AM', 0, 3, 38, { stroke: 6 }); ctx.restore(); }
   }
   function bedBack(ctx) {
     rr(ctx, BX0 - 20, 1020, 70, 450, 16); inkFill(ctx, '#8a5a3b', 9); // headboard
@@ -51,7 +51,7 @@
     const toss = t >= TOSS && t < SHEEP ? Math.sin((t - TOSS) * 5) * .35 : 0;
     const asleep = t >= LATE + .9 && t < TWIST + .4;
     const leap = t >= TWIST + .4 ? E.out(prog(t, TWIST + .4, TWIST + .9)) : 0;
-    const y = lerp(1330, 1020, leap) + (t >= 12.0 ? -Math.abs(Math.sin(t * 7)) * 40 : 0);
+    const y = lerp(1290, 1020, leap) + (t >= 12.0 ? -Math.abs(Math.sin(t * 7)) * 40 : 0);
     const expr = t < TOSS ? 'joy' : t < SHEEP ? 'meh' : t < GIFTS ? 'sleepy' : t < LATE ? 'joy' : asleep ? 'sleepy' : (t < TWIST + .9 ? 'shock' : 'joy');
     drawChar(ctx, 'pip', { x: 420, y, s: .95, noFeet: leap < .5, noShadow: true, expr, look: t >= SHEEP && t < LATE ? [1, -.6] : [0, -.2], mouth: talk('pip'),
       tilt: asleep ? -.45 : toss, hl: leap > .5 ? [-180, -330] : [-150, -60], hr: leap > .5 ? [180, -330] : [150, -60] });
@@ -66,9 +66,9 @@
     if (t >= GIFTS && t < GIFTS + .5) burst(ctx, 560, 760, 180 * pop(t, GIFTS, .2), '#ffe14d', 10);
     if (asleep && t < ALARM) for (let i = 0; i < 2; i++) { const k = ((t - LATE) * .7 + i / 2) % 1; emo(ctx, '💤', 520 + k * 120, 1080 - k * 180, 50, 0, 1 - k); }
     if (t >= ALARM && t < TWIST) { // ringing clock, still asleep
-      emo(ctx, '⏰', 210 + Math.sin(t * 50) * 12, 860, 110, Math.sin(t * 50) * .2);
-      for (let i = 0; i < 3; i++) emo(ctx, '🎵', 300 + i * 50, 800 - ((t - ALARM + i * .3) * 160 % 160), 40);
-      mark(ctx, '!', 300, 520, 80, ALARM, '#ff3d5a', .15);
+      emo(ctx, '⏰', 960 + Math.sin(t * 50) * 12, 900, 150, Math.sin(t * 50) * .2);
+      for (let i = 0; i < 3; i++) emo(ctx, '🎵', 820 - i * 60, 820 - ((t - ALARM + i * .3) * 160 % 160), 40);
+      mark(ctx, '!', 860, 760, 80, ALARM, '#ff3d5a', .15);
       for (let i = 0; i < 2; i++) { const k = ((t - ALARM) * .7 + i / 2) % 1; emo(ctx, '💤', 520 + k * 120, 1080 - k * 180, 50, 0, 1 - k); }
     }
     // Mochi pounces from the window sill onto the blanket
@@ -82,7 +82,7 @@
 
   window.EPISODE = { id: 'ep25', title: "When you're TOO EXCITED to sleep 🎄", duration: DUR, thumbT: 5.0, lines, sfx, music,
     draw(ctx, t) {
-      cam(ctx, { z: 1.28, x: 540, y: 1140, shake: (t >= ALARM && t < TWIST ? 6 : 0) + (t >= TWIST + .4 && t < TWIST + .6 ? 14 : 0) }, () => scene(ctx, t));
+      cam(ctx, { z: 1.28, x: 540, y: 1060, shake: (t >= ALARM && t < TWIST ? 6 : 0) + (t >= TWIST + .4 && t < TWIST + .6 ? 14 : 0) }, () => scene(ctx, t));
       if (t >= ALARM && t < TWIST) flash(ctx, Math.max(0, Math.sin(t * 20)) * .12, '#ff3d5a');
       if (t < TWIST) caption(ctx, "When you're *TOO EXCITED* to sleep 🎄", 0.0, 250, 86, TWIST);
       else caption(ctx, "*MOCHI'S* alarm clock 😼", TWIST, 250, 92);

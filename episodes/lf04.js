@@ -167,7 +167,7 @@
     // the strand from the knot to Pip's hand
     if (running) { ctx.beginPath(); ctx.moveTo(960, GY - 140); ctx.lineTo(px + 120, py - 180); inkLine(ctx, 5, '#2b5e3b'); }
     if (!behind) drawPip();
-    drawChar(ctx, 'bo', { x: 1700, y: GY, s: .9, expr: t >= 39.6 ? 'laugh' : (t >= 34 ? 'shock' : 'happy'), look: [-1, -.1], hl: [-150, -150], hr: t >= 39.6 ? [190, -350] : [150, -150] });
+    drawChar(ctx, 'bo', { x: 1800, y: GY, s: .9, expr: t >= 39.6 ? 'laugh' : (t >= 34 ? 'shock' : 'happy'), look: [-1, -.1], hl: [-150, -150], hr: t >= 39.6 ? [190, -350] : [150, -150] });
     if (running) speedLines(ctx, 760, 1000, -Math.sin(a) > 0 ? 1 : -1, t);
     if (down) for (let i = 0; i < 3; i++) emo(ctx, '⭐', 1240 + Math.cos(t * 6 + i * 2.1) * 120, 680 + Math.sin(t * 6 + i * 2.1) * 30, 44);
     pill(ctx, 'ROUND AND ROUND... 🌀', t, 28.0, 33.0, 660);
@@ -182,7 +182,7 @@
     const free = t >= 46.6;
     const spin = t >= 45 && t < 46.6 ? (t - 45) * 8 : 0;
     const chase = t >= 49.2 && t < 54.4, tied = t >= 54.4;
-    const pipX = tied ? 900 : (t >= 50.6 ? 860 : 820), boX = tied ? 1060 : 1100;
+    const pipX = tied ? 850 : (t >= 50.6 ? 830 : 800), boX = tied ? 1090 : 1120;
     const bc = tied ? 4 : Math.min(4, Math.floor(prog(t, 49.6, 54.4) * 5));
     ctx.save(); ctx.translate(pipX, GY); ctx.rotate(Math.sin(spin) * .2); ctx.translate(-pipX, -GY);
     drawChar(ctx, 'pip', { x: pipX, y: GY, s: .9, expr: tied ? 'meh' : (t >= 50.6 ? 'scream' : (free ? 'joy' : 'nervous')), look: tied ? [-1, -.1] : (chase ? [0, .6] : [1, 0]), flip: tied,
@@ -191,7 +191,7 @@
     if (!free) wrap(ctx, pipX, GY, .9, Math.max(0, 5 - Math.floor((t - 44) / .4)), t);
     drawChar(ctx, 'bo', { x: boX, y: GY, s: .9, expr: tied ? 'angry' : (t >= 50.2 ? 'shock' : 'happy'), look: tied ? [1, -.1] : [-1, .2], hl: bc >= 3 || tied ? [-110, -60] : (t < 46.6 ? [-200, -200] : [-150, -150]), hr: bc >= 3 || tied ? [110, -60] : [150, -150] });
     // coils around both of them
-    for (let i = 0; i < bc; i++) { const cy = GY - (70 + i * 62) * .9; ctx.beginPath(); ctx.ellipse((pipX + boX) / 2, cy, 280, 34, -.06, 0, Math.PI); inkLine(ctx, 6, '#2b5e3b'); for (let j = 0; j < 6; j++) { const aa = .2 + j * .55; bulb(ctx, (pipX + boX) / 2 + Math.cos(aa) * 280, cy + Math.sin(aa) * 34, COLS[(i + j) % 5], 0); } }
+    for (let i = 0; i < bc; i++) { const cy = GY - (70 + i * 62) * .9; ctx.beginPath(); ctx.ellipse((pipX + boX) / 2, cy, 300, 34, -.06, 0, Math.PI); inkLine(ctx, 6, '#2b5e3b'); for (let j = 0; j < 6; j++) { const aa = .2 + j * .55; bulb(ctx, (pipX + boX) / 2 + Math.cos(aa) * 300, cy + Math.sin(aa) * 34, COLS[(i + j) % 5], 0); } }
     // Mochi
     let mx = 400, my = GY + 40, mexpr = 'sleepy', mlook = [1, 0];
     if (t >= 47.6 && t < 49.2) { mx = lerp(400, 600, prog(t, 47.6, 49.2)); mexpr = 'evil'; }
@@ -212,13 +212,13 @@
     const r = lerp(130, 0, k);
     const boX = lerp(820, 1700, k);
     // the straightened strand on the floor, from the knot to Bo
-    strand(ctx, [[640, GY + 50], [boX - 60, GY + 50]], t, false, 70, 6);
-    knot(ctx, 640, GY - 20, r, t);
-    cushion(ctx, 300, GY + 70); drawChar(ctx, 'mochi', { x: 300, y: GY + 30, s: .75, expr: 'sleepy', look: [1, 0], noShadow: true });
-    for (let i = 0; i < 2; i++) { const kk = ((t - 60) * .5 + i / 2) % 1; emo(ctx, '💤', 360 + kk * 90, 700 - kk * 140, 40, 0, 1 - kk); }
+    strand(ctx, [[720, GY + 50], [boX - 60, GY + 50]], t, false, 70, 6);
+    knot(ctx, 720, GY - 20, r, t);
+    cushion(ctx, 160, GY + 70); drawChar(ctx, 'mochi', { x: 160, y: GY + 30, s: .75, expr: 'sleepy', look: [1, 0], noShadow: true });
+    for (let i = 0; i < 2; i++) { const kk = ((t - 60) * .5 + i / 2) % 1; emo(ctx, '💤', 220 + kk * 90, 700 - kk * 140, 40, 0, 1 - kk); }
     const working = t >= 64 && t < 76.4;
     drawChar(ctx, 'pip', { x: 470, y: GY, s: .9, expr: t >= 76.6 ? 'joy' : (t >= 62 && t < 64 ? 'happy' : 'focus'), look: [1, .5],
-      hl: working ? [100 + Math.sin(t * 6) * 30, -130] : (t >= 76.6 ? [-200, -330] : [-150, -150]), hr: working ? [180 + Math.cos(t * 6) * 30, -110] : (t >= 76.6 ? [200, -330] : [150, -150]) });
+      hl: working ? [100 + Math.sin(t * 6) * 30, -60] : (t >= 76.6 ? [-200, -330] : [-150, -150]), hr: working ? [180 + Math.cos(t * 6) * 30, -50] : (t >= 76.6 ? [200, -330] : [150, -150]) });
     drawChar(ctx, 'bo', { x: boX, y: GY, s: .9, expr: t >= 77 ? 'laugh' : 'focus', look: [-1, .4], hl: [-160, -130], hr: [-120, -140], step: working ? t * 1.2 : 0 });
     if (t >= 62 && t < 63.4) emo(ctx, '💡', 470, 400, 140 * pop(t, 62, .3));
     if (t >= 76.6 && t < 77.4) burst(ctx, 960, 820, 220 * pop(t, 76.6, .2), '#ffe14d', 12);
@@ -234,11 +234,11 @@
     // the cord hangs from the corner down to the socket
     if (k >= 1) { ctx.beginPath(); ctx.moveTo(1340, 350); ctx.quadraticCurveTo(1400, 520, 1340, 700); inkLine(ctx, 5, '#2b5e3b'); }
     snowfall(ctx, t, 0, 0, W, H, 40, 3);
-    const boX = t < 82.6 ? keys(t, [[80, 200], [82.4, 600, E.out]]) : lerp(600, 1340, k);
+    const boX = t < 82.6 ? keys(t, [[80, 200], [82.4, 600, E.out]]) : (t < 93.6 ? lerp(600, 1340, k) : lerp(1340, 1120, Math.min(1, prog(t, 93.6, 94.6))));
     const onShoulders = t >= 82.4 && t < 93.6;
     drawChar(ctx, 'bo', { x: boX, y: GY, s: .9, expr: t >= 97.6 ? 'meh' : (onShoulders ? 'nervous' : 'happy'), look: [0, -1], sweat: onShoulders ? 1 : 0, hl: onShoulders ? [-90, -470] : [-150, -150], hr: onShoulders ? [90, -470] : (t >= 97.6 ? [200, -300] : [150, -150]), step: t < 82.4 ? t * 3 : 0 });
     if (onShoulders) drawChar(ctx, 'pip', { x: boX, y: GY - 410, s: .75, expr: t >= 92.4 ? 'joy' : 'focus', look: [1, -.8], noShadow: true, hl: [-160, -320], hr: [80, -380] });
-    else if (t >= 93.6) { const px = keys(t, [[93.6, 1200], [95.4, 1500, E.out]]); drawChar(ctx, 'pip', { x: px, y: GY, s: .9, expr: t >= 96.6 ? 'sad' : 'joy', look: [-1, -.3], hl: [-150, -150], hr: t >= 95.6 && t < 96.6 ? [-200, -200] : [150, -150], step: t < 95.4 ? t * 3 : 0 }); }
+    else if (t >= 93.6) { const px = keys(t, [[93.6, 1340], [95.4, 1470, E.out]]); drawChar(ctx, 'pip', { x: px, y: GY, s: .9, expr: t >= 96.6 ? 'sad' : 'joy', look: [-1, -.3], hl: [-150, -150], hr: t >= 95.6 && t < 96.6 ? [-200, -200] : [150, -150], step: t < 95.4 ? t * 3 : 0 }); }
     pill(ctx, 'UP THEY GO! ⬆️', t, 83.0, 88.0, 520);
     pill(ctx, '...NOTHING? 🔌', t, 96.6, 100.0, 520);
     drawBubbles(ctx);
@@ -276,8 +276,8 @@
     strand(ctx, [[860, 560], [860, 760]], t, true, 60, 0); strand(ctx, [[1060, 560], [1060, 760]], t, true, 60, 0);
     snowfall(ctx, t, 0, 0, W, H, 40, 3);
     const bounce = (o) => -Math.abs(Math.sin(t * 5 + o)) * 30;
-    drawChar(ctx, 'pip', { x: 700, y: GY + 40 + bounce(0), s: .95, expr: 'joy', look: [.3, -1], hl: [-200, -330], hr: [200, -330] });
-    drawChar(ctx, 'bo', { x: 1220, y: GY + 40 + bounce(1), s: .9, expr: 'laugh', look: [-.3, -1], hl: [-200, -330], hr: [200, -330] });
+    drawChar(ctx, 'pip', { x: 620, y: GY + 40 + bounce(0), s: .95, expr: 'joy', look: [.3, -1], hl: [-200, -330], hr: [200, -330] });
+    drawChar(ctx, 'bo', { x: 1300, y: GY + 40 + bounce(1), s: .9, expr: 'laugh', look: [-.3, -1], hl: [-200, -330], hr: [200, -330] });
     cushion(ctx, 960, GY + 110); drawChar(ctx, 'mochi', { x: 960, y: GY + 70, s: .75, expr: 'happy', look: [0, -1], noShadow: true });
     pill(ctx, 'THE BRIGHTEST HOUSE ✨', t, 117.6, 127.0, 700);
     drawBubbles(ctx);

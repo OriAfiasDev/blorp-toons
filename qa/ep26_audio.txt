@@ -1,0 +1,2 @@
+peak 0.76 | mean rms 0.133 | silences >=3s: none
+out/ep26_audio.png

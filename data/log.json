@@ -1489,7 +1489,9 @@
   "failedPostId": "6b27b2be85e28dc4d8b37b1c",
   "note": "Dec 21 16:00 post failed (jsDelivr 429), YouTube kept an empty placeholder; old post set to draft; reposted Dec 22 12:00 with Zernio-hosted media.",
   "youtubeId": "CRs4hZ0w0a8",
-  "youtubeUrl": "https://www.youtube.com/watch?v=CRs4hZ0w0a8"
+  "youtubeUrl": "https://www.youtube.com/watch?v=CRs4hZ0w0a8",
+  "publishedAt": "2026-12-22T10:00:30+00:00",
+  "liveTitle": "When you step on a toy BLOCK at night 😱🧱"
  },
  {
   "id": "lf01",
@@ -1678,14 +1680,18 @@
   "remakeOf": null,
   "series": null,
   "publisher": "zernio",
-  "status": "scheduled",
+  "status": "published",
   "scheduledFor": "2026-12-22T23:00",
   "zernioPostId": "6b2905c62006cc6b58c1db85",
   "mediaUrl": "https://media.zernio.com/media/1797916045771_5ea6b7f7636a0ef5_ep21.mp4",
   "inPlaylists": [
    "siblings"
   ],
-  "thumbnail": "thumbs/ep21.jpg"
+  "thumbnail": "thumbs/ep21.jpg",
+  "youtubeId": "PK-ssmrnAfA",
+  "youtubeUrl": "https://www.youtube.com/watch?v=PK-ssmrnAfA",
+  "publishedAt": "2026-12-22T21:00:39+00:00",
+  "liveTitle": "Types of kids at the DINNER table 🍝"
  },
  {
   "id": "ep22",
@@ -1744,14 +1750,18 @@
   "remakeOf": null,
   "series": null,
   "publisher": "zernio",
-  "status": "scheduled",
+  "status": "published",
   "scheduledFor": "2026-12-22T16:00",
   "zernioPostId": "6b2905c440d264075ee370a4",
   "mediaUrl": "https://media.zernio.com/media/1797915977935_5f29482847502932_ep22.mp4",
   "inPlaylists": [
    "siblings"
   ],
-  "thumbnail": "thumbs/ep22.jpg"
+  "thumbnail": "thumbs/ep22.jpg",
+  "youtubeId": "d4efhedQIV0",
+  "youtubeUrl": "https://www.youtube.com/watch?v=d4efhedQIV0",
+  "publishedAt": "2026-12-22T14:00:32+00:00",
+  "liveTitle": "When you smell COOKIES in the oven 🍪"
  },
  {
   "id": "lf02",
@@ -1808,7 +1818,7 @@
   ],
   "snapshots": [],
   "publisher": "zernio",
-  "status": "scheduled",
+  "status": "published",
   "thumbnailFrame": 112.2,
   "scheduledFor": "2026-12-22T20:00",
   "zernioPostId": "6b2905c52b8861c0c33d4c5e",
@@ -1817,7 +1827,11 @@
   "inPlaylists": [
    "episodes"
   ],
-  "thumbnail": "thumbs/lf02.jpg"
+  "thumbnail": "thumbs/lf02.jpg",
+  "youtubeId": "XQHQK-lAbBY",
+  "youtubeUrl": "https://www.youtube.com/watch?v=XQHQK-lAbBY",
+  "publishedAt": "2026-12-22T18:00:01+00:00",
+  "liveTitle": "Pip and the Giant Snowball | Funny Cartoon for Kids"
  },
  {
   "id": "ep23",

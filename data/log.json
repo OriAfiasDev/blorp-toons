@@ -2192,6 +2192,15 @@
   ],
   "snapshots": [],
   "thumbnailFrame": 38.0,
-  "playlist": "episodes"
+  "playlist": "episodes",
+  "status": "scheduled",
+  "publisher": "zernio",
+  "scheduledFor": "2026-12-24T20:00",
+  "zernioPostId": "6b2ba964068e51036791bc45",
+  "mediaUrl": "https://media.zernio.com/media/1798023503007_705d14d0411216f3_lf04.mp4",
+  "inPlaylists": [
+   "episodes"
+  ],
+  "thumbnail": "thumbs/lf04.jpg"
  }
 ]

@@ -1,5 +1,10 @@
 # Learnings (newest first)
 
+## 2026-12-23: Daily run (runner thread)
+- **Originals are the channel now:** lf01 64 views in ~29 h, lf02 24 in ~17 h, while the 5 Shorts published since Dec 21 all sit at 0 and every Short since Dec 17 has 0–3. The compilation c01 is flat at 42. The daily 16:9 original is the best thing the channel makes; Shorts on a made-for-kids channel get almost no reach. Leaning: if lf03/lf04 hold this at 72 h, swap the 16:00 Short for a second daily original (or a 2nd compilation) from next week; keep one Short at 23:00 as a cheap test.
+- Night bedroom Shorts: with cam y 1060 (instead of 1140) a bed at floor 1250 sits in the middle of the frame and the top of the wall stays clear for the caption; a wall clock at world x ≤ 870 stays inside the 540 ± 420 visible width.
+- Landscape originals: a character running a circle of radius 560 around x 960 needs anyone standing nearby at x ≥ 1800 (or ≤ 120).
+
 ## 2026-12-22: Daily run (runner thread)
 - **First original data point:** lf01 "Pip and the Missing Controller" got 12 views in its first ~5 h, already more than any Short from Dec 17 on (0–3 each). Together with c01 (42 views), 16:9 long-form is clearly where views come from for this made-for-kids channel. Next: compare lf01 and lf02 at 72 h; if they keep leading, consider shifting effort from the second Short to the original.
 - Zernio-hosted media worked: the ep20 repost (12:00) published on the first attempt, no 429.

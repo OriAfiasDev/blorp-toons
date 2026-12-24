@@ -1889,7 +1889,7 @@
   "snapshots": [],
   "remakeOf": null,
   "series": null,
-  "status": "scheduled",
+  "status": "published",
   "publisher": "zernio",
   "scheduledFor": "2026-12-23T16:00",
   "zernioPostId": "6b2a594771332d55bbdb5585",
@@ -1897,7 +1897,11 @@
   "inPlaylists": [
    "holidays"
   ],
-  "thumbnail": "thumbs/ep23.jpg"
+  "thumbnail": "thumbs/ep23.jpg",
+  "youtubeId": "HOfRKMVHw-M",
+  "youtubeUrl": "https://www.youtube.com/watch?v=HOfRKMVHw-M",
+  "publishedAt": "2026-12-23T14:00:00+00:00",
+  "liveTitle": "When you find the HIDDEN presents 🎁"
  },
  {
   "id": "ep24",
@@ -1953,7 +1957,7 @@
   "snapshots": [],
   "remakeOf": null,
   "series": null,
-  "status": "scheduled",
+  "status": "published",
   "publisher": "zernio",
   "scheduledFor": "2026-12-23T23:00",
   "zernioPostId": "6b2a5949f27ca24c93c7ee2d",
@@ -1961,7 +1965,11 @@
   "inPlaylists": [
    "holidays"
   ],
-  "thumbnail": "thumbs/ep24.jpg"
+  "thumbnail": "thumbs/ep24.jpg",
+  "youtubeId": "LF_Mhvj8D_E",
+  "youtubeUrl": "https://www.youtube.com/watch?v=LF_Mhvj8D_E",
+  "publishedAt": "2026-12-23T21:00:18+00:00",
+  "liveTitle": "Types of kids WAITING for Santa 🎅"
  },
  {
   "id": "lf03",
@@ -2017,7 +2025,7 @@
   "snapshots": [],
   "thumbnailFrame": 69.4,
   "playlist": "episodes",
-  "status": "scheduled",
+  "status": "published",
   "publisher": "zernio",
   "scheduledFor": "2026-12-23T20:00",
   "zernioPostId": "6b2a58ad505c5e3e2dc713c8",
@@ -2025,7 +2033,11 @@
   "inPlaylists": [
    "episodes"
   ],
-  "thumbnail": "thumbs/lf03.jpg"
+  "thumbnail": "thumbs/lf03.jpg",
+  "youtubeId": "Z3AEnLb0oMQ",
+  "youtubeUrl": "https://www.youtube.com/watch?v=Z3AEnLb0oMQ",
+  "publishedAt": "2026-12-23T18:00:40+00:00",
+  "liveTitle": "Pip and the Runaway Robot Vacuum | Funny Cartoon for Kids"
  },
  {
   "id": "ep25",

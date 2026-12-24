@@ -11,7 +11,7 @@
     L('kid1', 3.0, .6, 'focus'), L('kid1', 4.6, .5, 'shock'), L('kid1', 5.2, .9, 'angry', B('😤', 640, 840, 560, 1000)),
     L('bo', 8.0, 1.0, 'scream'), L('bo', 10.2, .7, 'shock'), L('bo', 10.9, .7, 'laugh'),
     L('pip', 12.8, .6, 'talk', B('⬅️⬆️❗', 620, 820, 560, 980, 220)), L('pip', 14.0, .6, 'talk'), L('pip', 15.2, .7, 'scream'), L('bo', 16.0, .6, 'meh'),
-    L('pip', 17.8, .5, 'happy'), L('mochi', 18.8, .6, 'purr'), L('pip', 19.6, .6, 'shock'), L('mochi', 20.2, .6, 'purr', B('😼⏸️', 480, 860, 520, 1040)),
+    L('pip', 17.8, .5, 'happy'), L('mochi', 18.8, .6, 'purr'), L('pip', 19.6, .6, 'shock'), L('mochi', 20.2, .6, 'purr', B('😼⏸️', 230, 1130, 460, 1300)),
   ];
   const sfx = [
     { t: 0.05, name: 'whoosh' }, { t: 0.35, name: 'pop' }, { t: 1.0, name: 'sparkle' },

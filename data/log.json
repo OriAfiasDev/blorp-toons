@@ -1895,7 +1895,8 @@
   "zernioPostId": "6b2a594771332d55bbdb5585",
   "mediaUrl": "https://media.zernio.com/media/1797937438798_620953bfb73b003f_ep23.mp4",
   "inPlaylists": [
-   "holidays"
+   "holidays",
+   "all"
   ],
   "thumbnail": "thumbs/ep23.jpg",
   "youtubeId": "HOfRKMVHw-M",
@@ -1963,7 +1964,8 @@
   "zernioPostId": "6b2a5949f27ca24c93c7ee2d",
   "mediaUrl": "https://media.zernio.com/media/1797937439705_13702c19bad39b29_ep24.mp4",
   "inPlaylists": [
-   "holidays"
+   "holidays",
+   "all"
   ],
   "thumbnail": "thumbs/ep24.jpg",
   "youtubeId": "LF_Mhvj8D_E",
@@ -2031,7 +2033,8 @@
   "zernioPostId": "6b2a58ad505c5e3e2dc713c8",
   "mediaUrl": "https://media.zernio.com/media/1797937270158_64468fd87a406d61_lf03.mp4",
   "inPlaylists": [
-   "episodes"
+   "episodes",
+   "all"
   ],
   "thumbnail": "thumbs/lf03.jpg",
   "youtubeId": "Z3AEnLb0oMQ",
@@ -2341,7 +2344,16 @@
   "playlist": "pip",
   "snapshots": [],
   "remakeOf": null,
-  "series": null
+  "series": null,
+  "status": "scheduled",
+  "publisher": "zernio",
+  "scheduledFor": "2026-12-25T23:00",
+  "zernioPostId": "6b2cfa98a9fc7a8b46ae67ea",
+  "mediaUrl": "https://media.zernio.com/media/1798109811243_36317c97556fa30b_ep28.mp4",
+  "inPlaylists": [
+   "pip"
+  ],
+  "thumbnail": "thumbs/ep28.jpg"
  },
  {
   "id": "lf05",

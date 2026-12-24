@@ -1,5 +1,11 @@
 # Learnings (newest first)
 
+## 2026-12-24: Daily run (runner thread)
+- **Three for three:** lf03 got 63 views in ~17 h; lf01 is at 69 and lf02 at 56. Every original lands 55–70 views within its first day, while all 8 Shorts since Dec 21 have 0–1. Signal is consistent now; the open question is only whether to replace a Short slot with a second original (suggested to Ori on Dec 23, no answer yet; plan unchanged until then).
+- Vertical couch scenes: a seated round character behind a couch front needs the front's top at least ~170 px below his feet line minus his face (front top 1360 with Pip at y 1340), or the mouth disappears.
+- A character standing beside the TV in a "types" segment must keep both arms off the other character's face: an arm reaching toward someone ends up across their head at s ~0.9.
+- Speech bubbles near the TV can hide the screen joke ("PAUSED"); put them below the screen.
+
 ## 2026-12-23: Daily run (runner thread)
 - **Originals are the channel now:** lf01 64 views in ~29 h, lf02 24 in ~17 h, while the 5 Shorts published since Dec 21 all sit at 0 and every Short since Dec 17 has 0–3. The compilation c01 is flat at 42. The daily 16:9 original is the best thing the channel makes; Shorts on a made-for-kids channel get almost no reach. Leaning: if lf03/lf04 hold this at 72 h, swap the 16:00 Short for a second daily original (or a 2nd compilation) from next week; keep one Short at 23:00 as a cheap test.
 - Night bedroom Shorts: with cam y 1060 (instead of 1140) a bed at floor 1250 sits in the middle of the frame and the top of the wall stays clear for the caption; a wall clock at world x ≤ 870 stays inside the 540 ± 420 visible width.

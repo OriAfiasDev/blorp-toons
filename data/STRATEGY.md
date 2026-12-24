@@ -39,6 +39,8 @@ Israel time (13:00 US Eastern) into the "Full Episodes" playlist. This also answ
 compilations: most long-form uploads are now new material. Measure: views at 72 h and subscribers per week for
 originals vs Shorts vs compilations; if originals win, lengthen them toward 4–6 minutes.
 
+**Dec 24 update (Ori's decision):** after four days the originals each had 55–70 views within a day, while every Short since Dec 21 had 0–1 views. From Dec 28 the 16:00 Short (weekend 17:00) becomes a second daily original: two originals a day (16:00/17:00 and 20:00), one Short at 23:00, compilation Saturday 15:00. Re-check after a week: if the 16:00 original holds the same views as the 20:00 one, keep it; if it cannibalizes, try moving it to the morning.
+
 ### 3a. Long-form "Blorp Toons Show" (weekly compilation)
 **Why.** A horizontal video is never a Short, so it competes in suggested videos, the home feed, the TV app and
 YouTube Kids, where families leave cartoons playing. AIR's 2026 notes on kids' channels: kids' viewing is moving
@@ -109,7 +111,7 @@ then PLAYBOOK section 6: a video that flops at 7 days gets one title change, log
 ## 6. Cadence and times
 - Shorts: two a day as now (weekday 23:00 and 16:00, weekend 17:00 and 16:00 Israel time = US after school / weekend
   late morning).
-- Long-form originals: one a day at 20:00 Israel time, `cadence.original` (section 3a0).
+- Long-form originals: one a day at 20:00 Israel time until Dec 27; from Dec 28 two a day (16:00 weekdays / 17:00 weekends, and 20:00), `cadence.original` (section 3a0). Shorts: one a day at 23:00 from Dec 28.
 - Long-form compilation: Saturday 15:00 Israel time (8:00 US Eastern), one a week, `cadence.longForm` in `data/config.json`.
   That puts long-form at about 1 in 15 uploads, far below AIR's range; raise to two a week once shows beat the
   Shorts on watch time (H12).

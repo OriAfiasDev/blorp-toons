@@ -11,7 +11,7 @@
     L('kid1', 3.0, .6, 'focus'), L('kid1', 4.6, .5, 'shock'), L('kid1', 5.2, .9, 'angry', B('😤', 640, 840, 560, 1000)),
     L('bo', 8.0, 1.0, 'scream'), L('bo', 10.2, .7, 'shock'), L('bo', 10.9, .7, 'laugh'),
     L('pip', 12.8, .6, 'talk', B('⬅️⬆️❗', 620, 820, 560, 980, 220)), L('pip', 14.0, .6, 'talk'), L('pip', 15.2, .7, 'scream'), L('bo', 16.0, .6, 'meh'),
-    L('pip', 17.8, .5, 'happy'), L('mochi', 18.8, .6, 'purr'), L('pip', 19.6, .6, 'shock'), L('mochi', 20.2, .6, 'purr', B('😼⏸️', 620, 820, 640, 980)),
+    L('pip', 17.8, .5, 'happy'), L('mochi', 18.8, .6, 'purr'), L('pip', 19.6, .6, 'shock'), L('mochi', 20.2, .6, 'purr', B('😼⏸️', 480, 860, 520, 1040)),
   ];
   const sfx = [
     { t: 0.05, name: 'whoosh' }, { t: 0.35, name: 'pop' }, { t: 1.0, name: 'sparkle' },
@@ -52,7 +52,7 @@
     drawChar(ctx, 'bo', { x: 730, y: 1460, s: .95, expr: won ? (t >= 10.8 ? 'laugh' : 'shock') : (mash ? 'focus' : 'happy'), look: [-1, -.1], mouth: talk('bo'), sweat: mash ? 1 : 0,
       tilt: mash ? Math.sin(t * 40) * .04 : 0, hl: won ? [-200, -400] : [-70 + (mash ? Math.sin(t * 50) * 20 : 0), -200], hr: won ? [200, -400] : [70 + (mash ? Math.cos(t * 47) * 20 : 0), -200],
       held: !won ? (c, a, b) => controller(c, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2, .8, 0) : null });
-    if (mash) for (let i = 0; i < 6; i++) { const k = ((t * 3 + i / 6) % 1); emo(ctx, ['🅰️', '🅱️', '⬆️', '⬇️'][i % 4], 730 + Math.cos(i * 1.1) * 220 * k, 1150 - k * 260, 46, 0, 1 - k); }
+    if (mash) for (let i = 0; i < 6; i++) { const k = ((t * 3 + i / 6) % 1); emo(ctx, ['🅰️', '🅱️', '⬆️', '⬇️'][i % 4], 560 - Math.abs(Math.cos(i * 1.1)) * 260 * k, 1330 - k * 300, 46, 0, 1 - k); }
     pill(ctx, 'HOW?! 😂', t, 10.3, 12.0, 360);
     drawBubbles(ctx);
   }
@@ -61,12 +61,12 @@
     const fail = t >= 15.0;
     room(ctx, t, fail ? game('OOPS', '#ff3d5a') : (c, w, h) => { c.fillStyle = '#2bd47d'; c.fillRect(0, h * .65, w, h * .35); emo(c, '🏃', w * .35, h * .6, 60); emo(c, '🕳️', w * .7, h * .75, 60); });
     // Bo plays sitting on the left, Pip stands behind, pointing and shouting
-    drawChar(ctx, 'bo', { x: 620, y: 1470, s: .9, expr: t >= 15.8 ? 'meh' : 'focus', look: t >= 15.8 ? [1, -.2] : [-1, -.2], mouth: talk('bo'), hl: [-70, -200], hr: [70, -200],
+    drawChar(ctx, 'bo', { x: 470, y: 1470, s: .9, expr: t >= 15.8 ? 'meh' : 'focus', look: t >= 15.8 ? [1, -.2] : [-1, -.2], mouth: talk('bo'), hl: [-70, -200], hr: [70, -200],
       held: (c, a, b) => controller(c, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2, .75, 0) });
     const pt = Math.floor(t * 2.5) % 3;
-    drawChar(ctx, 'pip', { x: 880, y: 1450, s: .95, expr: fail ? 'shock' : 'angry', look: [-1, -.3], mouth: talk('pip'),
-      hl: [-230, [-200, -320, -120][pt]], hr: [160, -140], tilt: -.08 });
-    if (!fail) for (let i = 0; i < 3; i++) if (Math.floor(t * 2.5 + i) % 2) emo(ctx, ['⬅️', '⬆️', '❗'][i], 600 + i * 80, 1000 - i * 30, 50);
+    drawChar(ctx, 'pip', { x: 780, y: 1450, s: .95, expr: fail ? 'shock' : 'angry', look: [-1, -.3], mouth: talk('pip'),
+      hl: [-190, [-260, -340, -220][pt]], hr: [160, -140], tilt: -.08 });
+    if (!fail) for (let i = 0; i < 3; i++) if (Math.floor(t * 2.5 + i) % 2) emo(ctx, ['⬅️', '⬆️', '❗'][i], 560 + i * 80, 950 - i * 30, 50);
     pill(ctx, 'JUMP! NO, LEFT! 😫', t, 13.0, 15.0, 600);
     pill(ctx, 'YOU PLAY THEN 🙄', t, 15.8, 16.8, 560);
     drawBubbles(ctx);
@@ -77,11 +77,11 @@
     room(ctx, t, paused ? game('⏸ PAUSED', '#fff') : (c, w, h) => { c.fillStyle = '#2bd47d'; c.fillRect(0, h * .65, w, h * .35); emo(c, '🏎️', w * .3 + Math.sin(t * 4) * 50, h * .6, 60); });
     // Pip plays sitting; he sets the controller down for a second; Mochi lies down right on it
     const set = t >= 17.8;
-    drawChar(ctx, 'pip', { x: 820, y: 1460, s: .95, expr: t >= 19.6 ? 'shock' : 'happy', look: t >= 18.6 ? [-1, .6] : [-1, -.1], mouth: talk('pip'), hl: [-140, -110], hr: set ? [150, -110] : [60, -110],
+    drawChar(ctx, 'pip', { x: 770, y: 1460, s: .95, expr: t >= 19.6 ? 'shock' : 'happy', look: t >= 18.6 ? [-1, .6] : [-1, -.1], mouth: talk('pip'), hl: [-140, -110], hr: set ? [150, -110] : [60, -110],
       held: !set ? (c, a, b) => controller(c, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2, .75, 0) : null });
-    if (set) controller(ctx, 580, 1450, .75, 0);
+    if (set) controller(ctx, 520, 1450, .75, 0);
     if (t >= 18.2) {
-      const mx = keys(t, [[18.2, 160], [18.8, 580, E.out]]);
+      const mx = keys(t, [[18.2, 160], [18.8, 520, E.out]]);
       drawChar(ctx, 'mochi', { x: mx, y: t >= 18.8 ? 1450 : 1470, s: .8, expr: t >= 20.0 ? 'smug' : (t >= 18.8 ? 'sleepy' : 'happy'), look: [1, .2], squash: t >= 18.8 ? .25 : 0, step: t < 18.8 ? t * 3 : 0 });
     }
     if (t >= 19.0 && t < 19.4) burst(ctx, 380, 860, 120 * pop(t, 19.0, .2), '#ffe14d', 8);

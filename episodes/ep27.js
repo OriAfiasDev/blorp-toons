@@ -48,8 +48,8 @@
     });
   }
   function couch(ctx, front) {
-    if (!front) { rr(ctx, 560, 1150, 440, 190, 50); inkFill(ctx, '#ff6b81', 10); }
-    else { rr(ctx, 520, 1320, 520, 130, 40); inkFill(ctx, '#ff7f92', 10); rr(ctx, 500, 1250, 90, 200, 40); inkFill(ctx, '#e8566c', 9); rr(ctx, 960, 1250, 90, 200, 40); inkFill(ctx, '#e8566c', 9); }
+    if (!front) { rr(ctx, 500, 1150, 440, 190, 50); inkFill(ctx, '#ff6b81', 10); }
+    else { rr(ctx, 470, 1360, 500, 100, 40); inkFill(ctx, '#ff7f92', 10); rr(ctx, 440, 1290, 90, 170, 40); inkFill(ctx, '#e8566c', 9); rr(ctx, 900, 1290, 90, 170, 40); inkFill(ctx, '#e8566c', 9); }
   }
 
   function scene(ctx, t) {
@@ -57,15 +57,15 @@
     couch(ctx, false);
     const asleep = t >= 5.6 && t < 11.4, holding = t < 5.6;
     const expr = t < BAR ? 'joy' : t < WAIT ? 'shock' : t < 5.2 ? 'meh' : t < STUCK ? 'sleepy' : t < 7.8 ? 'nervous' : asleep ? 'sleepy' : t < 12.0 ? 'shock' : 'cry';
-    drawChar(ctx, 'pip', { x: 780, y: 1400, s: .95, noFeet: true, noShadow: true, expr, look: asleep ? [0, .3] : [-1, -.1], mouth: talk('pip'), tilt: asleep ? -.3 : 0,
+    drawChar(ctx, 'pip', { x: 715, y: 1340, s: .95, noFeet: true, noShadow: true, expr, look: asleep ? [0, .3] : [-1, -.1], mouth: talk('pip'), tilt: asleep ? -.3 : 0,
       hl: holding ? [-60, -100] : [-150, -60], hr: holding ? [60, -100] : [150, -60], sweat: t >= STUCK && t < DONE ? 1 : 0,
       held: holding ? (c, a, b) => controller(c, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2, .7, 0) : null });
     couch(ctx, true);
     // cobwebs and dust grow while he waits
-    if (t >= 4.0 && t < 11.4) { const k = Math.min(1, prog(t, 4.0, 7.6)); emo(ctx, '🕸️', 610, 1110, 110 * k, 0, .9); emo(ctx, '🕸️', 960, 1130, 90 * k, .4, .9); }
-    if (asleep) for (let i = 0; i < 2; i++) { const k = ((t - 5.6) * .6 + i / 2) % 1; emo(ctx, '💤', 880 + k * 100, 1060 - k * 160, 50, 0, 1 - k); }
+    if (t >= 4.0 && t < 11.4) { const k = Math.min(1, prog(t, 4.0, 7.6)); emo(ctx, '🕸️', 540, 1100, 110 * k, 0, .9); emo(ctx, '🕸️', 900, 1120, 90 * k, .4, .9); }
+    if (asleep) for (let i = 0; i < 2; i++) { const k = ((t - 5.6) * .6 + i / 2) % 1; emo(ctx, '💤', 800 + k * 100, 1000 - k * 160, 50, 0, 1 - k); }
     // the controller drops to the floor when he falls asleep; Mochi walks over it at the twist
-    const cx = 640, cy = 1470;
+    const cx = 470, cy = 1500;
     if (!holding) controller(ctx, cx, cy, .8, .15);
     if (t >= TWIST) {
       const mx = keys(t, [[TWIST, 1100], [TWIST + .5, cx + 10, E.out]]);

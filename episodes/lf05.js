@@ -119,9 +119,9 @@
     stack(ctx, n, 960, wob, t);
     // a chair for Pip to stand on at the end
     const onChair = t >= 37.6;
-    if (onChair) chair(ctx, 1180, -1);
-    drawChar(ctx, 'bo', { x: 700, y: GY, s: .9, expr: t >= 36 ? 'nervous' : 'focus', look: [1, -.4], hl: [60, -330], hr: [180, -330], held: t < 36 ? (c, a, b) => pillow(c, 120, -320, 160, 70, PCOL[(Math.floor(t) + 3) % 8]) : null });
-    drawChar(ctx, 'pip', { x: onChair ? 1180 : 1240, y: onChair ? 720 : GY, s: .85, noShadow: onChair, expr: t >= 40.2 ? 'joy' : (onChair ? 'focus' : 'laugh'), look: [-1, -.5],
+    if (onChair) chair(ctx, 1270, -1);
+    drawChar(ctx, 'bo', { x: 700, y: GY, s: .9, expr: t >= 36 ? 'nervous' : 'focus', look: [1, -.4], hl: [100, -180], hr: [210, -180], held: t < 36 ? (c, a, b) => pillow(c, 155, -150, 160, 70, PCOL[(Math.floor(t) + 3) % 8]) : null });
+    drawChar(ctx, 'pip', { x: onChair ? 1270 : 1260, y: onChair ? 720 : GY, s: .85, noShadow: onChair, expr: t >= 40.2 ? 'joy' : (onChair ? 'focus' : 'laugh'), look: [-1, -.5],
       hl: onChair && t < 40.2 ? [-230, -330] : [-150, -300], hr: [150, -300], held: onChair && t < 39.6 ? (c, a) => pillow(c, a[0] - 60, a[1] + 20, 150, 60, PCOL[2]) : null });
     if (t >= 40.2) for (let i = 0; i < 5; i++) emo(ctx, '✨', 960 + Math.cos(t * 3 + i) * 220, GY - 9 * 78 + Math.sin(t * 3 + i) * 60, 44);
     pill(ctx, 'HIGHER! HIGHER! ⬆️', t, 28.0, 34.0, 600);
@@ -134,17 +134,17 @@
     const fall = t >= 46.2;
     const k = Math.min(1, prog(t, 46.2, 47.0));
     if (!fall) stack(ctx, 9, 960, Math.sin(t * 7) * (1 + prog(t, 44, 46.2) * 4), t);
-    // the brothers on each side, then buried under the pillows
     const buried = fall && t < 52.0;
-    if (!buried) {
-      drawChar(ctx, 'bo', { x: t >= 52 ? 1240 : 700, y: GY, s: .9, expr: t >= 52.8 ? 'laugh' : 'nervous', look: [1, -.6], hl: t >= 56 ? [-150, -150] : [-150, -300], hr: t >= 56 ? [180, -230] : [150, -300],
-        held: t >= 56 ? (c, a, b) => { rr(c, b[0] - 10, b[1] - 80, 130, 100, 6); inkFill(c, '#fff8e8', 6); } : null });
-      drawChar(ctx, 'pip', { x: t >= 52 ? 760 : 1240, y: GY, s: .85, expr: t >= 52.2 ? 'laugh' : 'nervous', look: [-1, -.6], sweat: t < 46.2 ? 1 : 0, hl: [-150, -300], hr: [150, -300] });
-    }
     if (fall) for (let i = 0; i < 9; i++) {
       const tx = 600 + hash(i) * 720, ty = GY + 20 - hash(i + 4) * 120;
       const x = lerp(960 + Math.sin(i * 1.7) * 18, tx, E.out(k)), y = lerp(GY + 10 - i * 78, ty, E.in(k));
       if (t < 52.0 || hash(i + 9) > .3) pillow(ctx, t >= 52 ? lerp(tx, tx + (tx - 960) * .3, prog(t, 52, 52.4)) : x, y, 220, 80, PCOL[i % 8], lerp(0, (hash(i + 2) - .5) * 1.6, k));
+    }
+    // the brothers on each side, then buried under the pillows
+    if (!buried) {
+      drawChar(ctx, 'bo', { x: t >= 52 ? 1240 : 700, y: GY, s: .9, expr: t >= 52.8 ? 'laugh' : 'nervous', look: [1, -.6], hl: t >= 56 ? [-150, -150] : [-150, -300], hr: t >= 56 ? [180, -230] : [150, -300],
+        held: t >= 56 ? (c, a, b) => { rr(c, b[0] - 10, b[1] - 80, 130, 100, 6); inkFill(c, '#fff8e8', 6); } : null });
+      drawChar(ctx, 'pip', { x: t >= 52 ? 760 : 1240, y: GY, s: .85, expr: t >= 52.2 ? 'laugh' : 'nervous', look: [-1, -.6], sweat: t < 46.2 ? 1 : 0, hl: [-150, -300], hr: [150, -300] });
     }
     if (buried) { for (const ex of [760, 1180]) { ell(ctx, ex - 18, GY - 160, 12, 16); ctx.fillStyle = '#2b2842'; ctx.fill(); ell(ctx, ex + 18, GY - 160, 12, 16); ctx.fill(); } }
     if (fall && t < 46.6) burst(ctx, 960, GY - 200, 260 * pop(t, 46.2, .2), '#ffe14d', 12);
@@ -223,7 +223,7 @@
     ctx.fillStyle = 'rgba(27,21,48,.85)';
     if (t >= 117.4 && t < 121.6) { const fl = Math.sin(t * 8) * 30; ctx.beginPath(); ctx.moveTo(960, 420); ctx.quadraticCurveTo(860, 330 - fl, 780, 380); ctx.quadraticCurveTo(870, 400, 960, 440); ctx.quadraticCurveTo(1050, 400, 1140, 380); ctx.quadraticCurveTo(1060, 330 - fl, 960, 420); ctx.fill(); }
     if (t >= 122.4 && t < 125.4) { ell(ctx, 960, 420, 120, 80); ctx.fill(); ell(ctx, 1060, 450, 70, 40); ctx.fill(); ctx.beginPath(); ctx.moveTo(900, 360); ctx.lineTo(880, 260 + Math.sin(t * 6) * 20); ctx.lineTo(950, 350); ctx.fill(); }
-    drawChar(ctx, 'pip', { x: 620, y: GY + 40, s: .95, expr: t >= 126.4 ? 'laugh' : (t >= 117 ? 'joy' : 'happy'), look: [1, -.5], hl: [100, -260], hr: [180, -220], held: (c, a, b) => emo(c, '🔦', b[0] + 20, b[1] - 10, 60, -.6) });
+    drawChar(ctx, 'pip', { x: 620, y: GY + 40, s: .95, expr: t >= 126.4 ? 'laugh' : (t >= 117 ? 'joy' : 'happy'), look: [1, -.5], hl: [130, -110], hr: [200, -90], held: (c, a, b) => emo(c, '🔦', b[0] + 20, b[1] - 10, 60, -.6) });
     drawChar(ctx, 'bo', { x: 1320, y: GY + 40, s: .9, expr: t >= 119.6 ? 'laugh' : 'happy', look: [-1, -.5], hl: [-150, -200], hr: [150, -200], held: (c, a, b) => emo(c, '🍿', a[0] - 10, a[1] - 30, 70) });
     if (t >= 125.0) { const p = E.back(prog(t, 125.0, 125.4)); drawChar(ctx, 'mochi', { x: 960, y: lerp(1200, GY + 50, p), s: .8, expr: 'smug', look: [0, -.4] }); }
     pill(ctx, 'SHADOW STORIES 🔦', t, 117.0, 123.0, 560);

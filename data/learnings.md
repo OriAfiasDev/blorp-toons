@@ -1,5 +1,11 @@
 # Learnings (newest first)
 
+## 2026-12-25: Daily run (runner thread)
+- **lf03 is the first breakout:** 132 views in ~41 h, double any other video. lf01 76, lf02 59, lf04 57 in ~17 h, c01 43. Shorts: ep24 ("Types of kids WAITING for Santa") reached 12, the first Short since Dec 17 above 3; the rest of Dec 21 on stay at 0–2. Second daily original starts Mon Dec 28 as approved.
+- Vertical Shorts: a teddy hugged "at the chest" (hands at local y −160, prop at −150) still covers a round character's mouth; hug it low (hands −70, prop −40).
+- "Types" segments with cam z 1.28: a character at world x 900 is cut at the right edge; keep everyone at x 120–860 even when the scene has a table on the right.
+- Landscape cleaning scenes: a mop drawn from the left hand to the right hand crosses the face; draw it from the outer hand down to the floor only.
+
 ## 2026-12-24: Daily run (runner thread)
 - **Three for three:** lf03 got 63 views in ~17 h; lf01 is at 69 and lf02 at 56. Every original lands 55–70 views within its first day, while all 8 Shorts since Dec 21 have 0–1. Signal is consistent now; the open question is only whether to replace a Short slot with a second original (suggested to Ori on Dec 23, no answer yet; plan unchanged until then).
 - Vertical couch scenes: a seated round character behind a couch front needs the front's top at least ~170 px below his feet line minus his face (front top 1360 with Pip at y 1340), or the mouth disappears.

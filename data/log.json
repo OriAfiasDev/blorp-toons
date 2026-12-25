@@ -2092,7 +2092,7 @@
   "snapshots": [],
   "remakeOf": null,
   "series": null,
-  "status": "scheduled",
+  "status": "published",
   "publisher": "zernio",
   "scheduledFor": "2026-12-24T16:00",
   "zernioPostId": "6b2ba9e22858477598da1227",
@@ -2100,7 +2100,11 @@
   "inPlaylists": [
    "holidays"
   ],
-  "thumbnail": "thumbs/ep25.jpg"
+  "thumbnail": "thumbs/ep25.jpg",
+  "youtubeId": "6fW7CH2LlbU",
+  "youtubeUrl": "https://www.youtube.com/watch?v=6fW7CH2LlbU",
+  "publishedAt": "2026-12-24T14:00:34+00:00",
+  "liveTitle": "When you're TOO EXCITED to sleep 🎄"
  },
  {
   "id": "ep26",
@@ -2155,7 +2159,7 @@
   "snapshots": [],
   "remakeOf": null,
   "series": null,
-  "status": "scheduled",
+  "status": "published",
   "publisher": "zernio",
   "scheduledFor": "2026-12-24T23:00",
   "zernioPostId": "6b2ba81d7b9c17a2917de7dd",
@@ -2163,7 +2167,11 @@
   "inPlaylists": [
    "holidays"
   ],
-  "thumbnail": "thumbs/ep26.jpg"
+  "thumbnail": "thumbs/ep26.jpg",
+  "youtubeId": "VixBA-SW6TE",
+  "youtubeUrl": "https://www.youtube.com/watch?v=VixBA-SW6TE",
+  "publishedAt": "2026-12-24T21:00:11+00:00",
+  "liveTitle": "Types of kids on CHRISTMAS MORNING 🎄"
  },
  {
   "id": "lf04",
@@ -2220,7 +2228,7 @@
   "snapshots": [],
   "thumbnailFrame": 38.0,
   "playlist": "episodes",
-  "status": "scheduled",
+  "status": "published",
   "publisher": "zernio",
   "scheduledFor": "2026-12-24T20:00",
   "zernioPostId": "6b2ba964068e51036791bc45",
@@ -2228,7 +2236,11 @@
   "inPlaylists": [
    "episodes"
   ],
-  "thumbnail": "thumbs/lf04.jpg"
+  "thumbnail": "thumbs/lf04.jpg",
+  "youtubeId": "3f0fG8xXEQU",
+  "youtubeUrl": "https://www.youtube.com/watch?v=3f0fG8xXEQU",
+  "publishedAt": "2026-12-24T18:00:00+00:00",
+  "liveTitle": "Pip and the Tangled Lights | Funny Cartoon for Kids"
  },
  {
   "id": "ep27",

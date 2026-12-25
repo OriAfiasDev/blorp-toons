@@ -144,7 +144,7 @@
     drawChar(ctx, 'pip', { x: 380, y: GY, s: .9, expr: t >= 72.4 ? 'laugh' : (boom ? (covered ? 'scream' : 'shock') : 'focus'), look: boom ? [1, -.4] : [-1, .3], hl: boom ? [-200, -330] : [-150, -150], hr: boom ? [200, -330] : [120, -230] });
     drawChar(ctx, 'bo', { x: 1560, y: GY, s: .9, expr: t >= 72.4 ? 'laugh' : (boom ? 'shock' : 'focus'), look: boom ? [-1, -.4] : [1, .3], hl: boom ? [-200, -380] : [-120, -230], hr: boom ? [200, -380] : [150, -150],
       held: !boom ? (c, a) => { rr(c, a[0] - 110, a[1] - 80, 140, 100, 6); inkFill(c, '#3a86ff', 6); } : null });
-    if (covered) for (let i = 0; i < 10; i++) { const x = i < 5 ? 380 : 1560; ell(ctx, x + (hash(i) - .5) * 260, GY - 40 - hash(i + 2) * 80, 60, 34); ctx.fillStyle = i % 3 ? '#fff' : '#ffd1e6'; ctx.fill(); }
+    if (covered) for (let i = 0; i < 10; i++) { const x = i < 5 ? 380 : 1560; ell(ctx, x + (hash(i) - .5) * 300, GY - 5 - hash(i + 2) * 30, 60, 30); ctx.fillStyle = i % 3 ? '#fff' : '#ffd1e6'; ctx.fill(); }
     if (boom && t < 66.4) burst(ctx, VX, TY - 260, 300 * pop(t, 66.0, .2), '#ffe14d', 14);
     if (t >= 64.6 && t < 65.2) mark(ctx, '!', 1200, 380, 90, 64.6, '#ffe14d', .2);
     pill(ctx, 'BOOM! 🌋', t, 66.2, 70.0, 340);
@@ -159,8 +159,8 @@
     const left = 1 - prog(t, 81, 92.6);
     if (left > 0) foam(ctx, VX, TY - 240, 40 * left, left, t);
     // Pip mops on the left, Bo wipes the table on the right
-    drawChar(ctx, 'pip', { x: lerp(300, 700, (Math.sin(t * 1.2) + 1) / 2), y: GY, s: .9, expr: t >= 93.2 && t < 95 ? 'shock' : (t >= 95 ? 'nervous' : 'focus'), look: t >= 93 ? [1, -.2] : [1, .5], sweat: t >= 93 ? 1 : 0, hl: [100, -200], hr: [200, -150],
-      held: t < 93 ? (c, a, b) => { c.beginPath(); c.moveTo(a[0], a[1] - 40); c.lineTo(b[0] + 80, b[1] + 160); inkLine(c, 10, '#8a5a3b'); rr(c, b[0] + 40, b[1] + 150, 120, 40, 12); inkFill(c, '#9be3ff', 6); } : null });
+    drawChar(ctx, 'pip', { x: lerp(300, 700, (Math.sin(t * 1.2) + 1) / 2), y: GY, s: .9, expr: t >= 93.2 && t < 95 ? 'shock' : (t >= 95 ? 'nervous' : 'focus'), look: t >= 93 ? [1, -.2] : [1, .5], sweat: t >= 93 ? 1 : 0, hl: [-150, -150], hr: [170, -80],
+      held: t < 93 ? (c, a, b) => { c.beginPath(); c.moveTo(b[0], b[1] - 30); c.lineTo(b[0] + 70, b[1] + 150); inkLine(c, 10, '#8a5a3b'); rr(c, b[0] + 20, b[1] + 140, 120, 40, 12); inkFill(c, '#9be3ff', 6); } : null });
     drawChar(ctx, 'bo', { x: 1380, y: GY, s: .9, expr: t >= 93.2 ? 'nervous' : 'focus', look: t >= 93 ? [-1, -.2] : [-1, .4], sweat: t >= 93 ? 1 : 0, hl: t < 93 ? [-230 + Math.sin(t * 6) * 40, -260] : [-150, -150], hr: [150, -150],
       held: t < 93 ? (c, a) => { rr(c, a[0] - 40, a[1] - 20, 80, 40, 10); inkFill(c, '#ffe14d', 5); } : null });
     if (t >= 92.6 && t < 93.4) for (let i = 0; i < 5; i++) emo(ctx, '✨', 600 + i * 180, 700 + Math.sin(t * 8 + i) * 20, 50);

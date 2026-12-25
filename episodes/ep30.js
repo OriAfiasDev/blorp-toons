@@ -87,7 +87,7 @@
     if (!popped) balloon(ctx, 560, 1000, '#3a86ff', 1.2, 280); else { burst(ctx, 560, 1000, 160 * pop(t, 18.6, .2), '#3a86ff', 10); for (let i = 0; i < 6; i++) { ctx.save(); ctx.translate(560 + Math.cos(i) * 140 * Math.min(1, (t - 18.6) * 4), 1000 + Math.sin(i * 2) * 100 * Math.min(1, (t - 18.6) * 4)); ctx.rotate(i); rr(ctx, -14, -8, 28, 16, 4); ctx.fillStyle = '#3a86ff'; ctx.fill(); ctx.restore(); } }
     const jump = popped && t < 19.8 ? Math.sin(prog(t, 18.6, 19.4) * Math.PI) * 180 : 0;
     drawChar(ctx, 'pip', { x: 300, y: 1450 - jump, s: .9, expr: popped ? (t >= 20.2 ? 'laugh' : 'shock') : 'happy', look: [1, -.2], mouth: talk('pip'), hl: popped ? [-200, -330] : [-140, -120], hr: popped ? [200, -330] : [140, -120], noShadow: jump > 10 });
-    drawChar(ctx, 'bo', { x: 900, y: 1460 - jump * .8, s: .85, expr: popped ? (t >= 20.2 ? 'laugh' : 'shock') : 'happy', look: [-1, -.2], mouth: talk('bo'), hl: popped ? [-200, -380] : [-140, -150], hr: popped ? [200, -380] : [140, -150], noShadow: jump > 10 });
+    drawChar(ctx, 'bo', { x: 830, y: 1460 - jump * .8, s: .8, expr: popped ? (t >= 20.2 ? 'laugh' : 'shock') : 'happy', look: [-1, -.2], mouth: talk('bo'), hl: popped ? [-200, -380] : [-140, -150], hr: popped ? [200, -380] : [140, -150], noShadow: jump > 10 });
     // Mochi on the table edge reaching for the balloon string with a claw
     drawChar(ctx, 'mochi', { x: 560, y: 1300, s: .7, expr: popped ? (t >= 20.0 ? 'smug' : 'joy') : 'evil', look: [0, -1], noShadow: true, hl: [-120, -200], hr: t >= 18.0 && !popped ? [60, -330] : [120, -200] });
     drawBubbles(ctx);

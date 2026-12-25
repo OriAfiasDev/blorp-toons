@@ -58,7 +58,7 @@
       const cur = TOYS.filter(([, t0, tx]) => tx === 0 ? t >= t0 : (t >= t0 && t < t0 + 1.2)).pop();
       if (cur && (cur[2] === 0 || t < cur[1] + 1.2)) { hl = [-70, -300]; hr = [70, -300]; held = (c) => emo(c, cur[0], 0, -390, 100, Math.sin(t * 6) * .2); }
     }
-    if (t >= 6.0 && t < MOM2) { hl = [-120, -160]; hr = [120, -160]; held = (c) => emo(c, '🧸', 0, -150, 120); }
+    if (t >= 6.0 && t < MOM2) { hl = [-110, -70]; hr = [110, -70]; held = (c) => emo(c, '🧸', 0, -40, 110); }
     drawChar(ctx, 'pip', { x, y: GY, s: 1.0, expr, look: t < START || (t >= MOM2 && t < SPEED) ? [-1, 0] : [1, .2], mouth: talk('pip'), sweat: clean || (t >= MOM2 && t < CLEAN) ? 1 : 0,
       step: sweep ? t * 6 : 0, tilt: sweep ? .15 : 0, hl, hr, held });
     if (sweep) speedLines(ctx, 1150, 1500, 1, t);

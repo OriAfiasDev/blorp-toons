@@ -1,5 +1,12 @@
 # Learnings (newest first)
 
+## 2026-12-26: Daily run (runner thread)
+- Originals settle around 130–140 views: lf04 141 (~41 h), lf03 133 (flat since yesterday at 132). lf05 (Christmas Day 20:00) has only 21 in ~17 h, well below the 55–60 the others had at that age; a holiday evening may be a weak slot, so watch it before reading more into it.
+- **"Types of kids" are the only Shorts with any reach:** ep26 21 and ep24 14, while every "When you..." Short since Dec 21 is at 0–9. When the cadence drops to one Short a day (Mon Dec 28), keep that Short a "Types of kids".
+- Voice moods: audio.py knows talk, happy, angry, question, sad, whisper, laugh, shock, scream, cry, shush, gasp (and purr/meow/evil for Mochi). Any other mood (e.g. "snore") falls back to babble; for a sleeping character use no line, only SFX.
+- A rotated prop held on a tilted character drifts off the head; keep the extra rotation under ~0.2.
+- Landscape originals with a big sign above a stand: put story pills at y 74 so they don't sit on the sign.
+
 ## 2026-12-25: Daily run (runner thread)
 - **lf03 is the first breakout:** 132 views in ~41 h, double any other video. lf01 76, lf02 59, lf04 57 in ~17 h, c01 43. Shorts: ep24 ("Types of kids WAITING for Santa") reached 12, the first Short since Dec 17 above 3; the rest of Dec 21 on stay at 0–2. Second daily original starts Mon Dec 28 as approved.
 - Vertical Shorts: a teddy hugged "at the chest" (hands at local y −160, prop at −150) still covers a round character's mouth; hug it low (hands −70, prop −40).

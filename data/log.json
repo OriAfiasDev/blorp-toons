@@ -2685,7 +2685,15 @@
   "snapshots": [],
   "remakeOf": null,
   "series": null,
-  "status": "draft"
+  "status": "scheduled",
+  "publisher": "zernio",
+  "scheduledFor": "2026-12-27T17:00",
+  "zernioPostId": "6b2f9dafd7131ee5ff46c3b9",
+  "mediaUrl": "https://media.zernio.com/media/1798282606233_20e95c12566fb8f2_ep31.mp4",
+  "inPlaylists": [
+   "siblings"
+  ],
+  "thumbnail": "thumbs/ep31.jpg"
  },
  {
   "id": "ep32",
@@ -2739,7 +2747,15 @@
   "snapshots": [],
   "remakeOf": null,
   "series": null,
-  "status": "draft"
+  "status": "scheduled",
+  "publisher": "zernio",
+  "scheduledFor": "2026-12-27T23:00",
+  "zernioPostId": "6b2f9db4cf29c6eee1664284",
+  "mediaUrl": "https://media.zernio.com/media/1798282607147_faa6988a0c80375c_ep32.mp4",
+  "inPlaylists": [
+   "holidays"
+  ],
+  "thumbnail": "thumbs/ep32.jpg"
  },
  {
   "id": "lf07",
@@ -2799,6 +2815,14 @@
   "snapshots": [],
   "thumbnailFrame": 91.4,
   "playlist": "episodes",
-  "status": "draft"
+  "status": "scheduled",
+  "publisher": "zernio",
+  "scheduledFor": "2026-12-27T20:00",
+  "zernioPostId": "6b2f9db1a83c16ccea2cdbe4",
+  "mediaUrl": "https://media.zernio.com/media/1798282608082_63c52ae82bd50dff_lf07.mp4",
+  "inPlaylists": [
+   "episodes"
+  ],
+  "thumbnail": "thumbs/lf07.jpg"
  }
 ]

@@ -2296,7 +2296,7 @@
   "snapshots": [],
   "remakeOf": null,
   "series": null,
-  "status": "scheduled",
+  "status": "published",
   "publisher": "zernio",
   "scheduledFor": "2026-12-25T16:00",
   "zernioPostId": "6b2cfa3e9a59e4033bce3adf",
@@ -2304,7 +2304,11 @@
   "inPlaylists": [
    "pip"
   ],
-  "thumbnail": "thumbs/ep27.jpg"
+  "thumbnail": "thumbs/ep27.jpg",
+  "youtubeId": "gChtdNuBOR0",
+  "youtubeUrl": "https://www.youtube.com/watch?v=gChtdNuBOR0",
+  "publishedAt": "2026-12-25T14:00:11+00:00",
+  "liveTitle": "When the game UPDATE takes forever 🎮"
  },
  {
   "id": "ep28",
@@ -2360,7 +2364,7 @@
   "snapshots": [],
   "remakeOf": null,
   "series": null,
-  "status": "scheduled",
+  "status": "published",
   "publisher": "zernio",
   "scheduledFor": "2026-12-25T23:00",
   "zernioPostId": "6b2cfa98a9fc7a8b46ae67ea",
@@ -2368,7 +2372,11 @@
   "inPlaylists": [
    "pip"
   ],
-  "thumbnail": "thumbs/ep28.jpg"
+  "thumbnail": "thumbs/ep28.jpg",
+  "youtubeId": "MiP9wosWhsY",
+  "youtubeUrl": "https://www.youtube.com/watch?v=MiP9wosWhsY",
+  "publishedAt": "2026-12-25T21:00:01+00:00",
+  "liveTitle": "Types of kids playing VIDEO GAMES 🎮"
  },
  {
   "id": "lf05",
@@ -2425,7 +2433,7 @@
   "snapshots": [],
   "thumbnailFrame": 78.6,
   "playlist": "episodes",
-  "status": "scheduled",
+  "status": "published",
   "publisher": "zernio",
   "scheduledFor": "2026-12-25T20:00",
   "zernioPostId": "6b2cfa40d0af491e160b4823",
@@ -2433,7 +2441,11 @@
   "inPlaylists": [
    "episodes"
   ],
-  "thumbnail": "thumbs/lf05.jpg"
+  "thumbnail": "thumbs/lf05.jpg",
+  "youtubeId": "baygMI1lvvM",
+  "youtubeUrl": "https://www.youtube.com/watch?v=baygMI1lvvM",
+  "publishedAt": "2026-12-25T18:00:34+00:00",
+  "liveTitle": "Pip and the Giant Pillow Fort | Funny Cartoon for Kids"
  },
  {
   "id": "ep29",

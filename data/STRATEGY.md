@@ -20,36 +20,54 @@ YouTube refused them (channel not allowed custom thumbnails); YouTube picked fra
 by phone on Dec 26; a test right after still got 403 "doesn't have permissions to upload and set custom video
 thumbnails". YouTube can take up to 24 h to switch the feature on after verification ([Ayrshare help][ayr]).
 
-**The plan, ranked by expected effect (all reversible, all in the daily run from Dec 27):**
-1. **Designed thumbnails on every long video.** Each `lfNN` carries `EPISODE.thumb`: the episode's key moment,
+**Studio data for lf04 "Tangled Lights" (Ori's screenshots, Dec 26, at ~41 h; raw notes in `data/metrics/studio_2026-12-26_lf04.md`):**
+2.9K thumbnail impressions, almost all in the first ~20 h, then none; click rate 3.8 % (with YouTube's auto frame,
+not our thumbnail); 97.9 % of views from Suggested, next to kids' **maze and puzzle videos** ("Cartoon Maze Escape!",
+"Which Exit Leads Out? 18 Sloth Mazes", "What's Under Blok's Hat? 12 Rooms") plus Snoopy and Upin & Ipin;
+average view duration 0:42 of 2:16 (31 %), **only 33 % still watching at 0:30**, then fairly flat; watch time 52 % TV
+(co-viewing 1.36), 27 % tablet, 21 % phone; US 15.6 %, Brazil 9.2 %. So the click is not the main problem: the test
+stops because two thirds of viewers leave in the first 30 seconds, where the old 8 s title card sat. Those who stay,
+stay. This moves the opening to the top of the plan and adds a puzzle format that fits the videos YouTube already
+shows us next to.
+
+**The plan, ranked by expected effect (all reversible, all in the daily run from Dec 27; reordered after the Studio data):**
+1. **The first 30 seconds (cold open).** No title card; frame 1 is already the story and the goal is clear by 5 s
+   (Pip wants X, Y is in the way); something visibly happens every 4–6 s in the first 30 s (a pop, a chase, a reveal,
+   a funny fail), with a small question left open ("will the knot come undone?") that is answered only near the end.
+   The title shows as a small pill over the first action for 2 s. The opening shows the thumbnail's moment, so the
+   click is paid off at once (YouTube: a mismatch makes viewers leave and hurts discovery ([YouTube Help 12340300][yt-thumb])).
+   Target: more than 50 % still watching at 0:30 (lf04: 33 %).
+2. **Designed thumbnails on every long video.** Each `lfNN` carries `EPISODE.thumb`: the episode's key moment,
    zoomed in 1.3–1.8× so faces fill the frame, colors boosted, plus 1–3 words of big text (never all caps). Built by
    the engine (`render.py --thumb`, `tools/thumb_local.js` for previews). lf01–lf07 already have them in `thumbs/`.
    Every run retries one thumbnail edit until YouTube accepts, then back-fills all long videos (RUNBOOK 2c.5).
-   Packaging work is where kids networks report their biggest recommendation gains ([AIR 30M case][air30],
-   [AIR 4 tactics][air4]): warm or surprised faces, one focal point, no all-caps, title and thumbnail that add up.
-2. **A weekly full-episode marathon** (`tools/marathon.py`, 20–30 minutes) replaces the Saturday compilation of
-   Shorts (c01 had 43 views, below every original). Kids' most-watched YouTube videos in 2026 are 20+ minute
-   videos ([TVREV, May 2026][tvrev]), watched on TVs where one long video holds a whole session. No new writing:
-   it joins the week's originals without their opening and end cards, with chapters. Too big for git: built in the
-   run's container and uploaded straight to Zernio.
-3. **Cold open: the story starts in the first second.** The 8-second "Blorp Toons + title" card is gone from new
-   originals (it was 6 % of each video and stood exactly where viewers decide to stay); the title shows as a small
-   pill over the first action for 2 s. The opening shot matches the thumbnail, so the click is paid off at once
-   (YouTube: a mismatch makes viewers leave and hurts discovery ([YouTube Help 12340300][yt-thumb])).
-4. **Longer originals: 3–4 minutes** (was 2–3). The 17 MB jsDelivr cap that forced 2:16 is gone since media goes into
-   Zernio storage; `make.sh` now keeps files under ~45 MB. More story per click means more watch time per test viewer.
-5. **Seasonal timing.** Our best video was the Christmas one, posted the day before. Plan the calendar 1–2 weeks ahead:
-   New Year's (Dec 28–31), snow days and winter through February, 100th day of school (early Feb), Valentine's
-   (Feb 1–12, friendship angle), Easter (Mar 15–27, 2027 Easter is Mar 28), spring break, Halloween later.
+   Big text matters more than usual: half of the watch time is on TVs. Kids networks report their biggest
+   recommendation gains from packaging ([AIR 30M case][air30], [AIR 4 tactics][air4]): warm or surprised faces, one
+   focal point, no all caps, title and thumbnail that add up.
+3. **"Pip's Puzzle" episodes (new format L2), three a week.** YouTube already places us next to maze and "which exit"
+   videos. An L2 is a 3–4 minute story built around 4–6 visual puzzles kids solve along with Pip: which path leads out
+   of the maze, which door hides Mochi, which box has the controller, spot what changed. Each puzzle: show it, a
+   5-second countdown with ticking, then the answer with a funny payoff, then the next, harder one. Puzzles keep
+   viewers to the end because the answer comes after the pause. Title like "Can Pip Escape the Snow Maze? 🧩";
+   thumbnail: the maze or doors with Pip, text "Which way?". No words needed, so it travels (Brazil is already 9 %).
+4. **A weekly full-episode marathon** (`tools/marathon.py`, 20–30 minutes) replaces the Saturday compilation of
+   Shorts (c01 had 43 views, below every original). Half of our watch time is on TVs, where one long video holds a
+   session, and kids' most-watched YouTube videos in 2026 are 20+ minute videos ([TVREV, May 2026][tvrev]). No new
+   writing: it joins the week's originals without their opening and end cards, with chapters. Too big for git: built
+   in the run's container and uploaded straight to Zernio.
+5. **Originals of 3–4 minutes** (was 2–3), now possible since media goes into Zernio storage; `make.sh` keeps files
+   under ~45 MB. The retention curve is flat after 0:30, so viewers who pass the opening watch a longer story too.
+   **Seasonal timing:** our best video was the Christmas one, posted the day before. Plan 1–2 weeks ahead: New
+   Year's (Dec 28–31), snow days and winter through February, 100th day of school (early Feb), Valentine's (Feb 1–12,
+   friendship angle), Easter (Mar 14–27; 2027 Easter is Mar 28), spring break.
 6. **Title test (H14).** Alternate originals: the series style "Pip and the Tangled Lights" vs a problem-first title
    with one emoji ("Pip Gets Tangled in the Holiday Lights! 🎄"). Both keep " | Funny Cartoon for Kids".
 7. **Shorts: "Types of kids" only.** It is the one Short format still getting views; the 23:00 Short stays that format.
 
-**What only Ori can do:** confirm in YouTube Studio that custom thumbnails are switched on (Settings → Channel →
-Feature eligibility; or try uploading one thumbnail by hand). If Studio allows it and our edits still get 403 after a
-day, reconnect YouTube in Zernio so the token picks up the new permission. Optional but valuable: screenshots of
-Studio → Analytics → Reach and Engagement for lf04 and lf05 (impressions, click rate, traffic sources, retention),
-which closes the blind spot above.
+**What only Ori can do:** reconnect YouTube in Zernio (same Google account) so the token picks up the custom-thumbnail
+permission; a retry at 11:45 on Dec 26, after his verification, still got 403. Studio screenshots now and then
+(retention at 0:30, click rate, suggesting videos) are the only retention data we get; the runner asks for them
+at most once a week, for the newest originals.
 
 **How we'll know (check at every run, decide on Jan 9 after two weeks):** views at 72 h per original (now median
 ~60), whether originals keep gaining after day 2 instead of stopping (the clearest sign YouTube widened the test),

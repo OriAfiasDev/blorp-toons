@@ -37,6 +37,9 @@ Ori is comparing an authentic, human-made YouTube channel with a channel that ru
 ## Thumbnails (long videos, since 2026-12-26)
 Every long video gets a designed thumbnail (`EPISODE.thumb`, engine "designed thumbnails"): the episode's key moment zoomed in so two or three faces fill the frame, one clear prop or problem, warm or surprised faces (never crying, screaming or danger), 1–3 words of big text in normal case, nothing important bottom right. The opening seconds show the same moment, so the click is paid off at once.
 
+## Long formats
+- **L1 original:** a 3–4 minute story (RUNBOOK 5d). **L2 Pip's Puzzle:** a story carrying 4–6 visual puzzles with a 5 s countdown each (maze exits, doors, spot the difference); since Dec 26, three a week. **M1 marathon:** weekly 20–30 minute run of whole originals.
+
 ## Formats (library; extend it when data or ideas justify)
 | id | format | shape |
 |---|---|---|

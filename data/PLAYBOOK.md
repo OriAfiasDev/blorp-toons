@@ -77,7 +77,8 @@ Disabled on MFK videos: comments, notifications (the bell does nothing), save to
 | H14 | A problem-first title with one emoji beats the series title "Pip and the …" | views at 72 h by `titleStyle` (odd vs even lf numbers) | open (from lf08) |
 | H15 | Designed thumbnails (zoomed key moment + 1–3 words) make originals keep gaining after day 1 | views at 72 h and day-3-to-7 growth, before vs after `thumbnails.customAllowed` | open (waits on YouTube allowing custom thumbnails) |
 | H16 | A 20–30 min full-episode marathon earns more views and watch time than a single original | m01 vs median original at 72 h and 7 days | open (m01 on Dec 30) |
-| H17 | A cold open and 3–4 min length raise views per original | views at 72 h, lf08+ vs lf01–lf07 | open (from lf08) |
+| H17 | A cold open with a clear goal by 5 s lifts the share still watching at 0:30 above 50 % (lf04: 33 %) and with it views per original | Studio retention at 0:30 (Ori's screenshots); views at 72 h, lf08+ vs lf01–lf07 | open (from lf08) |
+| H18 | "Pip's Puzzle" (L2: maze, doors, spot the difference) gets more views and watch time than story originals, since YouTube already suggests us next to maze videos | views at 72 h and Studio retention, L2 vs L1 | open (from the Dec 28 run) |
 
 Sub-niches tried so far: gaming-rage (ep01), school-types (ep02), night-sneak (ep03), seasonal-winter-break (ep04), cat-chaos (ep05), phone-battery (ep06), homework-excuses (ep07, F5 ranking), sibling-war (ep08, F6 chain). Untried candidates: snow day, New Year countdown, last-day-of-school, level-up power fantasy, tiny-pet-big-trouble, homework excuses.
 

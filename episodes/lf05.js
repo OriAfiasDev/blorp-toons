@@ -244,6 +244,7 @@
   const SCENES = [[S.title, title], [S.idea, ideaScene], [S.build, buildScene], [S.collapse, collapseScene], [S.plan, planScene], [S.done, doneScene], [S.mochi, mochiScene], [S.inside, insideScene], [S.end, endScene]];
 
   window.EPISODE = { id: 'lf05', size: 'landscape', title: 'Pip and the Giant Pillow Fort', duration: DUR, thumbT: 78.6, lines, sfx, music,
+    thumb: { t: 40.0, zoom: { z: 1.6, x: 980, y: 560 }, text: 'Too tall!', textPos: 'tl' },
     draw(ctx, t) {
       let i = 0; while (i + 1 < SCENES.length && t >= SCENES[i + 1][0]) i++;
       const shake = (t >= 46.2 && t < 46.8) ? 16 : 0;

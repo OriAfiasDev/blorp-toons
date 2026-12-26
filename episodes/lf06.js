@@ -221,6 +221,7 @@
   const SCENES = [[S.title, title], [S.idea, ideaScene], [S.build, buildScene], [S.fizzle, fizzleScene], [S.boom, boomScene], [S.clean, cleanScene], [S.fair, fairScene], [S.home, homeScene], [S.end, endScene]];
 
   window.EPISODE = { id: 'lf06', size: 'landscape', title: 'Pip and the Science Fair Volcano', duration: DUR, thumbT: 67.4, lines, sfx, music,
+    thumb: { t: 72.0, zoom: { z: 1.35, x: 1000, y: 620 }, text: 'Kaboom!', textPos: 'tl' },
     draw(ctx, t) {
       let i = 0; while (i + 1 < SCENES.length && t >= SCENES[i + 1][0]) i++;
       const shake = (t >= 65.0 && t < 66.0) ? 6 : ((t >= 66.0 && t < 67.0) ? 18 : 0);

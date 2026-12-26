@@ -222,6 +222,7 @@
   const SCENES = [[S.title, title], [S.idea, ideaScene], [S.build, buildScene], [S.empty, emptyScene], [S.mochi, mochiScene], [S.fix, fixScene], [S.line, lineScene], [S.share, shareScene], [S.nap, napScene], [S.end, endScene]];
 
   window.EPISODE = { id: 'lf07', size: 'landscape', title: 'Pip and the Hot Cocoa Stand', duration: DUR, thumbT: 91.4, lines, sfx, music,
+    thumb: { t: 72.0, zoom: { z: 1.5, x: 900, y: 600 }, text: 'Mochi!', textPos: 'tr' },
     draw(ctx, t) {
       let i = 0; while (i + 1 < SCENES.length && t >= SCENES[i + 1][0]) i++;
       cam(ctx, { z: 1, x: W / 2, y: H / 2, shake: (t >= 53.4 && t < 53.8) ? 8 : 0 }, () => SCENES[i][1](ctx, t));

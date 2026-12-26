@@ -298,6 +298,7 @@
   const SCENES = [[S.title, title], [S.box, boxScene], [S.tangle, tangleScene], [S.mochi, mochiScene], [S.slow, slowScene], [S.roof, roofScene], [S.dark, darkScene], [S.glow, glowScene], [S.end, endScene]];
 
   window.EPISODE = { id: 'lf04', size: 'landscape', title: 'Pip and the Tangled Lights', duration: DUR, thumbT: 38.0, lines, sfx, music,
+    thumb: { t: 38.0, zoom: { z: 1.7, x: 1500, y: 600 }, text: 'Tangled!', textPos: 'tl' },
     draw(ctx, t) {
       let i = 0; while (i + 1 < SCENES.length && t >= SCENES[i + 1][0]) i++;
       const shake = (t >= 19.8 && t < 20.1) || (t >= 39.4 && t < 39.7) || (t >= 54.4 && t < 54.7) ? 14 : 0;

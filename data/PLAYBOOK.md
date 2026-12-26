@@ -74,6 +74,10 @@ Disabled on MFK videos: comments, notifications (the bell does nothing), save to
 | H11 | Playlists plus a story description lift views of older videos | views per day in the 14 days before vs after `metaRefreshedAt` / `inPlaylists` | open (from 2026-12-15) |
 | H12 | A weekly long-form show earns more watch minutes per upload than a Short and raises the non-feed share of views | `kind` in the scoreboard; traffic share in SCOREBOARD | open (first show ~Dec 19) |
 | H13 | A value beat (share, help, make up) does not cost retention | retention by `value` present vs absent | open |
+| H14 | A problem-first title with one emoji beats the series title "Pip and the …" | views at 72 h by `titleStyle` (odd vs even lf numbers) | open (from lf08) |
+| H15 | Designed thumbnails (zoomed key moment + 1–3 words) make originals keep gaining after day 1 | views at 72 h and day-3-to-7 growth, before vs after `thumbnails.customAllowed` | open (waits on YouTube allowing custom thumbnails) |
+| H16 | A 20–30 min full-episode marathon earns more views and watch time than a single original | m01 vs median original at 72 h and 7 days | open (m01 on Dec 30) |
+| H17 | A cold open and 3–4 min length raise views per original | views at 72 h, lf08+ vs lf01–lf07 | open (from lf08) |
 
 Sub-niches tried so far: gaming-rage (ep01), school-types (ep02), night-sneak (ep03), seasonal-winter-break (ep04), cat-chaos (ep05), phone-battery (ep06), homework-excuses (ep07, F5 ranking), sibling-war (ep08, F6 chain). Untried candidates: snow day, New Year countdown, last-day-of-school, level-up power fantasy, tiny-pet-big-trouble, homework excuses.
 

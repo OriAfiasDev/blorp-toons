@@ -5,6 +5,63 @@ The channel stays **made for kids** on every upload. This file is the reasoning;
 daily run takes, `data/PLAYBOOK.md` the decision rules, `BIBLE.md` what the channel is. Change it only with a dated
 note in `data/learnings.md`. No promises about view numbers: the goal is to open more doors, then let data decide.
 
+## 0. Reach push (2026-12-26, Ori: "this is not close to successful", about virality, not quality)
+**What our numbers say.** Every original (lfNN) gets one burst of 60–140 views in its first 24–30 hours and then
+stops dead (lf03: 131 views at 29 h, 133 at 64 h; lf04: 132 at 23 h, 141 at 41 h; c01 the same at 41). That is the
+shape of YouTube testing a new video on a small audience and then not widening it. Shorts get 0–20; only the
+"Types of kids" Shorts still get views (ep24 14, ep26 21, ep28 12). The best vs worst original: lf04 "Tangled
+Lights" 141 and lf03 "Robot Vacuum" 133 had a visible problem in the frame (a knot, a runaway machine); lf05
+"Pillow Fort" 21 had a calm wide shot of a tent, a weaker conflict, and went out on Christmas evening. Five
+originals are too few to prove which of those mattered. **Blind spot:** Zernio gives us only views and likes, no
+impressions, click rate, retention or traffic sources, so we cannot yet tell whether the test fails on the click
+(packaging) or on watching (the first seconds).
+**Found on Dec 26:** none of our videos has ever had a custom thumbnail. The pipeline sent one with every post, but
+YouTube refused them (channel not allowed custom thumbnails); YouTube picked frames itself. Ori verified the channel
+by phone on Dec 26; a test right after still got 403 "doesn't have permissions to upload and set custom video
+thumbnails". YouTube can take up to 24 h to switch the feature on after verification ([Ayrshare help][ayr]).
+
+**The plan, ranked by expected effect (all reversible, all in the daily run from Dec 27):**
+1. **Designed thumbnails on every long video.** Each `lfNN` carries `EPISODE.thumb`: the episode's key moment,
+   zoomed in 1.3–1.8× so faces fill the frame, colors boosted, plus 1–3 words of big text (never all caps). Built by
+   the engine (`render.py --thumb`, `tools/thumb_local.js` for previews). lf01–lf07 already have them in `thumbs/`.
+   Every run retries one thumbnail edit until YouTube accepts, then back-fills all long videos (RUNBOOK 2c.5).
+   Packaging work is where kids networks report their biggest recommendation gains ([AIR 30M case][air30],
+   [AIR 4 tactics][air4]): warm or surprised faces, one focal point, no all-caps, title and thumbnail that add up.
+2. **A weekly full-episode marathon** (`tools/marathon.py`, 20–30 minutes) replaces the Saturday compilation of
+   Shorts (c01 had 43 views, below every original). Kids' most-watched YouTube videos in 2026 are 20+ minute
+   videos ([TVREV, May 2026][tvrev]), watched on TVs where one long video holds a whole session. No new writing:
+   it joins the week's originals without their opening and end cards, with chapters. Too big for git: built in the
+   run's container and uploaded straight to Zernio.
+3. **Cold open: the story starts in the first second.** The 8-second "Blorp Toons + title" card is gone from new
+   originals (it was 6 % of each video and stood exactly where viewers decide to stay); the title shows as a small
+   pill over the first action for 2 s. The opening shot matches the thumbnail, so the click is paid off at once
+   (YouTube: a mismatch makes viewers leave and hurts discovery ([YouTube Help 12340300][yt-thumb])).
+4. **Longer originals: 3–4 minutes** (was 2–3). The 17 MB jsDelivr cap that forced 2:16 is gone since media goes into
+   Zernio storage; `make.sh` now keeps files under ~45 MB. More story per click means more watch time per test viewer.
+5. **Seasonal timing.** Our best video was the Christmas one, posted the day before. Plan the calendar 1–2 weeks ahead:
+   New Year's (Dec 28–31), snow days and winter through February, 100th day of school (early Feb), Valentine's
+   (Feb 1–12, friendship angle), Easter (Mar 15–27, 2027 Easter is Mar 28), spring break, Halloween later.
+6. **Title test (H14).** Alternate originals: the series style "Pip and the Tangled Lights" vs a problem-first title
+   with one emoji ("Pip Gets Tangled in the Holiday Lights! 🎄"). Both keep " | Funny Cartoon for Kids".
+7. **Shorts: "Types of kids" only.** It is the one Short format still getting views; the 23:00 Short stays that format.
+
+**What only Ori can do:** confirm in YouTube Studio that custom thumbnails are switched on (Settings → Channel →
+Feature eligibility; or try uploading one thumbnail by hand). If Studio allows it and our edits still get 403 after a
+day, reconnect YouTube in Zernio so the token picks up the new permission. Optional but valuable: screenshots of
+Studio → Analytics → Reach and Engagement for lf04 and lf05 (impressions, click rate, traffic sources, retention),
+which closes the blind spot above.
+
+**How we'll know (check at every run, decide on Jan 9 after two weeks):** views at 72 h per original (now median
+~60), whether originals keep gaining after day 2 instead of stopping (the clearest sign YouTube widened the test),
+marathon views and watch time vs a single original, subscribers per week (4 so far). If originals with designed
+thumbnails still stop after day one, the problem is the first seconds and retention, and the next lever is the
+opening (and Ori's Studio screenshots).
+
+[ayr]: https://www.ayrshare.com/docs/help-center/technical-support/youtube-thumbnail-unverified-channel
+[air30]: https://air.io/en/creators-spotlight/behind-the-scenes-of-the-30m-subscribers-kids-channel-growth
+[tvrev]: https://www.tvrev.com/news/tube-trends-how-youtube-creators-are-using-longer-videos-to-compete-with-tv
+[yt-thumb]: https://support.google.com/youtube/answer/12340300
+
 ## 1. The problem in one paragraph
 By Dec 14 the channel had six ~13–25 s Shorts with 2–19 views each, almost all from the owner's circle.
 Made for kids switches off comments, the notification bell, save-to-playlist and Watch Later for viewers, end screens,
@@ -59,7 +116,7 @@ yet, but we can turn the Shorts into a hosted show.
   chapters in the description;
 - one theme per show (gaming fails, Mochi chaos, school, brothers, winter break…), so it is a curated episode and not
   a dump of uploads. A Short may appear in at most two shows.
-**Limits.** Size ≤ 18 MB so jsDelivr can serve it to Zernio (the tool sets the bitrate from the length); about 2
+**Limits (until Dec 26; the Saturday slot is now the marathon, section 0).** Size ≤ 18 MB so jsDelivr can serve it to Zernio (the tool sets the bitrate from the length); about 2
 minutes of build time in the run's container, no Actions minutes (the compile workflow is only a fallback).
 Target 4–8 minutes once the library allows; the first show waits for 10 stories (about Dec 16–17 at two a day).
 
@@ -101,7 +158,7 @@ then PLAYBOOK section 6: a video that flops at 7 days gets one title change, log
   `tools/publish_zernio.py lint` checks all of this and refuses a risky word.
 
 ## 5. Thumbnails
-- YouTube accepts custom thumbnails only from **phone-verified channels** (youtube.com/verify). Until Ori verifies,
+- **Dec 26:** Ori verified; long videos now get designed thumbnails (section 0). Older note: YouTube accepts custom thumbnails only from **phone-verified channels** (youtube.com/verify). Until Ori verifies,
   uploads go out without them and Zernio pauses thumbnails for 7 days after a refusal. That is the one thing only
   Ori can do.
 - Shorts: the funniest happy or surprised moment, big face, no text over 3 words. Long-form (`thumbs/cNN.jpg`,

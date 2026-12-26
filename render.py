@@ -1,6 +1,6 @@
 import sys, base64, json, subprocess, os, argparse
 from playwright.sync_api import sync_playwright
-ap = argparse.ArgumentParser(); ap.add_argument('ep'); ap.add_argument('--stills'); ap.add_argument('--fps', type=int, default=30)
+ap = argparse.ArgumentParser(); ap.add_argument('ep'); ap.add_argument('--stills'); ap.add_argument('--thumb', action='store_true'); ap.add_argument('--fps', type=int, default=30)
 a = ap.parse_args()
 HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(HERE, 'out'); os.makedirs(OUT, exist_ok=True)
 with sync_playwright() as p:
@@ -14,6 +14,10 @@ with sync_playwright() as p:
     pg.wait_for_function('window.READY === true', timeout=30000)
     meta = pg.evaluate('getMeta()')
     json.dump(meta, open(f'{OUT}/{a.ep}.json', 'w'), indent=1)
+    if a.thumb:
+        d = pg.evaluate('thumbPNG()')
+        if not d: print('no designed thumb'); b.close(); sys.exit(3)
+        fn = f'{OUT}/{a.ep}_thumb.png'; open(fn, 'wb').write(base64.b64decode(d.split(',')[1])); print(fn); b.close(); sys.exit(0)
     if a.stills:
         for s in a.stills.split(','):
             d = pg.evaluate(f'framePNG({float(s)})')

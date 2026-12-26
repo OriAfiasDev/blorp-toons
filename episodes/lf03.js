@@ -286,6 +286,7 @@
   const SCENES = [[S.title, title], [S.meet, meetScene], [S.chase, chaseScene], [S.kitchen, kitchenScene], [S.ride, rideScene], [S.plan, planScene], [S.caught, caughtScene], [S.friend, friendScene], [S.end, endScene]];
 
   window.EPISODE = { id: 'lf03', size: 'landscape', title: 'Pip and the Runaway Robot Vacuum', duration: DUR, thumbT: 69.4, lines, sfx, music,
+    thumb: { t: 30.0, zoom: { z: 1.7, x: 950, y: 720 }, text: 'Come back!', textPos: 'tr' },
     draw(ctx, t) {
       let i = 0; while (i + 1 < SCENES.length && t >= SCENES[i + 1][0]) i++;
       const shake = (t >= 52.4 && t < 52.8) || (t >= 74.8 && t < 75.2) || (t >= 33.6 && t < 33.9) ? 14 : 0;

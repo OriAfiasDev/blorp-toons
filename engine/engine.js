@@ -4,6 +4,7 @@ var W = 1080, H = 1920; const FPS = 30;
 const INK = '#1b1530';
 const LW = 10;
 let T = 0; // current time, set per frame
+let THUMB = false; // true while drawing a designed thumbnail (no blinks, no talking)
 
 // ---------- math ----------
 const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
@@ -66,8 +67,8 @@ const LIDS = { meh: .45, smug: .42, sleepy: .7, focus: .32, angry: .18, evil: .3
 function drawChar(ctx, who, o = {}) {
   const base = typeof who === 'string' ? CAST[who] : who;
   o = Object.assign({ expr: base.expr || 'happy', s: 1, x: 0, y: 0, t: T }, base, o);
-  if (o.blink === undefined) o.blink = blinkAt(T, (o.x * 0.013) % 7 + 1);
-  if (o.mouth === undefined && typeof who === 'string') o.mouth = talk(who);
+  if (o.blink === undefined) o.blink = THUMB ? 0 : blinkAt(T, (o.x * 0.013) % 7 + 1);
+  if (o.mouth === undefined && typeof who === 'string') o.mouth = THUMB ? 0 : talk(who);
   ctx.save(); ctx.translate(o.x, o.y); ctx.rotate(o.tilt || 0); ctx.scale(o.s * (o.flip ? -1 : 1), o.s);
   if (o.alpha !== undefined) ctx.globalAlpha *= o.alpha;
   if (!o.noShadow && o.kind !== 'shadow') { ctx.save(); ctx.globalAlpha *= .18; ell(ctx, 0, 4, o.kind === 'cat' ? 95 : 150, 22); ctx.fillStyle = '#000'; ctx.fill(); ctx.restore(); }
@@ -533,6 +534,37 @@ function drawBubbles(ctx) {
   for (const l of LINES) { if (!l.bubble) continue; const b = l.bubble; const end = l.t + Math.max(l.dur, b.hold || 0) + .15;
     const sc = pop(T, l.t, .22) * (1 - prog(T, end, end + .15)); if (sc <= .01) continue;
     bubble(ctx, b.x, b.y, b.w || 300, b.h || 190, b.tx, b.ty, b.text, sc, b); }
+}
+
+
+// ---------- designed thumbnails (long-form, 1920x1080; see BIBLE "Thumbnails") ----------
+// EPISODE.thumb = { bg: ['#ff5a5f', '#ffb703'], text: 'Tangled!', textPos: 'tl'|'tr'|'tc', draw(ctx) { ...characters BIG... } }
+// Rules: 2 or 3 characters drawn large (s 2–3, faces in the top 2/3), one clear prop, warm or surprised faces
+// (no crying, screaming or danger), at most 3 words of text, never all caps, nothing important in the bottom-right corner (timestamp).
+function thumbBg(ctx, c1 = '#ff5a5f', c2 = '#ffb703', cx = W * .5, cy = H * .55) {
+  ctx.fillStyle = c1; ctx.fillRect(0, 0, W, H);
+  ctx.save(); ctx.translate(cx, cy); ctx.fillStyle = c2; const n = 18;
+  for (let i = 0; i < n; i++) { const a0 = i / n * Math.PI * 2, a1 = a0 + Math.PI / n; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(Math.cos(a0) * 3000, Math.sin(a0) * 3000); ctx.lineTo(Math.cos(a1) * 3000, Math.sin(a1) * 3000); ctx.closePath(); ctx.fill(); }
+  const g = ctx.createRadialGradient(0, 0, 40, 0, 0, 900); g.addColorStop(0, 'rgba(255,255,255,.75)'); g.addColorStop(1, 'rgba(255,255,255,0)'); ctx.fillStyle = g; ctx.fillRect(-2000, -2000, 4000, 4000);
+  ctx.restore(); vignette(ctx, .35);
+}
+function thumbText(ctx, s, pos = 'tl') {
+  let size = 230; ctx.save(); ctx.font = `${size}px ${FONT_T}`;
+  while (ctx.measureText(s).width > 1050 && size > 120) { size -= 10; ctx.font = `${size}px ${FONT_T}`; }
+  const w = ctx.measureText(s).width, x = pos === 'tr' ? W - 90 - w / 2 : pos === 'tc' ? W / 2 : 90 + w / 2, y = 175;
+  txt(ctx, s, x + 12, y + 14, size, { rot: -.05, col: INK, stroke: size * .26 });
+  txt(ctx, s, x, y, size, { rot: -.05, col: '#ffe14d', stroke: size * .26 });
+  ctx.restore();
+}
+function drawThumb(ctx, th) {
+  THUMB = true; T = th.t ?? 0; ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, W, H);
+  if (th.zoom) { // a key moment of the episode itself, zoomed in on the faces: { t, zoom: { z, x, y } }
+    const keep = THUMB; THUMB = false; ctx.save(); if ('filter' in ctx) ctx.filter = 'saturate(1.25) contrast(1.06)';
+    cam(ctx, { z: th.zoom.z || 1.8, x: th.zoom.x, y: th.zoom.y }, () => EP.draw(ctx, th.t)); ctx.restore(); THUMB = keep;
+  } else { const bg = th.bg || []; thumbBg(ctx, bg[0], bg[1], th.cx, th.cy); }
+  if (th.draw) th.draw(ctx);
+  if (th.text) thumbText(ctx, th.text, th.textPos);
+  THUMB = false;
 }
 
 // ---------- runtime ----------

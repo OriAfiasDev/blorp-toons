@@ -20,8 +20,13 @@ for ep in $eps; do
   ./make.sh "$ep"
   python3 tools/sheet.py video "$ep" "$times"
   python3 tools/audiocheck.py "$ep" > "qa/${ep}_audio.txt" 2>&1 || echo "audiocheck failed" >> "qa/${ep}_audio.txt"
-  python3 render.py "$ep" --stills "$thumb"
-  ffmpeg -y -loglevel error -i "out/${ep}_still_${thumb}.png" -q:v 3 "thumbs/$ep.jpg"
+  # Designed thumbnail (EPISODE.thumb) when the episode has one, else the frame at thumbT.
+  if grep -q "thumb:\s*{" "episodes/$ep.js" && python3 render.py "$ep" --thumb; then
+    ffmpeg -y -loglevel error -i "out/${ep}_thumb.png" -vf scale=1280:720 -q:v 2 "thumbs/$ep.jpg"
+  else
+    python3 render.py "$ep" --stills "$thumb"
+    ffmpeg -y -loglevel error -i "out/${ep}_still_${thumb}.png" -q:v 3 "thumbs/$ep.jpg"
+  fi
   cp "out/${ep}_sheet.png" "qa/${ep}_sheet.png"; cp "out/${ep}_vsheet.png" "qa/${ep}_vsheet.png"
   for p in out/${ep}_audio*.png out/${ep}_wave*.png; do if [ -f "$p" ]; then cp "$p" qa/; fi; done
 done

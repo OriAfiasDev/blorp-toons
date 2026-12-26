@@ -71,24 +71,27 @@
   },
   "runSchedule": "daily 12:40 Asia/Jerusalem, produces the next day",
   "longForm": {
-   "_doc": "Weekly compilation 'Blorp Toons Show' (cNN, built from Shorts with tools/compile.py), Saturday 15:00. The daily original long-form episode is cadence.original.",
+   "_doc": "Since 2026-12-26 the weekly long video is a full-episode marathon (mNN, tools/marathon.py, 20-30 min from published originals), Saturday 15:00; first one m01 Wed 2026-12-30 15:00. The Shorts compilation (cNN, tools/compile.py) is retired after c02. RUNBOOK 5c.",
    "day": "Saturday",
    "time": "15:00",
    "minStories": 10,
    "targetMinutes": [
-    4,
-    8
+    20,
+    30
    ],
    "maxPerWeek": 1,
-   "storyReuseMax": 2
+   "storyReuseMax": 2,
+   "kind": "marathon",
+   "firstMarathon": "2026-12-30T15:00",
+   "episodeReuseMax": 3
   },
   "original": {
-   "_doc": "Since 2026-12-20 (Ori's request): brand-new 16:9 episodes written from scratch (episodes/lfNN.js, EPISODE.size 'landscape'), unrelated to the Shorts. From 2026-12-28 (Ori approved on Dec 24 after originals got 55-70 views each while Shorts got 0-1): TWO originals a day; the 16:00 Short is replaced by an original. Rendered on GitHub Actions (~5 min each), delivered 1280x720 under 17 MB, media uploaded into Zernio. RUNBOOK 5d, STRATEGY 3a0.",
+   "_doc": "Since 2026-12-20 (Ori's request): brand-new 16:9 episodes written from scratch (episodes/lfNN.js, EPISODE.size 'landscape'), unrelated to the Shorts. From 2026-12-28 (Ori approved on Dec 24 after originals got 55-70 views each while Shorts got 0-1): TWO originals a day; the 16:00 Short is replaced by an original. Rendered on GitHub Actions (~5 min each), delivered 1280x720 under 17 MB, media uploaded into Zernio. RUNBOOK 5d, STRATEGY 3a0. Dec 26 (reach push, STRATEGY 0): 3-4 minutes, cold open (no title card), designed thumbnail (EPISODE.thumb) required, files under ~45 MB.",
    "perDay": 1,
    "time": "20:00",
    "targetSeconds": [
-    120,
-    180
+    180,
+    240
    ],
    "playlist": "episodes",
    "prefix": "lf",
@@ -111,7 +114,8 @@
    "perDay": 1,
    "time": "23:00",
    "_doc": "From Dec 28 one Short a day at 23:00 (the Types of kids / When X test slot); the 16:00 (weekend 17:00) slot becomes an original."
-  }
+  },
+  "shortsFormatFrom20261226": "F2 \"Types of kids\" only"
  },
  "analytics": {
   "winnerIndex": 2.0,
@@ -153,5 +157,36 @@
   ],
   "categoryShort": "23",
   "categoryLong": "1"
- }
+ },
+ "thumbnails": {
+  "_doc": "Custom thumbnails (STRATEGY 0). Ori phone-verified the channel 2026-12-26; first API test the same day got 403 (YouTube may take up to 24 h). RUNBOOK 2c.5 retries each run and flips this to true on the first success.",
+  "customAllowed": false,
+  "lastTest": "2026-12-26T11:10 403 doesn't have permissions"
+ },
+ "seasonalCalendar": [
+  {
+   "topic": "New Year's",
+   "publish": "2026-12-28..2026-12-31"
+  },
+  {
+   "topic": "snow day / winter",
+   "publish": "through 2027-02"
+  },
+  {
+   "topic": "100th day of school",
+   "publish": "2027-01-28..2027-02-08"
+  },
+  {
+   "topic": "Valentine's (friendship)",
+   "publish": "2027-02-01..2027-02-12"
+  },
+  {
+   "topic": "St. Patrick's",
+   "publish": "2027-03-05..2027-03-15"
+  },
+  {
+   "topic": "Easter (Mar 28)",
+   "publish": "2027-03-14..2027-03-27"
+  }
+ ]
 }

@@ -159,3 +159,10 @@
 - Pilot: ep01 (F1 gaming skit), ep02 (F2 types-of, school), ep03 (F1 night sneak with Mochi).
 - Starting hypotheses to test: (1) gaming topics beat school/home for this age range; (2) "types of" lists get higher retention because viewers wait for "their" type; (3) Mochi-chaos endings get more shares; (4) 15–20 s beats 25 s.
 - Plan for the first weeks: explore. Cover F3–F6 at least once each before doubling down.
+
+## 2026-12-26: reach push (thread, coordinator relay of Ori's "not close to successful, purely virality")
+- **Shape of our views:** every original gets 60–140 views in its first 24–30 h, then flat (lf03 131 → 133 over two days, lf04 132 → 141, c01 41 → 43). YouTube tests each video on a small audience and does not widen it. Shorts 0–20; only "Types of kids" still gets views.
+- **No video has ever had a custom thumbnail.** Posts carried one, YouTube refused it (channel not allowed custom thumbnails). Ori phone-verified on Dec 26; a test edit right after (createYouTubeVideoEdit, `platformOptions.thumbnailUrl`, not `thumbnail`) still got 403 "doesn't have permissions to upload and set custom video thumbnails"; YouTube can take up to 24 h. RUNBOOK 2c.5 retries each run. `publish_zernio.py meta --thumb` was sending the wrong field; fixed (`--thumb-url`).
+- **Built:** designed thumbnails in the engine (`EPISODE.thumb`, `render.py --thumb`, `tools/thumb_local.js` previews), new thumbs for lf01–lf07; `tools/marathon.py` (tested: lf01–lf03 → 6:20, 57 MB in 90 s); `make.sh` cap 17 MB → ~45 MB.
+- **Changed in the run:** weekly Shorts compilation → full-episode marathon (first m01 Wed Dec 30 15:00), originals 3–4 min with a cold open (no title card), H14 title test, seasonal calendar, the 23:00 Short always "Types of kids". Reasoning and sources: STRATEGY section 0. Hypotheses H14–H17.
+- **Blind spot:** Zernio returns only views and likes (no impressions, click rate, retention, traffic sources). Asked Ori for Studio screenshots of lf04 and lf05.

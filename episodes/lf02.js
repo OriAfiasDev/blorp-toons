@@ -256,6 +256,7 @@
   const SCENES = [[S.title, title], [S.out, outScene], [S.roll, rollScene], [S.crash, crashScene], [S.team, teamScene], [S.carrot, carrotScene], [S.nose, noseScene], [S.wind, windScene], [S.end, endScene]];
 
   window.EPISODE = { id: 'lf02', size: 'landscape', title: 'Pip and the Giant Snowball', duration: DUR, thumbT: 112.2, lines, sfx, music,
+    thumb: { t: 40.0, zoom: { z: 1.6, x: 720, y: 600 }, text: 'Too big!', textPos: 'tr' },
     draw(ctx, t) {
       let i = 0; while (i + 1 < SCENES.length && t >= SCENES[i + 1][0]) i++;
       const shake = (t >= 50.4 && t < 50.9) || (t >= 13.3 && t < 13.5) ? 14 : 0;

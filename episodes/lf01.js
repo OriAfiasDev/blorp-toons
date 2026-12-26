@@ -262,6 +262,7 @@
   const SCENES = [[S.title, title], [S.couch, couchScene], [S.search, searchScene], [S.kitchen, kitchenScene], [S.hall, hallScene], [S.nap, napScene], [S.box, boxScene], [S.play, playScene], [S.end, endScene]];
 
   window.EPISODE = { id: 'lf01', size: 'landscape', title: 'Pip and the Missing Controller', duration: DUR, thumbT: 106.8, lines, sfx, music,
+    thumb: { t: 90.0, zoom: { z: 1.8, x: 1120, y: 640 }, text: 'Found it!', textPos: 'tl' },
     draw(ctx, t) {
       let i = 0; while (i + 1 < SCENES.length && t >= SCENES[i + 1][0]) i++;
       const shake = (t >= 92.0 && t < 92.4) || (t >= 71.2 && t < 71.5) ? 12 : 0;

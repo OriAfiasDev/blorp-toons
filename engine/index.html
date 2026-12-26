@@ -15,6 +15,7 @@ s.onload = async () => {
   const c = document.getElementById('c'); c.width = W; c.height = H; const ctx = c.getContext('2d');
   window.frameJPEG = (ts) => ts.map(t => { renderFrame(ctx, t); return c.toDataURL('image/jpeg', 0.92); });
   window.framePNG = (t) => { renderFrame(ctx, t); return c.toDataURL('image/png'); };
+  window.thumbPNG = () => { if (!EP.thumb) return null; drawThumb(ctx, EP.thumb); return c.toDataURL('image/png'); };
   window.getMeta = () => ({ id: EP.id, width: W, height: H, title: EP.title, duration: EP.duration, music: EP.music, sfx: EP.sfx || [],
     lines: (EP.lines || []).map(l => ({ who: l.who, t: l.t, dur: l.dur, mood: l.mood, syl: l.syl })) });
   window.READY = true;

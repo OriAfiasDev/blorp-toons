@@ -235,14 +235,16 @@ def main():
             body['content'] = full_description(e)
             opts.update({'tags': fit_tags(e.get('tags', [])),
                          'categoryId': META.get('categoryLong', '1') if is_long(e) else META.get('categoryShort', '23')})
-        if a.thumb:
-            opts['thumbnail'] = REPO_CDN.format(sha=a.sha or sys.exit('--thumb needs --sha'), path=a.thumb)
-        if not (a.playlist or a.title or a.refresh or a.thumb):
+        if a.thumb or a.thumb_url:
+            # createYouTubeVideoEdit takes thumbnailUrl (not thumbnail). Pass a Zernio-hosted URL (RUNBOOK 7.3a) with --thumb-url;
+            # jsDelivr (--sha) is only a fallback. YouTube answers 403 until the channel may set custom thumbnails.
+            opts['thumbnailUrl'] = a.thumb_url or REPO_CDN.format(sha=a.sha or sys.exit('--thumb needs --thumb-url or --sha'), path=a.thumb)
+        if not (a.playlist or a.title or a.refresh or a.thumb or a.thumb_url):
             sys.exit('nothing to change: pass --playlist, --title, --refresh or --thumb')
         body['platformOptions'] = opts
         if a.cmd == 'meta':
             day = datetime.date.today().strftime('%Y%m%d')
-            key = f"blorp-meta-{e['id']}-{a.playlist or ''}{'-t' if a.title else ''}{'-r' if a.refresh else ''}-{day}"
+            key = f"blorp-meta-{e['id']}-{a.playlist or ''}{'-t' if a.title else ''}{'-r' if a.refresh else ''}{'-th' if (a.thumb or a.thumb_url) else ''}-{day}"
             print(json.dumps({'operation_id': 'createYouTubeVideoEdit', 'arguments': {
                 'accountId': CFG['zernio']['youtubeAccountId'], 'videoId': e['youtubeId'], 'idempotencyKey': key, 'body': body}},
                              indent=1, ensure_ascii=False))
@@ -259,6 +261,7 @@ def main():
             e['metaRefreshedAt'] = now
         if a.thumb:
             e['thumbnail'] = a.thumb
+            e['customThumbAt'] = now
         json.dump(log, open(p, 'w'), indent=1, ensure_ascii=False)
         open(p, 'a').write('\n')
         print(f'recorded {a.ep}')

@@ -1,2 +1,2 @@
-peak 0.75 | mean rms 0.1267 | silences >=3s: none
+peak 0.731 | mean rms 0.1263 | silences >=3s: none
 out/ep32_audio.png

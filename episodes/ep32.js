@@ -50,7 +50,7 @@
   function sleeper(ctx, t) {
     room(ctx, t, false);
     couch(ctx, 540);
-    drawChar(ctx, 'bo', { x: 540, y: 1380, s: .9, noFeet: true, expr: 'sleepy', look: [0, .4], mouth: talk('bo'), tilt: .18 + Math.sin(t * 1.5) * .03, hl: [-140, -60], hr: [140, -60], held: (c) => { c.save(); c.rotate(.5); hat(c, -470, '#3a86ff'); c.restore(); } });
+    drawChar(ctx, 'bo', { x: 540, y: 1380, s: .9, noFeet: true, expr: 'sleepy', look: [0, .4], mouth: talk('bo'), tilt: .18 + Math.sin(t * 1.5) * .03, hl: [-140, -60], hr: [140, -60], held: (c) => { c.save(); c.rotate(.15); hat(c, -450, '#3a86ff'); c.restore(); } });
     couchFront(ctx, 540);
     for (let i = 0; i < 2; i++) { const k = ((t - 7.2) * .45 + i / 2) % 1; emo(ctx, '💤', 680 + k * 100, 1000 - k * 160, 50, 0, 1 - k); }
     // a party popper goes off next to him... still asleep
@@ -77,17 +77,17 @@
   function cat(ctx, t) {
     const midnight = t >= 18.6;
     room(ctx, t, midnight);
-    couch(ctx, 600);
+    couch(ctx, 540);
     const jump = midnight && t < 19.6 ? Math.sin(prog(t, 18.6, 19.4) * Math.PI) * 260 : 0;
-    drawChar(ctx, 'bo', { x: 640, y: 1380 - jump, s: .9, noFeet: !jump, expr: midnight ? (t >= 19.6 ? 'laugh' : 'shock') : 'sleepy', look: midnight ? [-1, -.3] : [0, .4], mouth: talk('bo'), tilt: midnight ? 0 : .18,
+    drawChar(ctx, 'bo', { x: 560, y: 1380 - jump, s: .9, noFeet: !jump, expr: midnight ? (t >= 19.6 ? 'laugh' : 'shock') : 'sleepy', look: midnight ? [-1, -.3] : [0, .4], mouth: talk('bo'), tilt: midnight ? 0 : .18,
       hl: midnight ? [-200, -380] : [-140, -60], hr: midnight ? [200, -380] : [140, -60], noShadow: jump > 10 });
-    couchFront(ctx, 600);
-    drawChar(ctx, 'pip', { x: 220, y: 1450, s: .85, expr: midnight ? 'laugh' : 'happy', look: [1, -.2], mouth: talk('pip'), hl: midnight ? [-200, -330] : [-140, -120], hr: midnight ? [200, -330] : [140, -120], held: (c) => hat(c, -300, '#ffe14d') });
+    couchFront(ctx, 540);
+    drawChar(ctx, 'pip', { x: 250, y: 1450, s: .85, expr: midnight ? 'laugh' : 'happy', look: [1, -.2], mouth: talk('pip'), hl: midnight ? [-200, -330] : [-140, -120], hr: midnight ? [200, -330] : [140, -120], held: (c) => hat(c, -300, '#ffe14d') });
     // Mochi tiptoes up onto the couch arm with a party horn
-    const mx = t < 17.8 ? lerp(1020, 900, prog(t, 16.8, 17.8)) : 900;
+    const mx = t < 17.8 ? lerp(1000, 800, prog(t, 16.8, 17.8)) : 800;
     drawChar(ctx, 'mochi', { x: mx, y: 1250, s: .7, expr: midnight ? (t >= 20.0 ? 'smug' : 'joy') : 'evil', look: [-1, -.2], noShadow: true, step: t < 17.8 ? t * 4 : 0, hl: [-150, -170], hr: [120, -60],
       held: (c, a) => { c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(a[0] - 90 - (t >= 18.6 && t < 19.2 ? 60 : 0), a[1] + 10); inkLine(c, 16, '#ff3d5a'); } });
-    if (midnight) { confetti(ctx, t, 18.6, 30, 21); txt(ctx, '12:00', 540, 1060, 72, { stroke: 10, col: '#ffe14d' }); }
+    if (midnight) { confetti(ctx, t, 18.6, 30, 21); txt(ctx, '12:00', 300, 860, 72, { stroke: 10, col: '#ffe14d' }); }
     drawBubbles(ctx);
   }
 

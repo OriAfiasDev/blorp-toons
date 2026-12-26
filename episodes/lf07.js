@@ -65,7 +65,7 @@
     rr(ctx, VX - 270, 260, 540, 70, 16); inkLine(ctx, 8);
     // little sign on the counter front (blows away in the empty scene)
     if (o.sign !== false) { rr(ctx, VX - 130, TY + 50, 260, 90, 10); inkFill(ctx, '#fff8e8', 6); txt(ctx, 'COCOA', VX, TY + 98, 40, { stroke: 0, col: '#8a5a3b' }); }
-    if (o.big) { const p = Math.min(1, o.big); ctx.save(); ctx.translate(VX, 190); ctx.scale(p, p); ctx.rotate(-.03); rr(ctx, -330, -80, 660, 160, 24); inkFill(ctx, '#ffe14d', 10); txt(ctx, 'HOT COCOA ☕', 0, 6, 72, { stroke: 10 }); ctx.restore(); }
+    if (o.big) { const p = Math.min(1, o.big); ctx.save(); ctx.translate(VX, 200); ctx.scale(p, p); ctx.rotate(-.03); rr(ctx, -300, -58, 600, 116, 24); inkFill(ctx, '#ffe14d', 10); txt(ctx, 'HOT COCOA ☕', 0, 5, 60, { stroke: 10 }); ctx.restore(); }
     if (o.lights) for (let i = 0; i < 9; i++) { ell(ctx, VX - 240 + i * 60, 340 + Math.sin(i) * 6, 12, 16); ctx.fillStyle = ['#ff3d5a', '#ffe14d', '#3a86ff', '#2bd47d'][(i + Math.floor(t * 3)) % 4]; ctx.fill(); }
     // pot and cups on the counter
     if (o.pot !== false) { rr(ctx, VX - 60, TY - 110, 120, 110, 16); inkFill(ctx, '#9aa4b1', 8); if (o.steam !== false) for (let i = 0; i < 3; i++) { const k = ((t * .7 + i / 3) % 1); ell(ctx, VX - 30 + i * 30 + Math.sin(t * 3 + i) * 10, TY - 130 - k * 90, 14 * (1 - k * .5), 18); ctx.fillStyle = `rgba(255,255,255,${.8 * (1 - k)})`; ctx.fill(); } }
@@ -74,7 +74,7 @@
     if (o.marsh !== false) for (let i = 0; i < (o.marsh || 6); i++) { rr(ctx, VX - 200 + (i % 3) * 32, TY - 30 - Math.floor(i / 3) * 26, 26, 22, 6); inkFill(ctx, '#fff', 4); }
   }
   function cupHeld(c, a, b) { emo(c, '☕', b[0] + 10, b[1] - 30, 60); }
-  function pill(ctx, text, t, t0, t1, w) { if (t < t0 || t >= t1) return; const p = pop(t, t0, .3); ctx.save(); ctx.translate(W / 2, 140); ctx.scale(p, p); ctx.rotate(-.03); rr(ctx, -w / 2, -54, w, 108, 30); inkFill(ctx, '#2b2842', 8); txt(ctx, text, 0, 4, 56, { stroke: 10 }); ctx.restore(); }
+  function pill(ctx, text, t, t0, t1, w) { if (t < t0 || t >= t1) return; const p = pop(t, t0, .3); ctx.save(); ctx.translate(W / 2, 74); ctx.scale(p, p); ctx.rotate(-.03); rr(ctx, -w / 2, -54, w, 108, 30); inkFill(ctx, '#2b2842', 8); txt(ctx, text, 0, 4, 56, { stroke: 10 }); ctx.restore(); }
 
   // ---------- scenes ----------
   function title(ctx, t) {
@@ -183,11 +183,11 @@
     outside(ctx, t);
     stand(ctx, t, { big: 1, lights: true, cups: 0, marsh: false, steam: false });
     const sharing = t >= 115.6;
-    drawChar(ctx, 'pip', { x: sharing ? 860 : 560, y: GY, s: .9, expr: sharing ? 'happy' : (t >= 113.6 ? 'shock' : 'happy'), look: [1, .2], hl: [-150, -150], hr: sharing ? [150, -60] : [150, -150] });
-    drawChar(ctx, 'bo', { x: sharing ? 1100 : 1360, y: GY, s: .9, expr: sharing ? 'happy' : 'meh', look: [-1, .2], hl: sharing ? [-150, -60] : [-150, -150], hr: [150, -150] });
+    drawChar(ctx, 'pip', { x: sharing ? 800 : 560, y: GY, s: .9, expr: sharing ? 'happy' : (t >= 113.6 ? 'shock' : 'happy'), look: [1, .2], hl: [-150, -150], hr: sharing ? [150, -60] : [150, -150] });
+    drawChar(ctx, 'bo', { x: sharing ? 1180 : 1360, y: GY, s: .9, expr: sharing ? 'happy' : 'meh', look: [-1, .2], hl: sharing ? [-150, -60] : [-150, -150], hr: [150, -150] });
     // one cup left, then two straws
-    const cx = sharing ? 980 : VX + 110;
-    if (sharing) { emo(ctx, '☕', cx, GY - 70, 90); for (const s of [-1, 1]) { ctx.beginPath(); ctx.moveTo(cx + s * 14, GY - 110); ctx.lineTo(cx + s * 70, GY - 170); inkLine(ctx, 6, '#ff3d5a'); } }
+    const cx = sharing ? 990 : VX + 110;
+    if (sharing) { emo(ctx, '☕', cx, GY - 70, 90); for (const s of [-1, 1]) { ctx.beginPath(); ctx.moveTo(cx + s * 14, GY - 110); ctx.lineTo(cx + s * 110, GY - 150); inkLine(ctx, 6, '#ff3d5a'); } }
     else if (t >= 113.4) emo(ctx, '☕', cx, TY - 30, 70 + Math.sin(t * 6) * 6);
     if (sharing) for (let i = 0; i < 2; i++) { const k = ((t * .7 + i / 2) % 1); emo(ctx, '💛', 980 + (i - .5) * 60, 560 - k * 140, 46, 0, 1 - k); }
     pill(ctx, 'THE LAST CUP ☕', t, 113.6, 115.6, 500);

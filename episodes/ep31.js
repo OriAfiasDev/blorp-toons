@@ -36,7 +36,7 @@
     // the tooth flies out and lands on the floor
     if (t >= YANK && t < NIGHT) { const k = prog(t, YANK, YANK + .5); emo(ctx, '🦷', lerp(px - 40, 380, k), lerp(GY - 120, 1470, k) - Math.sin(k * Math.PI) * 260, 70, k * 6); }
     let expr = 'nervous', hl = [-140, -120], hr = [140, -120], held = null;
-    if (t < APPLE) { hr = [60, -170]; expr = 'nervous'; }
+    if (t < APPLE) { hr = [170, -220]; expr = 'nervous'; }
     else if (t < BO) { expr = t < 2.6 ? 'focus' : 'meh'; hl = [-90, -80]; hr = [90, -80]; held = (c) => emo(c, '🍎', 0, -40, 100); }
     else if (t < YANK) { expr = t < 4.6 ? 'nervous' : 'nervous'; hl = [-160, -260]; hr = [160, -260]; }
     else { expr = t < YANK + .5 ? 'shock' : 'joy'; hl = t < YANK + .5 ? [-200, -330] : [-180, -300]; hr = t < YANK + .5 ? [200, -330] : [180, -300]; }

@@ -1,0 +1,2 @@
+peak 0.617 | mean rms 0.1286 | silences >=3s: none
+out/ep31_audio.png

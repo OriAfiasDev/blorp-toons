@@ -1615,14 +1615,19 @@
   ],
   "snapshots": [],
   "publisher": "zernio",
-  "status": "scheduled",
+  "status": "published",
   "scheduledFor": "2026-12-26T15:00",
   "zernioPostId": "6b2861c847c64aa5331bb60f",
   "mediaUrl": "https://media.zernio.com/media/1797916160672_e9b306e0c8a884b1_c02.mp4",
   "inPlaylists": [
-   "shows"
+   "shows",
+   "all"
   ],
-  "thumbnail": "thumbs/c02.jpg"
+  "thumbnail": "thumbs/c02.jpg",
+  "youtubeId": "CuRT1ASFuas",
+  "youtubeUrl": "https://www.youtube.com/watch?v=CuRT1ASFuas",
+  "publishedAt": "2026-12-26T13:00:39+00:00",
+  "liveTitle": "Gamer Fails: Pip's Funniest Video Game Moments | Funny Cartoons for Kids"
  },
  {
   "id": "ep21",
@@ -2498,15 +2503,20 @@
   "snapshots": [],
   "remakeOf": null,
   "series": null,
-  "status": "scheduled",
+  "status": "published",
   "publisher": "zernio",
   "scheduledFor": "2026-12-26T17:00",
   "zernioPostId": "6b2e4e51d4fd3d455effc660",
   "mediaUrl": "https://media.zernio.com/media/1798196766954_095c4fa90ce46b65_ep29.mp4",
   "inPlaylists": [
-   "pip"
+   "pip",
+   "all"
   ],
-  "thumbnail": "thumbs/ep29.jpg"
+  "thumbnail": "thumbs/ep29.jpg",
+  "youtubeId": "856bDT3MYMY",
+  "youtubeUrl": "https://www.youtube.com/watch?v=856bDT3MYMY",
+  "publishedAt": "2026-12-26T15:00:32+00:00",
+  "liveTitle": "When you find your OLD TOYS while cleaning 🧸"
  },
  {
   "id": "ep30",
@@ -2559,15 +2569,20 @@
   "snapshots": [],
   "remakeOf": null,
   "series": null,
-  "status": "scheduled",
+  "status": "published",
   "publisher": "zernio",
   "scheduledFor": "2026-12-26T23:00",
   "zernioPostId": "6b2e4e67f3135512d47f47b9",
   "mediaUrl": "https://media.zernio.com/media/1798196768548_0ebe29aa3c2c414b_ep30.mp4",
   "inPlaylists": [
-   "siblings"
+   "siblings",
+   "all"
   ],
-  "thumbnail": "thumbs/ep30.jpg"
+  "thumbnail": "thumbs/ep30.jpg",
+  "youtubeId": "M5qrIDWkcpI",
+  "youtubeUrl": "https://www.youtube.com/watch?v=M5qrIDWkcpI",
+  "publishedAt": "2026-12-26T21:00:17+00:00",
+  "liveTitle": "Types of kids at a BIRTHDAY PARTY 🎂"
  },
  {
   "id": "lf06",
@@ -2626,15 +2641,20 @@
   "snapshots": [],
   "thumbnailFrame": 67.4,
   "playlist": "episodes",
-  "status": "scheduled",
+  "status": "published",
   "publisher": "zernio",
   "scheduledFor": "2026-12-26T20:00",
   "zernioPostId": "6b2e4e653ee4749f5b2ceeac",
   "mediaUrl": "https://media.zernio.com/media/1798196769424_485a9790e5097942_lf06.mp4",
   "inPlaylists": [
-   "episodes"
+   "episodes",
+   "all"
   ],
-  "thumbnail": "thumbs/lf06.jpg"
+  "thumbnail": "thumbs/lf06.jpg",
+  "youtubeId": "MxwAm8yglHo",
+  "youtubeUrl": "https://www.youtube.com/watch?v=MxwAm8yglHo",
+  "publishedAt": "2026-12-26T18:00:13+00:00",
+  "liveTitle": "Pip and the Science Fair Volcano | Funny Cartoon for Kids"
  },
  {
   "id": "ep31",
@@ -2824,5 +2844,173 @@
    "episodes"
   ],
   "thumbnail": "thumbs/lf07.jpg"
+ },
+ {
+  "id": "lf08",
+  "kind": "long",
+  "title": "Can Pip Escape the Snow Maze? 🧩 | Funny Cartoon for Kids",
+  "titleStyle": "problem",
+  "format": "L2",
+  "topic": "winter",
+  "cast": [
+   "pip",
+   "bo",
+   "mochi"
+  ],
+  "duration": 192,
+  "description": "Mochi the cat steals the snowman's carrot and runs into a giant snow maze, and Pip has to follow her through six puzzles. Which igloo is Mochi hiding in? Which shadow is hers? Which key opens the gate, which path leads to her, what changed on the snowman, and which exit leads out of the big maze? Each puzzle has a 5-second countdown, so you can solve it with Pip before the answer. A funny puzzle cartoon for kids with no words, so anyone can play along.",
+  "chapters": [
+   "0:00 Mochi runs away",
+   "0:22 Puzzle 1: Which igloo?",
+   "0:44 Puzzle 2: Which shadow?",
+   "1:06 Puzzle 3: Which key?",
+   "1:28 Puzzle 4: Which path?",
+   "1:50 Puzzle 5: What changed?",
+   "2:12 Puzzle 6: The big maze",
+   "2:38 Hot cocoa at home",
+   "3:06 The End"
+  ],
+  "focus": "pip",
+  "subNiche": "puzzle-snow-maze",
+  "hookType": "cold-open",
+  "titlePattern": "Can Pip <do X>? 🧩",
+  "value": "look carefully, think before you run",
+  "tags": [
+   "cartoons for kids",
+   "funny cartoons",
+   "kids cartoon",
+   "kids puzzles",
+   "puzzle cartoon",
+   "maze for kids",
+   "which way",
+   "brain teaser for kids",
+   "spot the difference",
+   "find the cat",
+   "snow maze",
+   "winter",
+   "pip cartoon",
+   "blorp toons",
+   "mochi the cat",
+   "cartoons with no words",
+   "kids tv",
+   "family friendly",
+   "funny puzzles for kids",
+   "can you solve it",
+   "mochi hiding",
+   "winter cartoon",
+   "big brother"
+  ],
+  "snapshots": [],
+  "thumbnailFrame": 135.2,
+  "playlist": "episodes",
+  "status": "draft"
+ },
+ {
+  "id": "lf09",
+  "kind": "long",
+  "title": "Pip and the New Year's Countdown | Funny Cartoon for Kids",
+  "titleStyle": "series",
+  "format": "L1",
+  "topic": "holidays",
+  "cast": [
+   "pip",
+   "bo",
+   "mochi",
+   "mom"
+  ],
+  "duration": 196,
+  "description": "It's New Year's Eve, and Pip wants to stay up for the midnight fireworks, but at 8 PM he's already yawning! Big brother Bo makes a stay-awake plan with a dance break, a snack and a homemade banner, until Bo is the one falling asleep. At 11:59 both brothers nod off on the couch, and only Mochi the cat can save the countdown. A funny New Year's cartoon for kids with no words, so anyone can follow along.",
+  "chapters": [
+   "0:00 Stay up till midnight!",
+   "0:30 The stay-awake plan",
+   "1:00 Snack time",
+   "1:30 Bo's turn to yawn",
+   "2:00 Almost midnight",
+   "2:30 Countdown!",
+   "2:55 Who's still awake?",
+   "3:10 The End"
+  ],
+  "focus": "ensemble",
+  "subNiche": "original-new-years",
+  "hookType": "cold-open",
+  "titlePattern": "Pip and the <thing>",
+  "value": "help each other reach a goal",
+  "tags": [
+   "cartoons for kids",
+   "funny cartoons",
+   "kids cartoon",
+   "full episode",
+   "cartoon episode",
+   "new years eve",
+   "new year countdown",
+   "happy new year",
+   "fireworks",
+   "staying up late",
+   "big brother",
+   "teamwork",
+   "mochi the cat",
+   "funny cat cartoon",
+   "pip cartoon",
+   "blorp toons",
+   "cartoons with no words",
+   "kids tv",
+   "holiday cartoon"
+  ],
+  "snapshots": [],
+  "thumbnailFrame": 161.6,
+  "playlist": "holidays",
+  "status": "draft"
+ },
+ {
+  "id": "ep33",
+  "title": "Types of kids on a SNOW DAY ❄️",
+  "format": "F2",
+  "topic": "winter",
+  "cast": [
+   "pip",
+   "bo",
+   "kid1",
+   "mochi"
+  ],
+  "duration": 21.6,
+  "description": "Four kinds of kids on a snow day. The Snow Angel makes a perfect angel until the tree drops its snow on him. The Snowball Sniper throws one right at you. The One Who Stays In waves from the window with cocoa and a blanket. And the last type is Mochi the cat, who touches the snow with one paw, runs back inside and steals the blanket. Which one are you?",
+  "focus": "ensemble",
+  "hook": "\"Types of kids on a SNOW DAY\" title card",
+  "loop": "Which one are YOU?",
+  "subNiche": "snow-day-types",
+  "hookType": "list-title",
+  "titlePattern": "Types of kids <on/during> X",
+  "thumbnailFrame": 9.7,
+  "value": "everyone enjoys winter their own way",
+  "tags": [
+   "cartoons for kids",
+   "funny cartoons",
+   "kids cartoon",
+   "animated shorts",
+   "family friendly",
+   "pip cartoon",
+   "blorp toons",
+   "snow day",
+   "snowballs",
+   "snow angel",
+   "winter",
+   "types of kids",
+   "big brother",
+   "hot cocoa",
+   "mochi the cat",
+   "funny cat",
+   "relatable",
+   "funny shorts",
+   "cartoon for kids",
+   "kids animation",
+   "cartoon shorts",
+   "kids shorts"
+  ],
+  "titleSuffix": true,
+  "playlist": "holidays",
+  "snapshots": [],
+  "remakeOf": null,
+  "series": null,
+  "status": "draft"
  }
 ]

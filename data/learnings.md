@@ -1,5 +1,13 @@
 # Learnings (newest first)
 
+## 2026-12-27: Daily run (runner thread)
+- **lf06 "Science Fair Volcano" broke the ceiling:** 216 views in ~17 h, while every earlier original stopped at 130–145. It had a big visible event (the eruption) in the thumbnail frame, a school topic, and went out on a Saturday evening. Its designed thumbnail never reached YouTube (still 403), so the gain came from the story and the auto frame. Watch whether it keeps growing after day 2.
+- c02 (last Shorts compilation) 41 views, same as c01: compilations stay flat, as the plan already assumed.
+- Custom thumbnails: still 403 on Dec 27 (about 24 h after phone verification and the Zernio reconnect).
+- **Local frame previews work without a browser:** `npm i @napi-rs/canvas @fontsource/lilita-one @fontsource/fredoka` in a temp folder, then a small script like `tools/thumb_local.js` that calls `renderFrame(ctx, t)` for a list of times and tiles them. Checking 12–16 frames per episode before pushing caught most face and overlap problems that used to cost a second CI render.
+- Puzzle episodes: a shadow-matching puzzle must not use the side where Mochi's tail is, because the tail reads as a raised paw in silhouette; use the other paw or both.
+- Two characters asleep side by side on a couch must lean away from each other (Pip tilt −0.35 on the left, Bo +0.35 on the right), or the taller one covers the other's face.
+
 ## 2026-12-26: Daily run (runner thread)
 - Originals settle around 130–140 views: lf04 141 (~41 h), lf03 133 (flat since yesterday at 132). lf05 (Christmas Day 20:00) has only 21 in ~17 h, well below the 55–60 the others had at that age; a holiday evening may be a weak slot, so watch it before reading more into it.
 - **"Types of kids" are the only Shorts with any reach:** ep26 21 and ep24 14, while every "When you..." Short since Dec 21 is at 0–9. When the cadence drops to one Short a day (Mon Dec 28), keep that Short a "Types of kids".

@@ -2903,7 +2903,15 @@
   "snapshots": [],
   "thumbnailFrame": 135.2,
   "playlist": "episodes",
-  "status": "draft"
+  "status": "scheduled",
+  "publisher": "zernio",
+  "scheduledFor": "2026-12-28T16:00",
+  "zernioPostId": "6b30f1c272be25c022aea614",
+  "mediaUrl": "https://media.zernio.com/media/1798369658890_420b397faa58d938_lf08.mp4",
+  "inPlaylists": [
+   "episodes"
+  ],
+  "thumbnail": "thumbs/lf08.jpg"
  },
  {
   "id": "lf09",
@@ -2958,8 +2966,16 @@
   ],
   "snapshots": [],
   "thumbnailFrame": 161.6,
-  "playlist": "holidays",
-  "status": "draft"
+  "playlist": "episodes",
+  "status": "scheduled",
+  "publisher": "zernio",
+  "scheduledFor": "2026-12-28T20:00",
+  "zernioPostId": "6b30f1c523b9a7ba7f12d2ec",
+  "mediaUrl": "https://media.zernio.com/media/1798369659752_7ef134b1e3055c3b_lf09.mp4",
+  "inPlaylists": [
+   "episodes"
+  ],
+  "thumbnail": "thumbs/lf09.jpg"
  },
  {
   "id": "ep33",
@@ -3011,6 +3027,14 @@
   "snapshots": [],
   "remakeOf": null,
   "series": null,
-  "status": "draft"
+  "status": "scheduled",
+  "publisher": "zernio",
+  "scheduledFor": "2026-12-28T23:00",
+  "zernioPostId": "6b30f1c709ad1c151c50f071",
+  "mediaUrl": "https://media.zernio.com/media/1798369660653_7f3516725f537eea_ep33.mp4",
+  "inPlaylists": [
+   "holidays"
+  ],
+  "thumbnail": "thumbs/ep33.jpg"
  }
 ]

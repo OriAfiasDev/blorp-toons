@@ -3136,7 +3136,15 @@
   "snapshots": [],
   "thumbnailFrame": 11.6,
   "playlist": "episodes",
-  "status": "written"
+  "status": "scheduled",
+  "publisher": "zernio",
+  "scheduledFor": "2026-12-29T16:00",
+  "zernioPostId": "6b3241bac320e07b8b19966a",
+  "mediaUrl": "https://media.zernio.com/media/1798455683074_922787d656985d95_lf10.mp4",
+  "inPlaylists": [
+   "episodes"
+  ],
+  "thumbnail": "thumbs/lf10.jpg"
  },
  {
   "id": "lf11",
@@ -3196,7 +3204,15 @@
   "snapshots": [],
   "thumbnailFrame": 111.2,
   "playlist": "episodes",
-  "status": "written"
+  "status": "scheduled",
+  "publisher": "zernio",
+  "scheduledFor": "2026-12-29T20:00",
+  "zernioPostId": "6b3241c1f7ae405f01309614",
+  "mediaUrl": "https://media.zernio.com/media/1798455683923_f5ed5ee3c78d5b7f_lf11.mp4",
+  "inPlaylists": [
+   "episodes"
+  ],
+  "thumbnail": "thumbs/lf11.jpg"
  },
  {
   "id": "ep34",
@@ -3247,7 +3263,15 @@
   "snapshots": [],
   "remakeOf": null,
   "series": null,
-  "status": "written"
+  "status": "scheduled",
+  "publisher": "zernio",
+  "scheduledFor": "2026-12-29T23:00",
+  "zernioPostId": "6b3241c59dec6f958ba4c17c",
+  "mediaUrl": "https://media.zernio.com/media/1798455685032_4fcae69355dad926_ep34.mp4",
+  "inPlaylists": [
+   "siblings"
+  ],
+  "thumbnail": "thumbs/ep34.jpg"
  },
  {
   "id": "m01",
@@ -3313,7 +3337,14 @@
   "titlePattern": "Pip's Funniest <theme> Episodes | N Minutes of Funny Cartoons for Kids",
   "snapshots": [],
   "playlist": "episodes",
-  "status": "rendered",
-  "thumbnail": "thumbs/m01.jpg"
+  "status": "scheduled",
+  "thumbnail": "thumbs/m01.jpg",
+  "publisher": "zernio",
+  "scheduledFor": "2026-12-30T15:00",
+  "zernioPostId": "6b323f47f9f9d10c71ab0869",
+  "mediaUrl": "https://media.zernio.com/media/1798455079169_e9c33bdf8a62d282_m01.mp4",
+  "inPlaylists": [
+   "episodes"
+  ]
  }
 ]

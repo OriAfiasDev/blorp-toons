@@ -1,5 +1,14 @@
 # Learnings (newest first)
 
+## 2026-12-28: Daily run (runner thread)
+- **lf06 kept growing on day 2:** 216 (~17 h) → 363 (~41 h). It is the first original that did not stop after the first day, so YouTube widened its test. Its thumbnail was still the auto frame (custom thumbnails 403), so the story and the big visible moment carried it. Keep making originals around one big visible event (an eruption, a crash, a runaway thing) and put that event in the thumbnail frame.
+- lf07 "Hot Cocoa Stand" had only 11 views at ~17 h, the weakest original so far. A calm business story with no big event; avoid that shape.
+- Custom thumbnails still 403 on Dec 28 (lf06). Per RUNBOOK 2c.5, Ori was asked once to check the Studio app.
+- m01 (first marathon, lf09 lf06 lf08 lf04 lf03 lf07 lf02 lf01 lf05): 20:36, 184 MB, built locally in 3.5 min; Zernio's presigned PUT took the whole file in one go.
+- Tall scenes in landscape (a snowman with a ladder) need a zoom-out wrapper around the scene (scale about the floor line); pills drawn inside it must undo the zoom so they stay at the top.
+- Seatbelts and other diagonal props in front of a seated character cross the face; leave them out.
+- "monster" is a lint risky word, even in "Snack Monster"; use "Snack Eater".
+
 ## 2026-12-27: Daily run (runner thread)
 - **lf06 "Science Fair Volcano" broke the ceiling:** 216 views in ~17 h, while every earlier original stopped at 130–145. It had a big visible event (the eruption) in the thumbnail frame, a school topic, and went out on a Saturday evening. Its designed thumbnail never reached YouTube (still 403), so the gain came from the story and the auto frame. Watch whether it keeps growing after day 2.
 - c02 (last Shorts compilation) 41 views, same as c01: compilations stay flat, as the plan already assumed.

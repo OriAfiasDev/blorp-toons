@@ -1,0 +1,2 @@
+peak 0.755 | mean rms 0.1224 | silences >=3s: none
+out/ep34_audio.png

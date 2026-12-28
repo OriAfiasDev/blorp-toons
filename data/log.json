@@ -1563,7 +1563,10 @@
   "youtubeUrl": "https://www.youtube.com/watch?v=q3zf5FRX2cc",
   "note": "Dec 21 20:00 post failed (jsDelivr 429); retried with Zernio-hosted media and published Dec 22 07:10 Israel. An empty placeholder from the failed try may remain on YouTube.",
   "publishedAt": "2026-12-22T05:10:29+00:00",
-  "liveTitle": "Pip and the Missing Controller | Funny Cartoon for Kids"
+  "liveTitle": "Pip and the Missing Controller | Funny Cartoon for Kids",
+  "marathons": [
+   "m01"
+  ]
  },
  {
   "id": "c02",
@@ -1839,7 +1842,10 @@
   "youtubeId": "XQHQK-lAbBY",
   "youtubeUrl": "https://www.youtube.com/watch?v=XQHQK-lAbBY",
   "publishedAt": "2026-12-22T18:00:01+00:00",
-  "liveTitle": "Pip and the Giant Snowball | Funny Cartoon for Kids"
+  "liveTitle": "Pip and the Giant Snowball | Funny Cartoon for Kids",
+  "marathons": [
+   "m01"
+  ]
  },
  {
   "id": "ep23",
@@ -2045,7 +2051,10 @@
   "youtubeId": "Z3AEnLb0oMQ",
   "youtubeUrl": "https://www.youtube.com/watch?v=Z3AEnLb0oMQ",
   "publishedAt": "2026-12-23T18:00:40+00:00",
-  "liveTitle": "Pip and the Runaway Robot Vacuum | Funny Cartoon for Kids"
+  "liveTitle": "Pip and the Runaway Robot Vacuum | Funny Cartoon for Kids",
+  "marathons": [
+   "m01"
+  ]
  },
  {
   "id": "ep25",
@@ -2248,7 +2257,10 @@
   "youtubeId": "3f0fG8xXEQU",
   "youtubeUrl": "https://www.youtube.com/watch?v=3f0fG8xXEQU",
   "publishedAt": "2026-12-24T18:00:00+00:00",
-  "liveTitle": "Pip and the Tangled Lights | Funny Cartoon for Kids"
+  "liveTitle": "Pip and the Tangled Lights | Funny Cartoon for Kids",
+  "marathons": [
+   "m01"
+  ]
  },
  {
   "id": "ep27",
@@ -2453,7 +2465,10 @@
   "youtubeId": "baygMI1lvvM",
   "youtubeUrl": "https://www.youtube.com/watch?v=baygMI1lvvM",
   "publishedAt": "2026-12-25T18:00:34+00:00",
-  "liveTitle": "Pip and the Giant Pillow Fort | Funny Cartoon for Kids"
+  "liveTitle": "Pip and the Giant Pillow Fort | Funny Cartoon for Kids",
+  "marathons": [
+   "m01"
+  ]
  },
  {
   "id": "ep29",
@@ -2654,7 +2669,10 @@
   "youtubeId": "MxwAm8yglHo",
   "youtubeUrl": "https://www.youtube.com/watch?v=MxwAm8yglHo",
   "publishedAt": "2026-12-26T18:00:13+00:00",
-  "liveTitle": "Pip and the Science Fair Volcano | Funny Cartoon for Kids"
+  "liveTitle": "Pip and the Science Fair Volcano | Funny Cartoon for Kids",
+  "marathons": [
+   "m01"
+  ]
  },
  {
   "id": "ep31",
@@ -2705,15 +2723,20 @@
   "snapshots": [],
   "remakeOf": null,
   "series": null,
-  "status": "scheduled",
+  "status": "published",
   "publisher": "zernio",
   "scheduledFor": "2026-12-27T17:00",
   "zernioPostId": "6b2f9dafd7131ee5ff46c3b9",
   "mediaUrl": "https://media.zernio.com/media/1798282606233_20e95c12566fb8f2_ep31.mp4",
   "inPlaylists": [
-   "siblings"
+   "siblings",
+   "all"
   ],
-  "thumbnail": "thumbs/ep31.jpg"
+  "thumbnail": "thumbs/ep31.jpg",
+  "youtubeId": "cXObYhCCcik",
+  "youtubeUrl": "https://www.youtube.com/watch?v=cXObYhCCcik",
+  "publishedAt": "2026-12-27T15:00:08+00:00",
+  "liveTitle": "When you have a WOBBLY tooth 🦷"
  },
  {
   "id": "ep32",
@@ -2767,15 +2790,20 @@
   "snapshots": [],
   "remakeOf": null,
   "series": null,
-  "status": "scheduled",
+  "status": "published",
   "publisher": "zernio",
   "scheduledFor": "2026-12-27T23:00",
   "zernioPostId": "6b2f9db4cf29c6eee1664284",
   "mediaUrl": "https://media.zernio.com/media/1798282607147_faa6988a0c80375c_ep32.mp4",
   "inPlaylists": [
-   "holidays"
+   "holidays",
+   "all"
   ],
-  "thumbnail": "thumbs/ep32.jpg"
+  "thumbnail": "thumbs/ep32.jpg",
+  "youtubeId": "gZ2qOVNlVN8",
+  "youtubeUrl": "https://www.youtube.com/watch?v=gZ2qOVNlVN8",
+  "publishedAt": "2026-12-27T21:00:02+00:00",
+  "liveTitle": "Types of kids on NEW YEAR'S EVE 🎆"
  },
  {
   "id": "lf07",
@@ -2835,15 +2863,23 @@
   "snapshots": [],
   "thumbnailFrame": 91.4,
   "playlist": "episodes",
-  "status": "scheduled",
+  "status": "published",
   "publisher": "zernio",
   "scheduledFor": "2026-12-27T20:00",
   "zernioPostId": "6b2f9db1a83c16ccea2cdbe4",
   "mediaUrl": "https://media.zernio.com/media/1798282608082_63c52ae82bd50dff_lf07.mp4",
   "inPlaylists": [
-   "episodes"
+   "episodes",
+   "all"
   ],
-  "thumbnail": "thumbs/lf07.jpg"
+  "thumbnail": "thumbs/lf07.jpg",
+  "youtubeId": "tz-DPoI2QlA",
+  "youtubeUrl": "https://www.youtube.com/watch?v=tz-DPoI2QlA",
+  "publishedAt": "2026-12-27T18:00:18+00:00",
+  "liveTitle": "Pip and the Hot Cocoa Stand | Funny Cartoon for Kids",
+  "marathons": [
+   "m01"
+  ]
  },
  {
   "id": "lf08",
@@ -2911,7 +2947,10 @@
   "inPlaylists": [
    "episodes"
   ],
-  "thumbnail": "thumbs/lf08.jpg"
+  "thumbnail": "thumbs/lf08.jpg",
+  "marathons": [
+   "m01"
+  ]
  },
  {
   "id": "lf09",
@@ -2975,7 +3014,10 @@
   "inPlaylists": [
    "episodes"
   ],
-  "thumbnail": "thumbs/lf09.jpg"
+  "thumbnail": "thumbs/lf09.jpg",
+  "marathons": [
+   "m01"
+  ]
  },
  {
   "id": "ep33",
@@ -3036,5 +3078,242 @@
    "holidays"
   ],
   "thumbnail": "thumbs/ep33.jpg"
+ },
+ {
+  "id": "lf10",
+  "kind": "long",
+  "title": "Pip's Paper Airplane Flies Away! ✈️ | Funny Cartoon for Kids",
+  "titleStyle": "problem",
+  "format": "L1",
+  "topic": "everyday",
+  "cast": [
+   "pip",
+   "bo",
+   "mochi"
+  ],
+  "duration": 182,
+  "description": "Pip folds his best paper airplane ever, and on its very first flight it loops around the room and sails right out of the open window! He chases it down the street, past the pond where a duck wants to keep it, and up a tall tree, with big brother Bo and Mochi the cat helping. When it finally comes home, Mochi is already sleeping on it, so the brothers fold a whole fleet and hold a launch contest in the yard. A funny cartoon for kids with no words, so anyone can follow along.",
+  "chapters": [
+   "0:00 The best plane ever",
+   "0:20 Out the window!",
+   "0:45 The duck pond",
+   "1:10 Stuck in a tree",
+   "1:38 Carried by the wind",
+   "1:52 Back home",
+   "2:08 A whole fleet",
+   "2:42 Launch contest",
+   "2:56 The End"
+  ],
+  "focus": "pip",
+  "subNiche": "original-paper-airplane",
+  "hookType": "cold-open",
+  "titlePattern": "Pip's <thing> <goes wrong>! <emoji>",
+  "value": "keep trying, and turn a lost thing into a game together",
+  "tags": [
+   "cartoons for kids",
+   "funny cartoons",
+   "kids cartoon",
+   "full episode",
+   "cartoon episode",
+   "pip cartoon",
+   "blorp toons",
+   "mochi the cat",
+   "funny cat cartoon",
+   "big brother",
+   "cartoons with no words",
+   "kids tv",
+   "family friendly",
+   "paper airplane",
+   "paper plane",
+   "how to fly a paper airplane",
+   "chase",
+   "duck",
+   "stuck in a tree",
+   "windy day",
+   "launch contest",
+   "teamwork"
+  ],
+  "snapshots": [],
+  "thumbnailFrame": 11.6,
+  "playlist": "episodes",
+  "status": "written"
+ },
+ {
+  "id": "lf11",
+  "kind": "long",
+  "title": "Pip and the Giant Snowman | Funny Cartoon for Kids",
+  "titleStyle": "series",
+  "format": "L1",
+  "topic": "winter",
+  "cast": [
+   "pip",
+   "bo",
+   "mochi",
+   "kid1"
+  ],
+  "duration": 180,
+  "description": "Kip next door has the tallest snowman on the street, so Pip and big brother Bo set out to build a giant one. The bottom ball gets huge, the middle needs a ramp, and when Pip climbs the ladder with the head, it slips, rolls down the hill getting bigger and bigger, and knocks over Kip's snowman! Pip says sorry, and the three kids build one giant snowman together, with a surprise hat from Mochi the cat. A funny winter cartoon for kids with no words, so anyone can follow along.",
+  "chapters": [
+   "0:00 The tallest snowman",
+   "0:20 A giant snowball",
+   "0:45 Too heavy!",
+   "1:12 Up the ladder",
+   "1:36 Runaway snowball",
+   "1:58 Sorry, Kip",
+   "2:12 Team snowman",
+   "2:38 The tallest snowman ever",
+   "2:54 The End"
+  ],
+  "focus": "ensemble",
+  "subNiche": "original-snowman",
+  "hookType": "cold-open",
+  "titlePattern": "Pip and the <thing>",
+  "value": "say sorry and fix it together",
+  "tags": [
+   "cartoons for kids",
+   "funny cartoons",
+   "kids cartoon",
+   "full episode",
+   "cartoon episode",
+   "pip cartoon",
+   "blorp toons",
+   "mochi the cat",
+   "funny cat cartoon",
+   "big brother",
+   "cartoons with no words",
+   "kids tv",
+   "family friendly",
+   "snowman",
+   "building a snowman",
+   "giant snowball",
+   "snow day",
+   "winter",
+   "winter cartoon",
+   "saying sorry",
+   "friendship",
+   "teamwork"
+  ],
+  "snapshots": [],
+  "thumbnailFrame": 111.2,
+  "playlist": "episodes",
+  "status": "written"
+ },
+ {
+  "id": "ep34",
+  "title": "Types of kids on a ROAD TRIP 🚗",
+  "format": "F2",
+  "topic": "everyday",
+  "cast": [
+   "pip",
+   "bo",
+   "kid1",
+   "mochi"
+  ],
+  "duration": 21.6,
+  "description": "Four kinds of kids on a road trip. Are We There Yet asks 99 times before the first road sign. The Snack Eater eats every snack in the car five minutes in. The Window Artist fogs up the window and draws a smiley and a heart. And the last type is Mochi the cat, who meows the whole way and falls asleep the second you arrive. Which one are you?",
+  "focus": "ensemble",
+  "hook": "\"Types of kids on a ROAD TRIP\" title card",
+  "loop": "Which one are YOU?",
+  "subNiche": "road-trip-types",
+  "hookType": "list-title",
+  "titlePattern": "Types of kids <on/during> X",
+  "thumbnailFrame": 5.2,
+  "value": "every family trip has all kinds of kids",
+  "tags": [
+   "types of kids",
+   "funny shorts",
+   "kids cartoon",
+   "road trip",
+   "car ride",
+   "are we there yet",
+   "family trip",
+   "snacks",
+   "blorp toons",
+   "mochi the cat",
+   "cartoons for kids",
+   "funny cartoons",
+   "types of kids shorts",
+   "funny kids",
+   "pip cartoon",
+   "big brother",
+   "car trip with kids",
+   "road trip with kids",
+   "family friendly",
+   "kids tv",
+   "funny cat"
+  ],
+  "titleSuffix": true,
+  "playlist": "siblings",
+  "snapshots": [],
+  "remakeOf": null,
+  "series": null,
+  "status": "written"
+ },
+ {
+  "id": "m01",
+  "kind": "long",
+  "title": "Pip's Funniest Winter Episodes | 20 Minutes of Funny Cartoons for Kids",
+  "format": "M1",
+  "topic": "winter",
+  "cast": [
+   "pip",
+   "bo",
+   "mochi",
+   "mom"
+  ],
+  "duration": 1236,
+  "description": "Twenty minutes of Pip, big brother Bo and Mochi the cat in nine full episodes. Stay up for the New Year's countdown, watch a science fair volcano go kaboom, find your way through a snow maze, untangle the holiday lights, chase a runaway robot vacuum, run a hot cocoa stand and build the best pillow fort ever. Funny cartoons for kids with no words, so anyone can follow along.",
+  "chapters": [
+   "0:00 Pip and the New Year's Countdown",
+   "3:10 Pip and the Science Fair Volcano",
+   "5:12 Can Pip Escape the Snow Maze? 🧩",
+   "8:18 Pip and the Tangled Lights",
+   "10:20 Pip and the Runaway Robot Vacuum",
+   "12:22 Pip and the Hot Cocoa Stand",
+   "14:24 Pip and the Giant Snowball",
+   "16:26 Pip and the Missing Controller",
+   "18:28 Pip and the Giant Pillow Fort"
+  ],
+  "episodes": [
+   "lf09",
+   "lf06",
+   "lf08",
+   "lf04",
+   "lf03",
+   "lf07",
+   "lf02",
+   "lf01",
+   "lf05"
+  ],
+  "tags": [
+   "cartoons for kids",
+   "funny cartoons",
+   "kids cartoon",
+   "full episodes",
+   "cartoon compilation",
+   "20 minutes",
+   "winter cartoon",
+   "new years eve",
+   "science fair volcano",
+   "snow maze",
+   "hot cocoa",
+   "pillow fort",
+   "robot vacuum",
+   "pip cartoon",
+   "blorp toons",
+   "mochi the cat",
+   "big brother",
+   "cartoons with no words",
+   "kids tv",
+   "family friendly"
+  ],
+  "focus": "ensemble",
+  "subNiche": "marathon-winter",
+  "hookType": "cold-open",
+  "titlePattern": "Pip's Funniest <theme> Episodes | N Minutes of Funny Cartoons for Kids",
+  "snapshots": [],
+  "playlist": "episodes",
+  "status": "rendered",
+  "thumbnail": "thumbs/m01.jpg"
  }
 ]

@@ -1,5 +1,12 @@
 # Learnings (newest first)
 
+## 2026-12-29: Daily run (runner thread)
+- **Custom thumbnails work** (Ori re-verified his phone on Dec 29): lf01–lf09, c01, c02 back-filled in one go, all 11 jobs succeeded, no rate limit. Compare each video's views 2–3 days before and after to see what the designed thumbnails add.
+- **lf08 (first Pip's Puzzle, the snow maze) had 193 views in ~20 h**, the best first day of any original; lf06's 216 came from a Saturday evening. The puzzle format (H18) looks strong: three puzzle episodes a week stays the plan.
+- lf06 stopped at ~362 on day 3; lf09 (New Year's countdown) 28 at ~17 h and ep33 1, both weak so far.
+- A shell game (three gifts, four swaps of one second each, finished before the countdown) is easy to build with `slotsAt(k)` in lf12; worth reusing.
+- Scrolling scenes: move the world with an offset (`world(ctx, t, off)`) and keep the hero at a fixed x, so faces never leave the frame.
+
 ## 2026-12-28: Daily run (runner thread)
 - **lf06 kept growing on day 2:** 216 (~17 h) → 363 (~41 h). It is the first original that did not stop after the first day, so YouTube widened its test. Its thumbnail was still the auto frame (custom thumbnails 403), so the story and the big visible moment carried it. Keep making originals around one big visible event (an eruption, a crash, a runaway thing) and put that event in the thumbnail frame.
 - lf07 "Hot Cocoa Stand" had only 11 views at ~17 h, the weakest original so far. A calm business story with no big event; avoid that shape.

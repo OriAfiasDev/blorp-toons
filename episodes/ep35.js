@@ -18,7 +18,7 @@
     { t: 2.3, name: 'whoosh' }, { t: 2.8, name: 'zoom', p: .9 }, { t: 5.2, name: 'crash' }, { t: 5.4, name: 'clicks', p: 1.2 }, { t: 6.2, name: 'trombone' },
     { t: 7.1, name: 'whoosh' }, { t: 8.2, name: 'gulp' }, { t: 9.0, name: 'whoosh', p: 1.3 }, { t: 9.8, name: 'tiptoe' }, { t: 10.8, name: 'gulp', p: 1.2 }, { t: 11.2, name: 'rimshot' },
     { t: 11.9, name: 'whoosh' }, ...[12.8, 13.8, 14.8, 15.6].map((t, i) => ({ t, name: 'pop', p: 1 + i * .15 })), { t: 16.2, name: 'boing', p: .8 },
-    { t: 16.7, name: 'whoosh' }, { t: 17.6, name: 'bloop_down' }, ...[18.4, 18.8, 19.2, 19.6, 20.0].map(t => ({ t, name: 'tiptoe', p: 1.4 })), { t: 19.6, name: 'gasp' }, { t: 20.6, name: 'rimshot' },
+    { t: 16.7, name: 'whoosh' }, { t: 17.6, name: 'bloop_down' }, ...[18.4, 18.8, 19.2, 19.6, 20.0].map(t => ({ t, name: 'tiptoe', p: 1.4 })), { t: 19.6, name: 'bloop_up' }, { t: 20.6, name: 'rimshot' },
   ];
   const music = { style: 'bouncy', bpm: 124, seed: 35, sections: [{ t0: 0, t1: 2.4, gain: .85 }, { t0: 2.4, t1: 7.2, gain: .85 }, { t0: 7.2, t1: 12.0, style: 'sneaky', gain: .6 }, { t0: 12.0, t1: 16.8, style: 'quirky', gain: .8 }, { t0: 16.8, t1: 21.6, style: 'sneaky', gain: .6 }] };
   const SEG = [2.4, 7.2, 12.0, 16.8, 21.6];

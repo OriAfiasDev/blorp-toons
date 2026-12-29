@@ -160,8 +160,8 @@
  },
  "thumbnails": {
   "_doc": "Custom thumbnails (STRATEGY 0). Ori phone-verified the channel 2026-12-26; first API test the same day got 403 (YouTube may take up to 24 h). RUNBOOK 2c.5 retries each run and flips this to true on the first success.",
-  "customAllowed": false,
-  "lastTest": "2026-12-26T12:02Z 403 again, right after Ori reconnected YouTube in Zernio; retry each run"
+  "customAllowed": true,
+  "lastTest": "2026-12-29T06:50Z success on lf06 after Ori re-verified the phone; back-filled lf01-lf09, c01, c02 the same morning"
  },
  "seasonalCalendar": [
   {

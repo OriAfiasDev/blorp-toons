@@ -2939,7 +2939,7 @@
   "snapshots": [],
   "thumbnailFrame": 135.2,
   "playlist": "episodes",
-  "status": "scheduled",
+  "status": "published",
   "publisher": "zernio",
   "scheduledFor": "2026-12-28T16:00",
   "zernioPostId": "6b30f1c272be25c022aea614",
@@ -2950,7 +2950,9 @@
   "thumbnail": "thumbs/lf08.jpg",
   "marathons": [
    "m01"
-  ]
+  ],
+  "youtubeId": "jWLN1CpIOAM",
+  "youtubeUrl": "https://www.youtube.com/watch?v=jWLN1CpIOAM"
  },
  {
   "id": "lf09",
@@ -3006,7 +3008,7 @@
   "snapshots": [],
   "thumbnailFrame": 161.6,
   "playlist": "episodes",
-  "status": "scheduled",
+  "status": "published",
   "publisher": "zernio",
   "scheduledFor": "2026-12-28T20:00",
   "zernioPostId": "6b30f1c523b9a7ba7f12d2ec",
@@ -3017,7 +3019,9 @@
   "thumbnail": "thumbs/lf09.jpg",
   "marathons": [
    "m01"
-  ]
+  ],
+  "youtubeId": "6nzmr9KhqwM",
+  "youtubeUrl": "https://www.youtube.com/watch?v=6nzmr9KhqwM"
  },
  {
   "id": "ep33",

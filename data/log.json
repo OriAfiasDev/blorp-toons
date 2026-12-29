@@ -2954,7 +2954,8 @@
   "zernioPostId": "6b30f1c272be25c022aea614",
   "mediaUrl": "https://media.zernio.com/media/1798369658890_420b397faa58d938_lf08.mp4",
   "inPlaylists": [
-   "episodes"
+   "episodes",
+   "all"
   ],
   "thumbnail": "thumbs/lf08.jpg",
   "marathons": [
@@ -2962,7 +2963,9 @@
   ],
   "youtubeId": "jWLN1CpIOAM",
   "youtubeUrl": "https://www.youtube.com/watch?v=jWLN1CpIOAM",
-  "customThumbAt": "2026-12-29T06:50Z"
+  "customThumbAt": "2026-12-29T06:50Z",
+  "publishedAt": "2026-12-28T14:00:21+00:00",
+  "liveTitle": "Can Pip Escape the Snow Maze? 🧩 | Funny Cartoon for Kids"
  },
  {
   "id": "lf09",
@@ -3024,7 +3027,8 @@
   "zernioPostId": "6b30f1c523b9a7ba7f12d2ec",
   "mediaUrl": "https://media.zernio.com/media/1798369659752_7ef134b1e3055c3b_lf09.mp4",
   "inPlaylists": [
-   "episodes"
+   "episodes",
+   "all"
   ],
   "thumbnail": "thumbs/lf09.jpg",
   "marathons": [
@@ -3032,7 +3036,9 @@
   ],
   "youtubeId": "6nzmr9KhqwM",
   "youtubeUrl": "https://www.youtube.com/watch?v=6nzmr9KhqwM",
-  "customThumbAt": "2026-12-29T06:50Z"
+  "customThumbAt": "2026-12-29T06:50Z",
+  "publishedAt": "2026-12-28T18:00:28+00:00",
+  "liveTitle": "Pip and the New Year's Countdown | Funny Cartoon for Kids"
  },
  {
   "id": "ep33",
@@ -3084,15 +3090,20 @@
   "snapshots": [],
   "remakeOf": null,
   "series": null,
-  "status": "scheduled",
+  "status": "published",
   "publisher": "zernio",
   "scheduledFor": "2026-12-28T23:00",
   "zernioPostId": "6b30f1c709ad1c151c50f071",
   "mediaUrl": "https://media.zernio.com/media/1798369660653_7f3516725f537eea_ep33.mp4",
   "inPlaylists": [
-   "holidays"
+   "holidays",
+   "all"
   ],
-  "thumbnail": "thumbs/ep33.jpg"
+  "thumbnail": "thumbs/ep33.jpg",
+  "youtubeId": "Km3YIIAGgag",
+  "youtubeUrl": "https://www.youtube.com/watch?v=Km3YIIAGgag",
+  "publishedAt": "2026-12-28T21:00:15+00:00",
+  "liveTitle": "Types of kids on a SNOW DAY ❄️"
  },
  {
   "id": "lf10",
@@ -3361,5 +3372,178 @@
   "inPlaylists": [
    "episodes"
   ]
+ },
+ {
+  "id": "lf12",
+  "kind": "long",
+  "title": "Can Pip Get the Party Ready by Midnight? 🧩 | Funny Cartoon for Kids",
+  "titleStyle": "problem",
+  "format": "L2",
+  "topic": "holidays",
+  "cast": [
+   "pip",
+   "bo",
+   "mochi"
+  ],
+  "duration": 192,
+  "description": "It's New Year's Eve, and Mochi the cat jumps into the party box and runs off with it! Pip has to chase her through the house and solve six puzzles to get the party ready by midnight. Watch the gifts get shuffled and find the party hats, follow the tangled strings to the balloon, pick Bo's shadow, find the clock that says midnight, spot what changed on the cake, and find the way through the big maze. Each puzzle has a 5-second countdown, so you can solve it with Pip. A funny New Year's puzzle cartoon for kids with no words, so anyone can play along.",
+  "chapters": [
+   "0:00 Mochi takes the party box",
+   "0:22 Puzzle 1: Where are the party hats?",
+   "0:44 Puzzle 2: Which string?",
+   "1:06 Puzzle 3: Which shadow?",
+   "1:28 Puzzle 4: Which clock?",
+   "1:50 Puzzle 5: What changed?",
+   "2:12 Puzzle 6: The big maze",
+   "2:38 Happy New Year!",
+   "3:06 The End"
+  ],
+  "focus": "pip",
+  "subNiche": "puzzle-new-years-party",
+  "hookType": "cold-open",
+  "titlePattern": "Can Pip <do X>? 🧩",
+  "value": "watch carefully, and keep going until the job is done",
+  "tags": [
+   "cartoons for kids",
+   "funny cartoons",
+   "kids cartoon",
+   "pip cartoon",
+   "blorp toons",
+   "mochi the cat",
+   "big brother",
+   "cartoons with no words",
+   "kids tv",
+   "family friendly",
+   "kids puzzles",
+   "puzzle cartoon",
+   "shell game",
+   "maze for kids",
+   "spot the difference",
+   "which shadow",
+   "brain teaser for kids",
+   "can you solve it",
+   "new years eve",
+   "new year party",
+   "happy new year",
+   "countdown to midnight",
+   "party hats",
+   "funny puzzles for kids"
+  ],
+  "snapshots": [],
+  "thumbnailFrame": 22.95,
+  "playlist": "episodes",
+  "status": "written"
+ },
+ {
+  "id": "lf13",
+  "kind": "long",
+  "title": "Pip and the Runaway Sled | Funny Cartoon for Kids",
+  "titleStyle": "series",
+  "format": "L1",
+  "topic": "winter",
+  "cast": [
+   "pip",
+   "bo",
+   "mochi",
+   "kid1"
+  ],
+  "duration": 180,
+  "description": "Pip gets a shiny new sled and doesn't want to give big brother Bo a turn. But when he pushes off alone, the sled won't stop! It knocks a snowman's head right onto Pip, spins across the frozen pond and zooms under Kip's legs, while Bo and Mochi the cat run after him. Bo takes a shortcut and builds a giant soft snow pile at the bottom of the hill. PLOP! Pip says sorry, gives Bo his turn, and the brothers ride down together. A funny winter cartoon for kids with no words, so anyone can follow along.",
+  "chapters": [
+   "0:00 My new sled!",
+   "0:20 The runaway sled",
+   "0:44 The frozen pond",
+   "1:08 Jump, Kip!",
+   "1:32 Bo's plan",
+   "1:54 PLOP!",
+   "2:12 Your turn, Bo",
+   "2:30 Together",
+   "2:42 Sled train",
+   "2:54 The End"
+  ],
+  "focus": "ensemble",
+  "subNiche": "original-sled",
+  "hookType": "cold-open",
+  "titlePattern": "Pip and the <thing>",
+  "value": "share, and thank the people who help you",
+  "tags": [
+   "cartoons for kids",
+   "funny cartoons",
+   "kids cartoon",
+   "pip cartoon",
+   "blorp toons",
+   "mochi the cat",
+   "big brother",
+   "cartoons with no words",
+   "kids tv",
+   "family friendly",
+   "full episode",
+   "cartoon episode",
+   "funny cat cartoon",
+   "sled",
+   "sledding",
+   "runaway sled",
+   "snow day",
+   "winter",
+   "winter cartoon",
+   "snowman",
+   "sharing",
+   "taking turns",
+   "brothers"
+  ],
+  "snapshots": [],
+  "thumbnailFrame": 29.6,
+  "playlist": "episodes",
+  "status": "written"
+ },
+ {
+  "id": "ep35",
+  "title": "Types of kids at the SUPERMARKET 🛒",
+  "format": "F2",
+  "topic": "everyday",
+  "cast": [
+   "pip",
+   "bo",
+   "kid1",
+   "mochi"
+  ],
+  "duration": 21.6,
+  "description": "Four kinds of kids at the supermarket. The Cart Racer rides the cart down the aisle and knocks over a tower of cans. The Sample Taster takes a free sample, then comes back in sunglasses for another. The Can We Get This kid fills the whole cart with candy and toys. And the last type is Mochi the cat, who hides in a cereal box and walks off with it. Which one are you?",
+  "focus": "ensemble",
+  "hook": "\"Types of kids at the SUPERMARKET\" title card",
+  "loop": "Which one are YOU?",
+  "subNiche": "supermarket-types",
+  "hookType": "list-title",
+  "titlePattern": "Types of kids <at/on> X",
+  "thumbnailFrame": 5.5,
+  "value": "every shopping trip has all kinds of kids",
+  "tags": [
+   "types of kids",
+   "types of kids shorts",
+   "funny shorts",
+   "kids cartoon",
+   "supermarket",
+   "grocery store",
+   "shopping with kids",
+   "shopping cart",
+   "free samples",
+   "can we get this",
+   "blorp toons",
+   "mochi the cat",
+   "funny cat",
+   "pip cartoon",
+   "big brother",
+   "cartoons for kids",
+   "funny cartoons",
+   "family friendly",
+   "kids tv",
+   "funny kids"
+  ],
+  "titleSuffix": true,
+  "playlist": "siblings",
+  "snapshots": [],
+  "remakeOf": null,
+  "series": null,
+  "status": "written"
  }
 ]

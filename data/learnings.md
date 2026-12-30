@@ -1,5 +1,11 @@
 # Learnings (newest first)
 
+## 2026-12-30: Daily run (runner thread)
+- **lf08 (snow maze puzzle) kept growing on day 2: 193 → 288.** Like lf06, YouTube widened the test. Both have a clear, visible problem in the first seconds (a maze, an eruption). Puzzle episodes stay at three a week.
+- lf10 (paper airplane, problem title, designed thumbnail) 64 at ~20 h; lf11 (giant snowman, series title) 28 at ~16 h; lf09 71 on day 2. Too early to call the H14 title test.
+- The Mom character is a stern silhouette by design (red eyes, crossed arms): use her for "uh-oh" moments only, never in a happy finale.
+- Gum bubbles and balloons above a character must be placed so the top stays inside the frame: top = y − 300·s − 2r; zoom the scene out (as in lf11) when a character has to float high above the ground.
+
 ## 2026-12-29: Daily run (runner thread)
 - **Custom thumbnails work** (Ori re-verified his phone on Dec 29): lf01–lf09, c01, c02 back-filled in one go, all 11 jobs succeeded, no rate limit. Compare each video's views 2–3 days before and after to see what the designed thumbnails add.
 - **lf08 (first Pip's Puzzle, the snow maze) had 193 views in ~20 h**, the best first day of any original; lf06's 216 came from a Saturday evening. The puzzle format (H18) looks strong: three puzzle episodes a week stays the plan.

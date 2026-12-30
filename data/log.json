@@ -3168,13 +3168,15 @@
   "zernioPostId": "6b3241bac320e07b8b19966a",
   "mediaUrl": "https://media.zernio.com/media/1798455683074_922787d656985d95_lf10.mp4",
   "inPlaylists": [
-   "episodes"
+   "episodes",
+   "all"
   ],
   "thumbnail": "thumbs/lf10.jpg",
   "youtubeId": "ZFQvtmQm9Ws",
   "youtubeUrl": "https://www.youtube.com/watch?v=ZFQvtmQm9Ws",
   "publishedAt": "2026-12-29T14:00:05+00:00",
-  "liveTitle": "Pip's Paper Airplane Flies Away! ✈️ | Funny Cartoon for Kids"
+  "liveTitle": "Pip's Paper Airplane Flies Away! ✈️ | Funny Cartoon for Kids",
+  "customThumbAt": "2026-12-30T10:49"
  },
  {
   "id": "lf11",
@@ -3240,13 +3242,15 @@
   "zernioPostId": "6b3241c1f7ae405f01309614",
   "mediaUrl": "https://media.zernio.com/media/1798455683923_f5ed5ee3c78d5b7f_lf11.mp4",
   "inPlaylists": [
-   "episodes"
+   "episodes",
+   "all"
   ],
   "thumbnail": "thumbs/lf11.jpg",
   "youtubeId": "Qr1tdXdb6fA",
   "youtubeUrl": "https://www.youtube.com/watch?v=Qr1tdXdb6fA",
   "publishedAt": "2026-12-29T18:00:23+00:00",
-  "liveTitle": "Pip and the Giant Snowman | Funny Cartoon for Kids"
+  "liveTitle": "Pip and the Giant Snowman | Funny Cartoon for Kids",
+  "customThumbAt": "2026-12-30T10:49"
  },
  {
   "id": "ep34",
@@ -3303,7 +3307,8 @@
   "zernioPostId": "6b3241c59dec6f958ba4c17c",
   "mediaUrl": "https://media.zernio.com/media/1798455685032_4fcae69355dad926_ep34.mp4",
   "inPlaylists": [
-   "siblings"
+   "siblings",
+   "all"
   ],
   "thumbnail": "thumbs/ep34.jpg",
   "youtubeId": "0POhWC2XU3E",
@@ -3643,7 +3648,15 @@
   "snapshots": [],
   "thumbnailFrame": 8.6,
   "playlist": "episodes",
-  "status": "written"
+  "status": "scheduled",
+  "publisher": "zernio",
+  "scheduledFor": "2026-12-31T16:00",
+  "zernioPostId": "6b34e55bfde9b9849f52fdfb",
+  "mediaUrl": "https://media.zernio.com/media/1798628636585_ea1b78727f3fff1e_lf14.mp4",
+  "inPlaylists": [
+   "episodes"
+  ],
+  "thumbnail": "thumbs/lf14.jpg"
  },
  {
   "id": "lf15",
@@ -3703,7 +3716,15 @@
   "snapshots": [],
   "thumbnailFrame": 49.5,
   "playlist": "episodes",
-  "status": "written"
+  "status": "scheduled",
+  "publisher": "zernio",
+  "scheduledFor": "2026-12-31T20:00",
+  "zernioPostId": "6b34e55f4f8ab82bef8dfcef",
+  "mediaUrl": "https://media.zernio.com/media/1798628637969_4665e53798b63dfc_lf15.mp4",
+  "inPlaylists": [
+   "episodes"
+  ],
+  "thumbnail": "thumbs/lf15.jpg"
  },
  {
   "id": "ep36",
@@ -3757,6 +3778,14 @@
   "snapshots": [],
   "remakeOf": null,
   "series": null,
-  "status": "written"
+  "status": "scheduled",
+  "publisher": "zernio",
+  "scheduledFor": "2026-12-31T23:00",
+  "zernioPostId": "6b34e56290486e57025fc980",
+  "mediaUrl": "https://media.zernio.com/media/1798628638912_f2179926d6f35a85_ep36.mp4",
+  "inPlaylists": [
+   "siblings"
+  ],
+  "thumbnail": "thumbs/ep36.jpg"
  }
 ]

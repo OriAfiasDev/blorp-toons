@@ -53,3 +53,11 @@ school holidays, so absolute numbers will likely dip after Jan 4.
   same title shape and thumbnail shape (e.g. lf06 → another science-fair episode).
 - Ask Ori for Studio Reach screenshots of lf06 and lf08 ("Content suggesting this video") to learn which clusters
   feed us.
+
+## Update 2026-12-30 evening: Studio screenshot for m01 (marathon, ~3.5 h old)
+YouTube suggested it next to a Spanish anime-style dragon video, a Spanish meme short, a Roblox/Squid Game family
+compilation, Digital Circus (Pomni & Jax) Roblox play and a Spanish Bluey clip, about one view each (`data/metrics/studio_2026-12-30_m01.md`).
+Confidence low: a few views in the first hours. Two hints to watch, not acted on yet: Spanish- and Portuguese-speaking
+viewers (lf04 also had 9 % Brazil; our cartoons have no words, so they travel), and Roblox / Digital Circus fans as a
+neighboring audience (gaming Shorts are already our best Shorts). If the next screenshots repeat this, add Spanish and
+Portuguese titles and descriptions in Studio (the API we use cannot set translations) and test a gaming-world original.

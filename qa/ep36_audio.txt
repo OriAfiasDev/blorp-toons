@@ -1,0 +1,2 @@
+peak 0.751 | mean rms 0.1217 | silences >=3s: none
+out/ep36_audio.png

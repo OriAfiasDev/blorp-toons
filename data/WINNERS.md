@@ -61,3 +61,12 @@ Confidence low: a few views in the first hours. Two hints to watch, not acted on
 viewers (lf04 also had 9 % Brazil; our cartoons have no words, so they travel), and Roblox / Digital Circus fans as a
 neighboring audience (gaming Shorts are already our best Shorts). If the next screenshots repeat this, add Spanish and
 Portuguese titles and descriptions in Studio (the API we use cannot set translations) and test a gaming-world original.
+
+## Update 2026-12-30 evening: Studio screenshot for lf08 (snow maze)
+The biggest single source of suggested views (8 %) is a "Cartoon Maze Escape!" video, the same one that fed lf04;
+the rest are "vs 1000 Doors", a broke-vs-rich prison escape, a Portuguese giant-robot cartoon and French Blippi
+(`data/metrics/studio_2026-12-30_lf08.md`). Two of our videos now point at the same neighbor, so the maze / escape /
+doors / rooms challenge cluster is where YouTube places us (confidence medium-high). Change: Pip's Puzzle every day
+from the Dec 31 run, with the challenge shapes that cluster uses (maze, N doors, N rooms) in our own look, a number or
+challenge in the title and the challenge itself in the thumbnail (RUNBOOK 5d 1d). Non-English neighbors keep showing
+up (Portuguese, French, Spanish), which supports adding Spanish and Portuguese titles later.

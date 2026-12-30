@@ -70,3 +70,12 @@ doors / rooms challenge cluster is where YouTube places us (confidence medium-hi
 from the Dec 31 run, with the challenge shapes that cluster uses (maze, N doors, N rooms) in our own look, a number or
 challenge in the title and the challenge itself in the thumbnail (RUNBOOK 5d 1d). Non-English neighbors keep showing
 up (Portuguese, French, Spanish), which supports adding Spanish and Portuguese titles later.
+
+## Update 2026-12-30 evening: Studio screenshot for lf06 (volcano)
+Its biggest source of suggested views is the same "Cartoon Maze Escape!" video, at 16.4 % (lf08 8 %, lf04 3.6 %);
+the rest are a times-tables video, "Good vs Bad Morning Routine", a polar-animals guessing video and another kids'
+maze (`data/metrics/studio_2026-12-30_lf06.md`). **Correction to finding 1:** the volcano won mainly because YouTube
+placed it next to that maze video, not because it is a science story. Our three best episodes are fed by one neighbor.
+Changes: science cut from twice a week to a once-a-week test (RUNBOOK 1e); packaging of puzzles and fitting stories
+moves toward that neighbor's family (round big-eyed lead, flat bright background, one big word, a challenge with a
+number), never its characters or art (RUNBOOK 1g). The puzzle-every-day decision stands.

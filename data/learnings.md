@@ -202,3 +202,10 @@
 - Winners: lf06 science-fair volcano 375, lf08 snow-maze puzzle 288 (still growing), lf04 tangled lights 150, lf03 robot vacuum 135. Losers: lf07 cocoa stand 15, lf11 snowman 28 (early), lf05 pillow fort 46.
 - Winners hook into a big existing kids' genre with a visible spectacle (science experiment, maze, gadget gone wild, holiday the day before); losers are cozy, low-stakes scenes. Snow alone is not a hook. Thumbnails did not make the winners (both took off before custom thumbnails worked; back-filled thumbnails did not revive old videos). Title style: no signal. Second waves arrive in US daytime/evening.
 - Changes: RUNBOOK 5d 1c (genre + spectacle rule, `genre` field), L2 four a week (daily if lf12 wins too), Pip's Science twice a week (1e), follow-up rule for winners (1f); H19, H20.
+
+## 2026-12-31: daily run (Fri Jan 1)
+- **m01, the first marathon (20:36, nine episodes), got 154 views in ~22 h**, more than double any Shorts compilation (c01 43, c02 61) and the third-best first day of any long video. Weekly marathons look worth keeping; next one Sat Jan 2 15:00.
+- **The second puzzle, lf12 (party puzzle, posted New Year's Eve eve 16:00), got only 56 in ~21 h**, against lf08's 193 in 18 h. One win and one middling result: the puzzle shape alone does not carry a video. Differences: lf08 was a maze in the title and thumbnail ("Escape the Snow Maze"); lf12 led with a party and a shell game. lf16 goes back to a challenge with a number ("Pip vs 100 Doors!") and a designed flat-background thumbnail (RUNBOOK 1g), which is the test of the Dec 30 packaging rule.
+- Snow story lf13 (runaway sled) 32 in ~17 h, in line with the "snow is a setting, not a hook" finding. lf10 paper airplane 87 at ~45 h, lf11 snowman 41.
+- First thumbnail built on `thumbBg` (lf16, lf17): Pip large, front-facing, the challenge or the gadget beside him, one bold phrase. Compare their click-through to zoomed-frame thumbnails once Ori sends Studio numbers.
+- New genre tag in the log (`genre`): lf16 puzzle, lf17 gadget.

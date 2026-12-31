@@ -3869,7 +3869,15 @@
   "snapshots": [],
   "thumbnailFrame": 9.0,
   "playlist": "episodes",
-  "status": "written"
+  "status": "scheduled",
+  "publisher": "zernio",
+  "scheduledFor": "2027-01-01T16:00",
+  "zernioPostId": "6b36371def3b93d6f4d9710f",
+  "mediaUrl": "https://media.zernio.com/media/1798715101569_1bb1c9a60be79aff_lf16.mp4",
+  "inPlaylists": [
+   "episodes"
+  ],
+  "thumbnail": "thumbs/lf16.jpg"
  },
  {
   "id": "lf17",
@@ -3929,7 +3937,15 @@
   "snapshots": [],
   "thumbnailFrame": 46.0,
   "playlist": "episodes",
-  "status": "written"
+  "status": "scheduled",
+  "publisher": "zernio",
+  "scheduledFor": "2027-01-01T20:00",
+  "zernioPostId": "6b363721a65e5e1cfc3c181c",
+  "mediaUrl": "https://media.zernio.com/media/1798715104040_ba12b720f4a4de98_lf17.mp4",
+  "inPlaylists": [
+   "episodes"
+  ],
+  "thumbnail": "thumbs/lf17.jpg"
  },
  {
   "id": "ep37",
@@ -3983,6 +3999,14 @@
   "snapshots": [],
   "remakeOf": null,
   "series": null,
-  "status": "written"
+  "status": "scheduled",
+  "publisher": "zernio",
+  "scheduledFor": "2027-01-01T23:00",
+  "zernioPostId": "6b363724c8fc65ca64494e8f",
+  "mediaUrl": "https://media.zernio.com/media/1798715105308_3ac811c66cccc239_ep37.mp4",
+  "inPlaylists": [
+   "siblings"
+  ],
+  "thumbnail": "thumbs/ep37.jpg"
  }
 ]

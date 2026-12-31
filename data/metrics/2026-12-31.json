@@ -1,0 +1,837 @@
+{
+ "pulledAt": "2026-12-31T10:45:00Z",
+ "brandId": "8690408",
+ "range": {
+  "from": "2026-11-18T00:00:00+02:00",
+  "to": "2026-12-17T23:59:59+02:00"
+ },
+ "note": "Daily run Dec 31. Views/likes from Zernio get_post_metrics.",
+ "videosAll": {
+  "metrics": [
+   "YTVV02",
+   "YTVV04",
+   "YTVV17",
+   "YTVV06",
+   "YTVV07",
+   "YTVV08",
+   "YTVV09",
+   "YTVV10",
+   "YTVV11",
+   "YTVV12"
+  ],
+  "response": {
+   "rows": [
+    [
+     "20261230210007",
+     "4ue2JTj-5z0",
+     "Types of kids at the SUPERMARKET 🛒",
+     0.0,
+     null,
+     null,
+     0.0,
+     null,
+     null,
+     null
+    ],
+    [
+     "20261230180009",
+     "jErMU70LGVU",
+     "Pip and the Runaway Sled",
+     32.0,
+     null,
+     null,
+     0.0,
+     null,
+     null,
+     null
+    ],
+    [
+     "20261230140018",
+     "O_Js8f2RSuw",
+     "Can Pip Get the Party Ready by Midnight? 🧩",
+     56.0,
+     null,
+     null,
+     0.0,
+     null,
+     null,
+     null
+    ],
+    [
+     "20261230130033",
+     "9z6XquUNio4",
+     "20 Minutes of Pip, Bo and Mochi",
+     154.0,
+     null,
+     null,
+     0.0,
+     null,
+     null,
+     null
+    ],
+    [
+     "20261229210001",
+     "0POhWC2XU3E",
+     "Types of kids on a ROAD TRIP 🚗",
+     13.0,
+     null,
+     null,
+     2.0,
+     null,
+     null,
+     null
+    ],
+    [
+     "20261229180023",
+     "Qr1tdXdb6fA",
+     "Pip and the Giant Snowman | Funny Cartoon for Kids",
+     41.0,
+     null,
+     null,
+     0.0,
+     null,
+     null,
+     null
+    ],
+    [
+     "20261229140005",
+     "ZFQvtmQm9Ws",
+     "Pip's Paper Airplane Flies Away! ✈️ | Funny Cartoon for Kids",
+     87.0,
+     null,
+     null,
+     0.0,
+     null,
+     null,
+     null
+    ],
+    [
+     "20261228210015",
+     "Km3YIIAGgag",
+     "Types of kids on a SNOW DAY ❄️",
+     1.0,
+     null,
+     null,
+     1.0,
+     null,
+     null,
+     null
+    ],
+    [
+     "20261228180028",
+     "6nzmr9KhqwM",
+     "Pip and the New Year's Countdown | Funny Cartoon for Kids",
+     74.0,
+     null,
+     null,
+     0.0,
+     null,
+     null,
+     null
+    ],
+    [
+     "20261228140021",
+     "jWLN1CpIOAM",
+     "Can Pip Escape the Snow Maze? 🧩 | Funny Cartoon for Kids",
+     291.0,
+     null,
+     null,
+     0.0,
+     null,
+     null,
+     null
+    ],
+    [
+     "20261227210002",
+     "gZ2qOVNlVN8",
+     "Types of kids on NEW YEAR'S EVE 🎆",
+     17.0,
+     null,
+     null,
+     0.0,
+     null,
+     null,
+     null
+    ],
+    [
+     "20261227180018",
+     "tz-DPoI2QlA",
+     "Pip and the Hot Cocoa Stand | Funny Cartoon for Kids",
+     16.0,
+     null,
+     null,
+     0.0,
+     null,
+     null,
+     null
+    ],
+    [
+     "20261227150008",
+     "cXObYhCCcik",
+     "When you have a WOBBLY tooth 🦷",
+     0.0,
+     null,
+     null,
+     0.0,
+     null,
+     null,
+     null
+    ],
+    [
+     "20261226210017",
+     "M5qrIDWkcpI",
+     "Types of kids at a BIRTHDAY PARTY 🎂",
+     11.0,
+     null,
+     null,
+     0.0,
+     null,
+     null,
+     null
+    ],
+    [
+     "20261226180013",
+     "MxwAm8yglHo",
+     "Pip and the Science Fair Volcano | Funny Cartoon for Kids",
+     397.0,
+     null,
+     null,
+     2.0,
+     null,
+     null,
+     null
+    ],
+    [
+     "20261226150032",
+     "856bDT3MYMY",
+     "When you find your OLD TOYS while cleaning 🧸",
+     2.0,
+     null,
+     null,
+     0.0,
+     null,
+     null,
+     null
+    ],
+    [
+     "20261226130039",
+     "CuRT1ASFuas",
+     "Gamer Fails: Pip's Funniest Video Game Moments | Funny Cartoons for Kids",
+     61.0,
+     null,
+     null,
+     0.0,
+     null,
+     null,
+     null
+    ],
+    [
+     "20261225210001",
+     "MiP9wosWhsY",
+     "Types of kids playing VIDEO GAMES 🎮",
+     40.0,
+     null,
+     null,
+     0.0,
+     null,
+     null,
+     null
+    ],
+    [
+     "20261225180034",
+     "baygMI1lvvM",
+     "Pip and the Giant Pillow Fort | Funny Cartoon for Kids",
+     45.0,
+     null,
+     null,
+     0.0,
+     null,
+     null,
+     null
+    ],
+    [
+     "20261225140011",
+     "gChtdNuBOR0",
+     "When the game UPDATE takes forever 🎮",
+     0.0,
+     null,
+     null,
+     0.0,
+     null,
+     null,
+     null
+    ],
+    [
+     "20261224210011",
+     "VixBA-SW6TE",
+     "Types of kids on CHRISTMAS MORNING 🎄",
+     24.0,
+     null,
+     null,
+     0.0,
+     null,
+     null,
+     null
+    ],
+    [
+     "20261224180000",
+     "3f0fG8xXEQU",
+     "Pip and the Tangled Lights | Funny Cartoon for Kids",
+     150.0,
+     null,
+     null,
+     2.0,
+     null,
+     null,
+     null
+    ],
+    [
+     "20261224140034",
+     "6fW7CH2LlbU",
+     "When you're TOO EXCITED to sleep 🎄",
+     9.0,
+     null,
+     null,
+     0.0,
+     null,
+     null,
+     null
+    ],
+    [
+     "20261223210018",
+     "LF_Mhvj8D_E",
+     "Types of kids WAITING for Santa 🎅",
+     16.0,
+     null,
+     null,
+     1.0,
+     null,
+     null,
+     null
+    ],
+    [
+     "20261223180040",
+     "Z3AEnLb0oMQ",
+     "Pip and the Runaway Robot Vacuum | Funny Cartoon for Kids",
+     135.0,
+     null,
+     null,
+     0.0,
+     null,
+     null,
+     null
+    ],
+    [
+     "20261223140000",
+     "HOfRKMVHw-M",
+     "When you find the HIDDEN presents 🎁",
+     3.0,
+     null,
+     null,
+     0.0,
+     null,
+     null,
+     null
+    ],
+    [
+     "20261222210039",
+     "PK-ssmrnAfA",
+     "Types of kids at the DINNER table 🍝",
+     3.0,
+     null,
+     null,
+     0.0,
+     null,
+     null,
+     null
+    ],
+    [
+     "20261222180001",
+     "XQHQK-lAbBY",
+     "Pip and the Giant Snowball | Funny Cartoon for Kids",
+     65.0,
+     null,
+     null,
+     0.0,
+     null,
+     null,
+     null
+    ],
+    [
+     "20261222140032",
+     "d4efhedQIV0",
+     "When you smell COOKIES in the oven 🍪",
+     4.0,
+     null,
+     null,
+     0.0,
+     null,
+     null,
+     null
+    ],
+    [
+     "20261222100030",
+     "CRs4hZ0w0a8",
+     "When you step on a toy BLOCK at night 😱🧱",
+     3.0,
+     null,
+     null,
+     0.0,
+     null,
+     null,
+     null
+    ],
+    [
+     "20261222051029",
+     "q3zf5FRX2cc",
+     "Pip and the Missing Controller | Funny Cartoon for Kids",
+     83.0,
+     null,
+     null,
+     1.0,
+     null,
+     null,
+     null
+    ],
+    [
+     "20261221210016",
+     "n1mfYMUX6Jk",
+     "Types of kids decorating the TREE 🎄",
+     2.0,
+     null,
+     null,
+     0.0,
+     null,
+     null,
+     null
+    ],
+    [
+     "20261220210010",
+     "t3Rqf_ZqdDs",
+     "Types of kids at a SLEEPOVER 🌙",
+     0.0,
+     null,
+     null,
+     0.0,
+     null,
+     null,
+     null
+    ],
+    [
+     "20261220150020",
+     "F_2CoHqgclI",
+     "When you hear MOM'S CAR outside 😱🧹",
+     2.0,
+     null,
+     null,
+     0.0,
+     null,
+     null,
+     null
+    ],
+    [
+     "20261219210027",
+     "VrxHyF2H7s4",
+     "When the game is SAVING and the cat walks by 😱🎮",
+     3.0,
+     null,
+     null,
+     0.0,
+     null,
+     null,
+     null
+    ],
+    [
+     "20261219150022",
+     "6m8sGesFqLk",
+     "Types of kids on a SNOW DAY ❄️",
+     9.0,
+     null,
+     null,
+     1.0,
+     null,
+     null,
+     null
+    ],
+    [
+     "20261219130029",
+     "SPJEOeOuCyg",
+     "Best of the Week: Pip, Bo and Mochi | Funny Cartoons for Kids",
+     44.0,
+     null,
+     null,
+     0.0,
+     null,
+     null,
+     null
+    ],
+    [
+     "20261218210023",
+     "udNm4dJ6Wq8",
+     "Me trying to WRAP a present 🎁😅",
+     5.0,
+     null,
+     null,
+     0.0,
+     null,
+     null,
+     null
+    ],
+    [
+     "20261218140020",
+     "1Z3wY8pMavA",
+     "5 minutes of GAMING vs 5 minutes of WAITING ⏰😩",
+     0.0,
+     null,
+     null,
+     0.0,
+     null,
+     null,
+     null
+    ],
+    [
+     "20261217210028",
+     "X60B_nt2TEE",
+     "Me vs my BIG brother at video games 🎮😤",
+     2.0,
+     null,
+     null,
+     1.0,
+     null,
+     null,
+     null
+    ],
+    [
+     "20261217140016",
+     "IL7GwMIZhss",
+     "The LAST 10 seconds before WINTER BREAK ❄️🔔",
+     3.0,
+     null,
+     null,
+     1.0,
+     null,
+     null,
+     null
+    ],
+    [
+     "20261216210022",
+     "MXj26RprWAc",
+     "Cleaning my room in 10 seconds 🧹😅",
+     6.0,
+     null,
+     null,
+     2.0,
+     null,
+     null,
+     null
+    ],
+    [
+     "20261216140025",
+     "6Fuctatt27M",
+     "Types of kids opening a PRESENT 🎁",
+     9.0,
+     null,
+     null,
+     2.0,
+     null,
+     null,
+     null
+    ],
+    [
+     "20261215210038",
+     "OJ9_aDI4EQU",
+     "Having a BIG brother be like 😤🍪",
+     5.0,
+     null,
+     null,
+     2.0,
+     null,
+     null,
+     null
+    ],
+    [
+     "20261215140023",
+     "MPbQFy3FP3s",
+     "Ranking homework EXCUSES 📚😅",
+     5.0,
+     null,
+     null,
+     2.0,
+     null,
+     null,
+     null
+    ],
+    [
+     "20261214210400",
+     "jtdNuqhmyvA",
+     "Never tell a cat NO 😾",
+     3.0,
+     null,
+     null,
+     2.0,
+     null,
+     null,
+     null
+    ],
+    [
+     "20261213215024",
+     "lX3XEeYlS_4",
+     "When your phone hits 1% 😱🔋",
+     9.0,
+     null,
+     null,
+     4.0,
+     null,
+     null,
+     null
+    ],
+    [
+     "20261213150647",
+     "vIdkd8h40Yw",
+     "Winter break: Expectation vs Reality ❄️😭",
+     3.0,
+     null,
+     null,
+     3.0,
+     null,
+     null,
+     null
+    ],
+    [
+     "20261212150724",
+     "FJos9y1vGFg",
+     "Sneaking to play games at 2AM 🎮🌙",
+     3.0,
+     null,
+     null,
+     2.0,
+     null,
+     null,
+     null
+    ],
+    [
+     "20261210210447",
+     "BU52mUm68KA",
+     "Types of kids during a TEST 📝",
+     18.0,
+     null,
+     null,
+     4.0,
+     null,
+     null,
+     null
+    ],
+    [
+     "20261209210505",
+     "ILtM0pnSXrY",
+     "When the WiFi dies at the FINAL BOSS 😭",
+     21.0,
+     null,
+     null,
+     3.0,
+     null,
+     null,
+     null
+    ]
+   ]
+  }
+ },
+ "videosPublishedInRange": {
+  "metrics": [
+   "YTVP02",
+   "YTVP04",
+   "YTVP17",
+   "YTVP06",
+   "YTVP07",
+   "YTVP08",
+   "YTVP09",
+   "YTVP12"
+  ],
+  "response": {
+   "rows": [
+    [
+     "20261210210447",
+     "BU52mUm68KA",
+     "Types of kids during a TEST 📝 #shorts",
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     "20261209210505",
+     "ILtM0pnSXrY",
+     "When the WiFi dies at the FINAL BOSS 😭 #shorts #gaming",
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   ]
+  }
+ },
+ "evolution": {
+  "metrics": [
+   "YTEV01",
+   "YTEV02",
+   "YTEV05",
+   "YTEV06",
+   "YTEV13",
+   "YTEV19"
+  ],
+  "response": {
+   "rows": [
+    [
+     "1.0",
+     "5.0",
+     "0.0",
+     "0.0",
+     null,
+     null,
+     "20261210"
+    ],
+    [
+     null,
+     "25.0",
+     "3.0",
+     "0.0",
+     null,
+     null,
+     "20261211"
+    ],
+    [
+     "4.0",
+     null,
+     null,
+     null,
+     null,
+     null,
+     "20261214"
+    ],
+    [
+     "1.0",
+     "6.0",
+     "0.0",
+     "0.0",
+     null,
+     null,
+     "20261209"
+    ],
+    [
+     "4.0",
+     null,
+     null,
+     null,
+     null,
+     null,
+     "20261215"
+    ],
+    [
+     "4.0",
+     "3.0",
+     "0.0",
+     "0.0",
+     null,
+     null,
+     "20261212"
+    ],
+    [
+     "4.0",
+     "4.0",
+     "0.0",
+     "0.0",
+     null,
+     null,
+     "20261213"
+    ],
+    [
+     null,
+     null,
+     null,
+     null,
+     "0.0",
+     "0.0",
+     "20261216"
+    ],
+    [
+     "1.0",
+     "0.0",
+     "1.0",
+     "0.0",
+     null,
+     null,
+     "20261208"
+    ],
+    [
+     "4.0",
+     "9.0",
+     "0.0",
+     "0.0",
+     null,
+     null,
+     "20261214"
+    ]
+   ]
+  }
+ },
+ "trafficSource": {
+  "metrics": [
+   "YTTS01",
+   "YTTS02"
+  ],
+  "response": {
+   "rows": []
+  }
+ },
+ "scheduledPosts": {
+  "response": {
+   "data": []
+  }
+ },
+ "zernioPosts": [
+  {
+   "id": "6b1f0e9c09608fdfe17c4c4e",
+   "externalId": "ep06",
+   "status": "published",
+   "platformPostId": "lX3XEeYlS_4"
+  },
+  {
+   "id": "6b1fcbb3b26a1ffbeff934fb",
+   "externalId": "ep07",
+   "status": "published",
+   "platformPostId": "MPbQFy3FP3s"
+  },
+  {
+   "id": "6b1fcbb65525dcab27ef2f9e",
+   "externalId": "ep08",
+   "status": "published",
+   "platformPostId": "OJ9_aDI4EQU"
+  },
+  {
+   "id": "6b211c3e705a2f7b1f8b819b",
+   "externalId": "ep09",
+   "status": "published",
+   "platformPostId": "6Fuctatt27M"
+  },
+  {
+   "id": "6b211ce3fd19cdc27780a74d",
+   "externalId": "ep10",
+   "status": "published",
+   "platformPostId": "MXj26RprWAc"
+  },
+  {
+   "id": "6b226dc20effd2f522b899e9",
+   "externalId": "ep11",
+   "status": "published",
+   "platformPostId": "IL7GwMIZhss"
+  },
+  {
+   "id": "6b226dcff63abf08f88fc7a0",
+   "externalId": "ep12",
+   "status": "published",
+   "platformPostId": "X60B_nt2TEE"
+  }
+ ]
+}

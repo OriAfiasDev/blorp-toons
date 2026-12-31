@@ -3380,15 +3380,21 @@
   "titlePattern": "Pip's Funniest <theme> Episodes | N Minutes of Funny Cartoons for Kids",
   "snapshots": [],
   "playlist": "episodes",
-  "status": "scheduled",
+  "status": "published",
   "thumbnail": "thumbs/m01.jpg",
   "publisher": "zernio",
   "scheduledFor": "2026-12-30T15:00",
   "zernioPostId": "6b323f47f9f9d10c71ab0869",
   "mediaUrl": "https://media.zernio.com/media/1798455079169_e9c33bdf8a62d282_m01.mp4",
   "inPlaylists": [
-   "episodes"
-  ]
+   "episodes",
+   "all"
+  ],
+  "youtubeId": "9z6XquUNio4",
+  "youtubeUrl": "https://www.youtube.com/watch?v=9z6XquUNio4",
+  "publishedAt": "2026-12-30T13:00:33+00:00",
+  "liveTitle": "20 Minutes of Pip, Bo and Mochi",
+  "customThumbAt": "2026-12-31T10:42"
  },
  {
   "id": "lf12",
@@ -3449,15 +3455,21 @@
   "snapshots": [],
   "thumbnailFrame": 22.95,
   "playlist": "episodes",
-  "status": "scheduled",
+  "status": "published",
   "publisher": "zernio",
   "scheduledFor": "2026-12-30T16:00",
   "zernioPostId": "6b339598331a0585b954cbd1",
   "mediaUrl": "https://media.zernio.com/media/1798542687536_41c8249c5238d73f_lf12.mp4",
   "inPlaylists": [
-   "episodes"
+   "episodes",
+   "all"
   ],
-  "thumbnail": "thumbs/lf12.jpg"
+  "thumbnail": "thumbs/lf12.jpg",
+  "youtubeId": "O_Js8f2RSuw",
+  "youtubeUrl": "https://www.youtube.com/watch?v=O_Js8f2RSuw",
+  "publishedAt": "2026-12-30T14:00:18+00:00",
+  "liveTitle": "Can Pip Get the Party Ready by Midnight? 🧩",
+  "customThumbAt": "2026-12-31T10:42"
  },
  {
   "id": "lf13",
@@ -3519,15 +3531,21 @@
   "snapshots": [],
   "thumbnailFrame": 29.6,
   "playlist": "episodes",
-  "status": "scheduled",
+  "status": "published",
   "publisher": "zernio",
   "scheduledFor": "2026-12-30T20:00",
   "zernioPostId": "6b33959cade37f1d4da66909",
   "mediaUrl": "https://media.zernio.com/media/1798542688395_2a2ce09449a36f15_lf13.mp4",
   "inPlaylists": [
-   "episodes"
+   "episodes",
+   "all"
   ],
-  "thumbnail": "thumbs/lf13.jpg"
+  "thumbnail": "thumbs/lf13.jpg",
+  "youtubeId": "jErMU70LGVU",
+  "youtubeUrl": "https://www.youtube.com/watch?v=jErMU70LGVU",
+  "publishedAt": "2026-12-30T18:00:09+00:00",
+  "liveTitle": "Pip and the Runaway Sled",
+  "customThumbAt": "2026-12-31T10:42"
  },
  {
   "id": "ep35",
@@ -3577,15 +3595,20 @@
   "snapshots": [],
   "remakeOf": null,
   "series": null,
-  "status": "scheduled",
+  "status": "published",
   "publisher": "zernio",
   "scheduledFor": "2026-12-30T23:00",
   "zernioPostId": "6b33959fa61e9eea3ef0b9ca",
   "mediaUrl": "https://media.zernio.com/media/1798542689384_48a228091bd5c23d_ep35.mp4",
   "inPlaylists": [
-   "siblings"
+   "siblings",
+   "all"
   ],
-  "thumbnail": "thumbs/ep35.jpg"
+  "thumbnail": "thumbs/ep35.jpg",
+  "youtubeId": "4ue2JTj-5z0",
+  "youtubeUrl": "https://www.youtube.com/watch?v=4ue2JTj-5z0",
+  "publishedAt": "2026-12-30T21:00:07+00:00",
+  "liveTitle": "Types of kids at the SUPERMARKET 🛒"
  },
  {
   "id": "lf14",
@@ -3787,5 +3810,179 @@
    "siblings"
   ],
   "thumbnail": "thumbs/ep36.jpg"
+ },
+ {
+  "id": "lf16",
+  "kind": "long",
+  "title": "Pip vs 100 Doors! Which One Is Safe? 🚪 | Funny Cartoon for Kids",
+  "titleStyle": "problem",
+  "format": "L2",
+  "genre": "puzzle",
+  "topic": "everyday",
+  "cast": [
+   "pip",
+   "bo",
+   "mochi"
+  ],
+  "duration": 192,
+  "description": "Mochi the cat grabs Pip's game controller and runs into the closet, and behind the closet door is a long hall of 100 doors! To get the controller back, Pip has to pick the right door six times. Follow the paw prints, find the keyhole that fits the star key, work out what number comes next, find the door with five stars, match Bo's colour card, and then spot the one gold door in a wall of 100 doors. Every wrong door hides a silly surprise, and each puzzle has a 5-second countdown, so you can solve it with Pip. A funny puzzle cartoon for kids with no words, so anyone can play along.",
+  "chapters": [
+   "0:00 Mochi takes the controller",
+   "0:22 Door 1: Follow the paw prints",
+   "0:44 Door 2: Which key?",
+   "1:06 Door 3: What comes next?",
+   "1:28 Door 4: Five stars",
+   "1:50 Door 5: Bo's colours",
+   "2:12 The wall of 100 doors",
+   "2:38 Behind the gold door",
+   "3:06 The End"
+  ],
+  "focus": "pip",
+  "subNiche": "puzzle-100-doors",
+  "hookType": "cold-open",
+  "titlePattern": "Pip vs <N> <things>! <question> 🚪",
+  "value": "look for clues before you choose, and share the fun",
+  "tags": [
+   "cartoons for kids",
+   "funny cartoons",
+   "kids cartoon",
+   "pip cartoon",
+   "blorp toons",
+   "mochi the cat",
+   "big brother",
+   "cartoons with no words",
+   "kids tv",
+   "family friendly",
+   "kids puzzles",
+   "puzzle cartoon",
+   "100 doors",
+   "which door",
+   "brain teaser for kids",
+   "can you solve it",
+   "spot the difference",
+   "number puzzle",
+   "find the gold door",
+   "funny puzzles for kids",
+   "choose the right door",
+   "door puzzle"
+  ],
+  "snapshots": [],
+  "thumbnailFrame": 9.0,
+  "playlist": "episodes",
+  "status": "written"
+ },
+ {
+  "id": "lf17",
+  "kind": "long",
+  "title": "Pip and the Super Magnet | Funny Cartoon for Kids",
+  "titleStyle": "series",
+  "format": "L1",
+  "genre": "gadget",
+  "topic": "everyday",
+  "cast": [
+   "pip",
+   "bo",
+   "mochi",
+   "mom"
+  ],
+  "duration": 180,
+  "description": "Pip opens a box with a big red super magnet, and a spoon flies across the room and sticks to it! Keys, coins and a toy car follow, so Pip turns the dial all the way to MAX. Pots and pans fly out of the kitchen, the magnet drags Pip across the floor and sticks him to the fridge, and then Mochi the cat and big brother Bo get stuck too. Mochi switches it off, and on low power the magnet helps clean up every spoon and finds Bo's lost toy robot. A funny cartoon for kids with no words, so anyone can follow along.",
+  "chapters": [
+   "0:00 The super magnet",
+   "0:20 MAX power",
+   "0:42 Too strong!",
+   "1:04 Stuck on the fridge",
+   "1:26 Bo to the rescue?",
+   "1:48 OFF!",
+   "2:08 Clean-up time",
+   "2:28 Magnet fishing",
+   "2:54 The End"
+  ],
+  "focus": "pip",
+  "subNiche": "gadget-gone-wild",
+  "hookType": "cold-open",
+  "titlePattern": "Pip and the <gadget>",
+  "value": "powerful tools need care, and used kindly they help everyone",
+  "tags": [
+   "cartoons for kids",
+   "funny cartoons",
+   "kids cartoon",
+   "pip cartoon",
+   "blorp toons",
+   "mochi the cat",
+   "big brother",
+   "cartoons with no words",
+   "kids tv",
+   "family friendly",
+   "full episode",
+   "cartoon episode",
+   "magnet",
+   "super magnet",
+   "giant magnet",
+   "gadget gone wild",
+   "stuck to the fridge",
+   "pots and pans",
+   "magnet fishing",
+   "funny cat cartoon",
+   "toy robot"
+  ],
+  "snapshots": [],
+  "thumbnailFrame": 46.0,
+  "playlist": "episodes",
+  "status": "written"
+ },
+ {
+  "id": "ep37",
+  "title": "Types of kids when the WIFI goes out 📶",
+  "format": "F2",
+  "topic": "everyday",
+  "cast": [
+   "pip",
+   "bo",
+   "kid1",
+   "mochi"
+  ],
+  "duration": 21.6,
+  "description": "Four kinds of kids when the wifi goes out. The Panicker sees the loading circle and runs around screaming. The Restarter unplugs the router and plugs it back in again and again. The Calm One just opens a book. And the last type is Mochi the cat, who was lying on the router cable the whole time. Which one are you?",
+  "focus": "ensemble",
+  "hook": "\"Types of kids when the WIFI goes out\" title card",
+  "loop": "Which one are YOU?",
+  "subNiche": "wifi-types",
+  "hookType": "list-title",
+  "titlePattern": "Types of kids when X",
+  "thumbnailFrame": 19.6,
+  "value": "there is always something fun to do",
+  "tags": [
+   "types of kids",
+   "types of kids shorts",
+   "funny shorts",
+   "kids cartoon",
+   "wifi",
+   "no wifi",
+   "wifi down",
+   "router",
+   "video games",
+   "blorp toons",
+   "mochi the cat",
+   "funny cat",
+   "pip cartoon",
+   "big brother",
+   "cartoons for kids",
+   "funny cartoons",
+   "family friendly",
+   "kids tv",
+   "funny kids",
+   "relatable",
+   "gamer kids",
+   "internet down",
+   "loading",
+   "kids gaming funny"
+  ],
+  "titleSuffix": true,
+  "playlist": "siblings",
+  "snapshots": [],
+  "remakeOf": null,
+  "series": null,
+  "status": "written"
  }
 ]

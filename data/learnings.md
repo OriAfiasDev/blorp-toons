@@ -209,3 +209,10 @@
 - Snow story lf13 (runaway sled) 32 in ~17 h, in line with the "snow is a setting, not a hook" finding. lf10 paper airplane 87 at ~45 h, lf11 snowman 41.
 - First thumbnail built on `thumbBg` (lf16, lf17): Pip large, front-facing, the challenge or the gadget beside him, one bold phrase. Compare their click-through to zoomed-frame thumbnails once Ori sends Studio numbers.
 - New genre tag in the log (`genre`): lf16 puzzle, lf17 gadget.
+
+## 2027-01-01: daily run (Sat Jan 2)
+- **lf14 bubble gum (problem title, "giant thing out of control") got 148 views in ~19 h**, the third-best first day of any original after lf06 (216 at 17 h) and lf08 (193 at 18 h). It fits the genre + spectacle rule (a giant bubble that carries Pip away), and it carried the first designed thumbnail that was set before publishing. lf15 confetti cannon, posted on New Year's Eve at 20:00, got 24 (families away from screens that night, and it is a holiday story after the holiday).
+- m01 marathon 188 at ~46 h (still growing slowly), lf12 party puzzle 79 at ~45 h.
+- m02 (second marathon) built from lf10–lf17, led by the doors puzzle; title leads with the puzzle hook ("Can You Solve Pip's Puzzles?").
+- First Pip's Science test, lf19 balloon rocket race (safe: balloon, string, straw, tape). Judge it against the median L1 at 48 h (RUNBOOK 1e).
+- lf18 is the third puzzle shape (escape rooms with a "Room N of 6" counter); lf16 (doors) publishes today 16:00, so the Jan 2 run has the first 24 h signal on the new packaging rule.

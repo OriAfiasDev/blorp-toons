@@ -24,13 +24,13 @@
     L('pip', 150.0, .7, 'happy', B('🎈🤝', 640, 330, 700, 480)), L('mochi', 156.0, .6, 'meow'), L('mochi', 162.0, .6, 'purr'), L('pip', 166.0, .9, 'laugh'), L('bo', 166.4, .9, 'laugh'),
     L('pip', 175.0, .8, 'happy', B('👋', 1300, 520, 1120, 660, 180)), L('bo', 175.6, .6, 'happy'), L('mochi', 176.2, .6, 'meow'),
   ];
-  const PFF = (t, p = 1, dur) => ({ t, name: 'bloop_down', p, ...(dur ? { dur } : {}) });
+  const PFF = (t, p = 1) => ({ t, name: 'bloop_down', p });
   const sfx = [
     { t: 0.2, name: 'bloop_up' }, { t: 2.4, name: 'zip', p: 1.4 }, PFF(2.6, 1.5), { t: 3.4, name: 'whoosh', p: 1.6 }, { t: 4.4, name: 'whoosh', p: 1.5 }, { t: 5.4, name: 'boing', p: 1.4 }, { t: 7.0, name: 'rimshot' }, { t: 10.2, name: 'ding' }, { t: 10.4, name: 'sparkle' },
     { t: 19.8, name: 'whoosh' }, { t: 23.0, name: 'zip' }, { t: 26.0, name: 'scribble', p: 1.3 }, { t: 28.0, name: 'bloop_up', p: .9 }, { t: 31.0, name: 'zip', p: .9 }, { t: 33.0, name: 'bloop_up', p: .8 }, { t: 38.0, name: 'magic' },
     { t: 41.8, name: 'whoosh' }, ...[45, 46, 47].map((t, i) => ({ t, name: 'tick', p: 1 + i * .1 })), { t: 48.0, name: 'zoom' }, PFF(48.1, 1.2), { t: 48.2, name: 'bloop_down', p: .6 }, { t: 50.2, name: 'ding' }, { t: 52.4, name: 'trombone', p: 1.3 },
     { t: 63.8, name: 'whoosh' }, ...Array.from({ length: 8 }, (_, i) => ({ t: 67 + i * 1.2, name: 'bloop_up', p: .9 - i * .06 })), { t: 78.0, name: 'rimshot' }, { t: 82.0, name: 'creak', p: 1.5 },
-    { t: 85.8, name: 'whoosh' }, { t: 87.0, name: 'drumroll', dur: 1.4 }, { t: 88.6, name: 'zoom' }, PFF(88.7, .6, 2), { t: 90.0, name: 'whoosh', p: .8 }, { t: 91.4, name: 'crash', p: 1.4 }, { t: 93.0, name: 'whoosh', p: .9 }, { t: 95.0, name: 'zip', p: 1.5 }, { t: 97.0, name: 'whoosh', p: 1 },
+    { t: 85.8, name: 'whoosh' }, { t: 87.0, name: 'drumroll', dur: 1.4 }, { t: 88.6, name: 'zoom' }, PFF(88.7, .6), { t: 90.0, name: 'whoosh', p: .8 }, { t: 91.4, name: 'crash', p: 1.4 }, { t: 93.0, name: 'whoosh', p: .9 }, { t: 95.0, name: 'zip', p: 1.5 }, { t: 97.0, name: 'whoosh', p: 1 },
     { t: 99.6, name: 'heartbeat' }, PFF(101.6, 1.6), { t: 102.0, name: 'thud', p: 1.4 }, { t: 103.0, name: 'creak' },
     { t: 107.8, name: 'whoosh' }, { t: 112.0, name: 'scribble' }, { t: 115.0, name: 'zip', p: 1.3 }, { t: 117.0, name: 'bloop_up' }, { t: 118.6, name: 'zoom', p: 1.2 }, { t: 122.0, name: 'ding' }, { t: 123.0, name: 'sparkle' },
     { t: 127.8, name: 'whoosh' }, ...[132, 133, 134].map((t, i) => ({ t, name: 'tick', p: 1 + i * .1 })), { t: 135.0, name: 'zoom' }, { t: 135.2, name: 'zoom', p: 1.1 }, { t: 139.0, name: 'drumroll', dur: .5 }, { t: 139.6, name: 'ding', p: 1.3 }, { t: 140.0, name: 'sparkle' }, { t: 143.0, name: 'rimshot' },

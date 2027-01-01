@@ -4263,7 +4263,14 @@
    "giant snowman"
   ],
   "playlist": "episodes",
-  "status": "written",
-  "thumbnail": "thumbs/m02.jpg"
+  "status": "scheduled",
+  "thumbnail": "thumbs/m02.jpg",
+  "publisher": "zernio",
+  "scheduledFor": "2027-01-02T15:00",
+  "zernioPostId": "6b3785f88cc9d53d73622a19",
+  "mediaUrl": "https://media.zernio.com/media/1798800835956_84beb519287000c0_m02.mp4",
+  "inPlaylists": [
+   "episodes"
+  ]
  }
 ]

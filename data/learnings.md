@@ -216,3 +216,4 @@
 - m02 (second marathon) built from lf10–lf17, led by the doors puzzle; title leads with the puzzle hook ("Can You Solve Pip's Puzzles?").
 - First Pip's Science test, lf19 balloon rocket race (safe: balloon, string, straw, tape). Judge it against the median L1 at 48 h (RUNBOOK 1e).
 - lf18 is the third puzzle shape (escape rooms with a "Room N of 6" counter); lf16 (doors) publishes today 16:00, so the Jan 2 run has the first 24 h signal on the new packaging rule.
+- The first CI render of lf19 failed on `bloop_down` with `dur` (only some sounds take a length). `tools/sfxcheck.js <ep>` now dumps an episode's sfx list without a browser; check each name against `audio.SFX` and its `dur` parameter before pushing.

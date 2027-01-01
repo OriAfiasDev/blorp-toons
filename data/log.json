@@ -4085,7 +4085,15 @@
   "snapshots": [],
   "thumbnailFrame": 9.6,
   "playlist": "episodes",
-  "status": "written"
+  "status": "scheduled",
+  "publisher": "zernio",
+  "scheduledFor": "2027-01-02T17:00",
+  "zernioPostId": "6b378efb20623c264d6097db",
+  "mediaUrl": "https://media.zernio.com/media/1798803134753_788ef21761e19b69_lf18.mp4",
+  "inPlaylists": [
+   "episodes"
+  ],
+  "thumbnail": "thumbs/lf18.jpg"
  },
  {
   "id": "lf19",
@@ -4145,7 +4153,15 @@
   "snapshots": [],
   "thumbnailFrame": 92.0,
   "playlist": "episodes",
-  "status": "written"
+  "status": "scheduled",
+  "publisher": "zernio",
+  "scheduledFor": "2027-01-02T20:00",
+  "zernioPostId": "6b378efe8afedcae9f7b0287",
+  "mediaUrl": "https://media.zernio.com/media/1798803136057_c592108a4d1eff45_lf19.mp4",
+  "inPlaylists": [
+   "episodes"
+  ],
+  "thumbnail": "thumbs/lf19.jpg"
  },
  {
   "id": "ep38",
@@ -4199,7 +4215,15 @@
   "snapshots": [],
   "remakeOf": null,
   "series": null,
-  "status": "written"
+  "status": "scheduled",
+  "publisher": "zernio",
+  "scheduledFor": "2027-01-02T23:00",
+  "zernioPostId": "6b378f0240feac4debc35c8e",
+  "mediaUrl": "https://media.zernio.com/media/1798803137035_0f4c8afe0f7613f4_ep38.mp4",
+  "inPlaylists": [
+   "siblings"
+  ],
+  "thumbnail": "thumbs/ep38.jpg"
  },
  {
   "id": "m02",

@@ -217,3 +217,10 @@
 - First Pip's Science test, lf19 balloon rocket race (safe: balloon, string, straw, tape). Judge it against the median L1 at 48 h (RUNBOOK 1e).
 - lf18 is the third puzzle shape (escape rooms with a "Room N of 6" counter); lf16 (doors) publishes today 16:00, so the Jan 2 run has the first 24 h signal on the new packaging rule.
 - The first CI render of lf19 failed on `bloop_down` with `dur` (only some sounds take a length). `tools/sfxcheck.js <ep>` now dumps an episode's sfx list without a browser; check each name against `audio.SFX` and its `dur` parameter before pushing.
+
+## 2027-01-02: daily run (Sun Jan 3)
+- **lf16 "Pip vs 100 Doors!" got 125 views in ~19 h** (first `thumbBg` thumbnail, a number in the title). lf17 super magnet (story, gadget genre) got 35 in ~15 h the same day. First-day views so far: puzzles lf08 193, lf16 125, lf12 56 (median ~125); stories lf14 148, lf10 64, lf17 35, lf13 32, lf11 28, lf15 24 (median ~34). Puzzles beat stories about 3.5 to 1 on the first day; the one story that competes (lf14) is a "giant thing out of control" premise. Daily puzzle stays.
+- **lf14 bubble gum reached 261 at ~43 h, over twice the median original, so the follow-up rule (1f) fires**: lf21 "Pip's Slime Keeps Growing! 🟢" (genre giant, `followUpOf: lf14`), same title shape (problem, one emoji) and the same thumbnail text "Too big!". This breaks the H14 odd/even title rule (lf21 would get a series title); the follow-up rule wins, because matching a winner's shape is the point.
+- lf21's thumbnail uses `thumbBg` with Pip large in front of the slime (rule 1g), where lf14 used a zoomed frame; compare their click-through once Studio numbers come.
+- lf20 "The Floor Is Lava! Can Pip Cross 6 Rooms? 🌋" is the fourth puzzle shape (paths across lava, "Room N of 6" counter). Answer reveal for row puzzles is now a green ring around the right row (`rowHi`), since the old check mark landed off the board in 16:9.
+- A YouTube edit can fail with 409 SERVICE_UNAVAILABLE (lf17 playlist); a retry with a new idempotency key succeeded at once.

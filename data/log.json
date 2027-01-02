@@ -3892,13 +3892,15 @@
   "zernioPostId": "6b36371def3b93d6f4d9710f",
   "mediaUrl": "https://media.zernio.com/media/1798715101569_1bb1c9a60be79aff_lf16.mp4",
   "inPlaylists": [
-   "episodes"
+   "episodes",
+   "all"
   ],
   "thumbnail": "thumbs/lf16.jpg",
   "youtubeId": "4k9OvSRNCjI",
   "youtubeUrl": "https://www.youtube.com/watch?v=4k9OvSRNCjI",
   "publishedAt": "2027-01-01T14:00:28+00:00",
-  "liveTitle": "Pip vs 100 Doors! Which One Is Safe? 🚪 | Funny Cartoon for Kids"
+  "liveTitle": "Pip vs 100 Doors! Which One Is Safe? 🚪 | Funny Cartoon for Kids",
+  "customThumbAt": "2027-01-02T10:49"
  },
  {
   "id": "lf17",
@@ -3964,13 +3966,15 @@
   "zernioPostId": "6b363721a65e5e1cfc3c181c",
   "mediaUrl": "https://media.zernio.com/media/1798715104040_ba12b720f4a4de98_lf17.mp4",
   "inPlaylists": [
-   "episodes"
+   "episodes",
+   "all"
   ],
   "thumbnail": "thumbs/lf17.jpg",
   "youtubeId": "OC2aAtM4T00",
   "youtubeUrl": "https://www.youtube.com/watch?v=OC2aAtM4T00",
   "publishedAt": "2027-01-01T18:00:12+00:00",
-  "liveTitle": "Pip and the Super Magnet | Funny Cartoon for Kids"
+  "liveTitle": "Pip and the Super Magnet | Funny Cartoon for Kids",
+  "customThumbAt": "2027-01-02T10:50"
  },
  {
   "id": "ep37",
@@ -4030,7 +4034,8 @@
   "zernioPostId": "6b363724c8fc65ca64494e8f",
   "mediaUrl": "https://media.zernio.com/media/1798715105308_3ac811c66cccc239_ep37.mp4",
   "inPlaylists": [
-   "siblings"
+   "siblings",
+   "all"
   ],
   "thumbnail": "thumbs/ep37.jpg",
   "youtubeId": "8i0ZY92YUHw",
@@ -4367,7 +4372,15 @@
   "snapshots": [],
   "thumbnailFrame": 0,
   "playlist": "episodes",
-  "status": "written"
+  "status": "scheduled",
+  "publisher": "zernio",
+  "scheduledFor": "2027-01-03T17:00",
+  "zernioPostId": "6b38d91221dff503bcd96724",
+  "mediaUrl": "https://media.zernio.com/media/1798887625508_cfda2f46841e5cb5_lf20.mp4",
+  "inPlaylists": [
+   "episodes"
+  ],
+  "thumbnail": "thumbs/lf20.jpg"
  },
  {
   "id": "lf21",
@@ -4429,7 +4442,15 @@
   "snapshots": [],
   "thumbnailFrame": 0,
   "playlist": "episodes",
-  "status": "written"
+  "status": "scheduled",
+  "publisher": "zernio",
+  "scheduledFor": "2027-01-03T20:00",
+  "zernioPostId": "6b38d915aa6096661974b8dd",
+  "mediaUrl": "https://media.zernio.com/media/1798887633455_06110f660dd284aa_lf21.mp4",
+  "inPlaylists": [
+   "episodes"
+  ],
+  "thumbnail": "thumbs/lf21.jpg"
  },
  {
   "id": "ep39",
@@ -4480,6 +4501,14 @@
   "snapshots": [],
   "remakeOf": null,
   "series": null,
-  "status": "written"
+  "status": "scheduled",
+  "publisher": "zernio",
+  "scheduledFor": "2027-01-03T23:00",
+  "zernioPostId": "6b38d9180a0eece5ae8f175f",
+  "mediaUrl": "https://media.zernio.com/media/1798887635131_2b1ad0cc4549de56_ep39.mp4",
+  "inPlaylists": [
+   "siblings"
+  ],
+  "thumbnail": "thumbs/ep39.jpg"
  }
 ]

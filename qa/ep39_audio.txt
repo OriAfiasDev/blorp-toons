@@ -1,0 +1,2 @@
+peak 0.746 | mean rms 0.1242 | silences >=3s: none
+out/ep39_audio.png

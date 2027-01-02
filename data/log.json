@@ -3886,7 +3886,7 @@
   "snapshots": [],
   "thumbnailFrame": 9.0,
   "playlist": "episodes",
-  "status": "scheduled",
+  "status": "published",
   "publisher": "zernio",
   "scheduledFor": "2027-01-01T16:00",
   "zernioPostId": "6b36371def3b93d6f4d9710f",
@@ -3894,7 +3894,11 @@
   "inPlaylists": [
    "episodes"
   ],
-  "thumbnail": "thumbs/lf16.jpg"
+  "thumbnail": "thumbs/lf16.jpg",
+  "youtubeId": "4k9OvSRNCjI",
+  "youtubeUrl": "https://www.youtube.com/watch?v=4k9OvSRNCjI",
+  "publishedAt": "2027-01-01T14:00:28+00:00",
+  "liveTitle": "Pip vs 100 Doors! Which One Is Safe? 🚪 | Funny Cartoon for Kids"
  },
  {
   "id": "lf17",
@@ -3954,7 +3958,7 @@
   "snapshots": [],
   "thumbnailFrame": 46.0,
   "playlist": "episodes",
-  "status": "scheduled",
+  "status": "published",
   "publisher": "zernio",
   "scheduledFor": "2027-01-01T20:00",
   "zernioPostId": "6b363721a65e5e1cfc3c181c",
@@ -3962,7 +3966,11 @@
   "inPlaylists": [
    "episodes"
   ],
-  "thumbnail": "thumbs/lf17.jpg"
+  "thumbnail": "thumbs/lf17.jpg",
+  "youtubeId": "OC2aAtM4T00",
+  "youtubeUrl": "https://www.youtube.com/watch?v=OC2aAtM4T00",
+  "publishedAt": "2027-01-01T18:00:12+00:00",
+  "liveTitle": "Pip and the Super Magnet | Funny Cartoon for Kids"
  },
  {
   "id": "ep37",
@@ -4016,7 +4024,7 @@
   "snapshots": [],
   "remakeOf": null,
   "series": null,
-  "status": "scheduled",
+  "status": "published",
   "publisher": "zernio",
   "scheduledFor": "2027-01-01T23:00",
   "zernioPostId": "6b363724c8fc65ca64494e8f",
@@ -4024,7 +4032,11 @@
   "inPlaylists": [
    "siblings"
   ],
-  "thumbnail": "thumbs/ep37.jpg"
+  "thumbnail": "thumbs/ep37.jpg",
+  "youtubeId": "8i0ZY92YUHw",
+  "youtubeUrl": "https://www.youtube.com/watch?v=8i0ZY92YUHw",
+  "publishedAt": "2027-01-01T21:00:17+00:00",
+  "liveTitle": "Types of kids when the WIFI goes out 📶"
  },
  {
   "id": "lf18",
@@ -4296,5 +4308,178 @@
   "inPlaylists": [
    "episodes"
   ]
+ },
+ {
+  "id": "lf20",
+  "kind": "long",
+  "title": "The Floor Is Lava! Can Pip Cross 6 Rooms? 🌋 | Funny Cartoon for Kids",
+  "titleStyle": "problem",
+  "format": "L2",
+  "genre": "puzzle",
+  "topic": "everyday",
+  "cast": [
+   "pip",
+   "bo",
+   "mochi"
+  ],
+  "duration": 192,
+  "description": "Big brother Bo shouts \"the floor is lava!\" and Pip has to cross six rooms to reach the last cookie in the kitchen, without touching the floor. In every room there are three paths of cushions and stones, and only one gets him across. Find the path with no gaps, follow the numbers, step only on green stones, pick the path with the fewest jumps, find the path that reaches the cookie, and then choose the way out of the lava maze. Each puzzle has a 5-second countdown, so you can solve it with Pip. A funny puzzle cartoon for kids with no words, so anyone can play along.",
+  "chapters": [
+   "0:00 The floor is lava!",
+   "0:22 Room 1: Which path has no gaps?",
+   "0:44 Room 2: Follow the numbers",
+   "1:06 Room 3: Only green stones",
+   "1:28 Room 4: Fewest jumps",
+   "1:50 Room 5: Which path reaches the cookie?",
+   "2:12 Room 6: The lava maze",
+   "2:38 Made it!",
+   "3:06 The End"
+  ],
+  "focus": "pip",
+  "subNiche": "puzzle-floor-is-lava",
+  "hookType": "cold-open",
+  "titlePattern": "The Floor Is Lava! Can Pip Cross <N> Rooms? 🌋",
+  "value": "look before you jump, and share what you win",
+  "tags": [
+   "cartoons for kids",
+   "funny cartoons",
+   "kids cartoon",
+   "pip cartoon",
+   "blorp toons",
+   "mochi the cat",
+   "big brother",
+   "cartoons with no words",
+   "kids tv",
+   "family friendly",
+   "kids puzzles",
+   "puzzle cartoon",
+   "floor is lava",
+   "the floor is lava",
+   "floor is lava for kids",
+   "can you solve it",
+   "brain teaser for kids",
+   "maze for kids",
+   "funny puzzles for kids",
+   "which path",
+   "count the jumps",
+   "lava game"
+  ],
+  "snapshots": [],
+  "thumbnailFrame": 0,
+  "playlist": "episodes",
+  "status": "written"
+ },
+ {
+  "id": "lf21",
+  "kind": "long",
+  "title": "Pip's Slime Keeps Growing! 🟢 | Funny Cartoon for Kids",
+  "titleStyle": "problem",
+  "format": "L1",
+  "genre": "giant",
+  "followUpOf": "lf14",
+  "topic": "everyday",
+  "cast": [
+   "pip",
+   "bo",
+   "mochi",
+   "mom"
+  ],
+  "duration": 180,
+  "description": "Pip opens a magic slime kit that says one drop of water, and pours in the whole cup. The slime grows and grows! It swallows his toys, fills his room, oozes into big brother Bo's room, rolls after Mochi the cat and sticks to her paws, and bounces Bo right across the room when he tries to push it back. Then Pip reads the box and finds the shrink drops, and one drop at a time the slime gets smaller and lets the toys go. A funny cartoon for kids with no words, so anyone can follow along.",
+  "chapters": [
+   "0:00 Just one drop",
+   "0:20 It ate my toys!",
+   "0:44 Not my room!",
+   "1:06 Sticky!",
+   "1:28 BOING!",
+   "1:48 Shrink drops",
+   "2:08 One drop at a time",
+   "2:28 One for everyone",
+   "2:54 The End"
+  ],
+  "focus": "pip",
+  "subNiche": "original-giant-slime",
+  "hookType": "cold-open",
+  "titlePattern": "Pip's <thing> <goes wrong>! <emoji>",
+  "value": "read the instructions, and fix your mess step by step",
+  "tags": [
+   "cartoons for kids",
+   "funny cartoons",
+   "kids cartoon",
+   "pip cartoon",
+   "blorp toons",
+   "mochi the cat",
+   "big brother",
+   "cartoons with no words",
+   "kids tv",
+   "family friendly",
+   "full episode",
+   "cartoon episode",
+   "slime",
+   "giant slime",
+   "magic slime",
+   "slime cartoon",
+   "growing slime",
+   "too big",
+   "funny cat cartoon",
+   "sharing",
+   "teamwork",
+   "read the instructions"
+  ],
+  "snapshots": [],
+  "thumbnailFrame": 0,
+  "playlist": "episodes",
+  "status": "written"
+ },
+ {
+  "id": "ep39",
+  "title": "Types of kids playing HIDE AND SEEK 🙈",
+  "format": "F2",
+  "topic": "play",
+  "cast": [
+   "pip",
+   "bo",
+   "kid1",
+   "mochi"
+  ],
+  "duration": 21.6,
+  "description": "Four kinds of kids playing hide and seek. The Bad Hider covers his eyes and thinks nobody can see him. The Peeker counts one, two, three... ten! The Giggler hides in the closet and can't stop laughing. And the last type is Mochi the cat, the pro, who nobody can find. Which one are you?",
+  "focus": "ensemble",
+  "hook": "\"Types of kids playing HIDE AND SEEK\" title card",
+  "loop": "Which one are YOU?",
+  "subNiche": "hide-and-seek-types",
+  "hookType": "list-title",
+  "titlePattern": "Types of kids X",
+  "thumbnailFrame": 20.4,
+  "value": "games are more fun when everyone plays fair",
+  "tags": [
+   "types of kids",
+   "types of kids shorts",
+   "funny shorts",
+   "kids cartoon",
+   "hide and seek",
+   "hide and seek funny",
+   "playing hide and seek",
+   "counting",
+   "peeking",
+   "blorp toons",
+   "mochi the cat",
+   "funny cat",
+   "pip cartoon",
+   "big brother",
+   "cartoons for kids",
+   "funny cartoons",
+   "family friendly",
+   "kids tv",
+   "funny kids",
+   "relatable",
+   "kids games"
+  ],
+  "titleSuffix": true,
+  "playlist": "siblings",
+  "snapshots": [],
+  "remakeOf": null,
+  "series": null,
+  "status": "written"
  }
 ]
